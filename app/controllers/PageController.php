@@ -67,17 +67,17 @@ final class PageController
     public function search(): void
     {
         $userId = $this->currentUserId();
-        $query  = $this->extractSearchQuery();
-        $db     = $this->db();
-
-        $hasQuery = $query !== '';
+        [$query, $queryError] = $this->extractSearchQuery();
+        $hasQuery = $query !== '' && $queryError === '';
+        $db = $hasQuery ? $this->db() : null;
 
         render(self::VIEW_SEARCH, [
             'title'       => 'Find your next idea',
             'query'       => $query,
+            'errors'      => $queryError === '' ? [] : ['q' => $queryError],
             'deckResults' => $hasQuery ? $db->decks($userId, $query) : [],
             'cardResults' => $hasQuery ? $db->searchCards($userId, $query) : [],
-        ]);
+        ], $queryError === '' ? 200 : 422);
     }
 
     /**
@@ -101,17 +101,23 @@ final class PageController
 
     /**
      * Extract and validate the search query parameter without coupling to other controllers.
+     *
+     * @return array{0: string, 1: string} Safe display value and validation message.
      */
-    private function extractSearchQuery(): string
+    private function extractSearchQuery(): array
     {
         $raw = $_GET['q'] ?? '';
-        if (!is_string($raw)) {
-            return '';
+        $error = 'Enter a search using up to 200 valid characters.';
+        if (!is_string($raw) || preg_match('//u', $raw) !== 1 || str_contains($raw, "\0")) {
+            return ['', $error];
         }
 
         $trimmed = trim($raw);
+        if (preg_match('/[\x00-\x1f\x7f]/', $trimmed)) {
+            return ['', $error];
+        }
 
-        return valid_text($trimmed, 0, self::MAX_SEARCH_QUERY_LENGTH) ? $trimmed : '';
+        return [$trimmed, valid_text($trimmed, 0, self::MAX_SEARCH_QUERY_LENGTH) ? '' : $error];
     }
 
     private function currentUserId(): int
