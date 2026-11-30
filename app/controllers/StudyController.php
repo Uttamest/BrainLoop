@@ -1,4 +1,3 @@
-
 <?php
 
 declare(strict_types=1);
@@ -8,19 +7,23 @@ namespace App\Controllers;
 use DomainException;
 
 /**
- * Manages flashcard study sessions, answer reveals,
- * recall ratings, and session results.
+ * Manages flashcard study sessions, answer reveals, recall ratings, and session summaries.
  */
 final class StudyController
 {
     private const SESSION_KEY = 'study';
-    private const RESULT_KEY = 'study_result';
+    private const RESULT_KEY  = 'study_result';
 
+    private const MODE_DUE      = 'due';
+    private const MODE_PRACTICE = 'practice';
+
+    /** @var list<string> */
     private const VALID_MODES = [
-        'due',
-        'practice',
+        self::MODE_DUE,
+        self::MODE_PRACTICE,
     ];
 
+    /** @var list<string> */
     private const VALID_RATINGS = [
         'again',
         'hard',
@@ -28,56 +31,54 @@ final class StudyController
         'easy',
     ];
 
-    private const SESSION_ROUTE = '/study/session';
-    private const STUDY_ROUTE = '/study';
-    private const RESULTS_ROUTE = '/study/results';
+    private const ROUTE_STUDY   = '/study';
+    private const ROUTE_SESSION = '/study/session';
+    private const ROUTE_RESULTS = '/study/results';
+
+    private const HTTP_NOT_FOUND            = 404;
+    private const HTTP_METHOD_NOT_ALLOWED   = 405;
+    private const HTTP_CONFLICT             = 409;
+    private const HTTP_UNPROCESSABLE_ENTITY = 422;
 
     /**
-     * Display the study session selection page.
+     * Display the study mode and deck selection screen.
      */
     public static function chooser(): void
     {
-        $user = require_user();
-        $userId = (int) $user['id'];
+        $userId = self::currentUserId();
+        $db     = store();
 
         render('study_start', [
             'title' => 'Time to focus',
-            'decks' => store()->decks($userId),
-            'stats' => store()->stats($userId),
+            'decks' => $db->decks($userId),
+            'stats' => $db->stats($userId),
         ]);
     }
 
     /**
-     * Initialize a new study session.
+     * Initialize a new study session for a specific deck or across all decks.
      */
     public static function start(): void
     {
-        $user = require_user();
-        $userId = (int) $user['id'];
+        self::assertPostRequest();
 
-        $mode = input_text('mode');
+        $userId = self::currentUserId();
+        $mode   = input_text('mode');
 
         if (!in_array($mode, self::VALID_MODES, true)) {
             abort_request(
-                422,
+                self::HTTP_UNPROCESSABLE_ENTITY,
                 'Choose due review or intentional practice.'
             );
-            return;
         }
 
         $deckId = self::resolveDeckId(input_text('deck_id'));
-
         if ($deckId !== null) {
-            DeckController::ownedDeck($deckId);
+            self::requireOwnedDeck($deckId, $userId);
         }
 
-        $cardIds = store()->studyCards(
-            $userId,
-            $deckId,
-            $mode
-        );
-
-        if (empty($cardIds)) {
+        $cardIds = store()->studyCards($userId, $deckId, $mode);
+        if ($cardIds === []) {
             self::handleEmptySession($mode, $deckId);
         }
 
@@ -88,10 +89,7 @@ final class StudyController
             'queue'      => array_values($cardIds),
             'total'      => count($cardIds),
             'completed'  => 0,
-            'ratings'    => array_fill_keys(
-                self::VALID_RATINGS,
-                0
-            ),
+            'ratings'    => array_fill_keys(self::VALID_RATINGS, 0),
             'revealed'   => false,
             'nonce'      => self::generateNonce(),
             'started_at' => utc_now(),
@@ -99,39 +97,31 @@ final class StudyController
 
         unset($_SESSION[self::RESULT_KEY]);
 
-        redirect(self::SESSION_ROUTE);
+        redirect(self::ROUTE_SESSION);
     }
 
     /**
-     * Display the current flashcard.
+     * Display the active flashcard in the current study session.
      */
     public static function show(): void
     {
         $session = &self::session();
-        $card = self::getCurrentCard($session);
+        $card    = self::resolveNextEligibleCard($session);
 
         if ($card === null) {
-            self::finish(false);
+            self::finish(abandoned: false);
         }
 
-        $deck = $session['deck_id'] !== null
-            ? DeckController::ownedDeck(
-                (int) $session['deck_id']
-            )
-            : [
-                'title' => 'All decks',
-                'id'    => null,
-            ];
+        $deckId = $session['deck_id'] !== null ? (int) $session['deck_id'] : null;
+        $deck   = $deckId !== null
+            ? self::requireOwnedDeck($deckId, (int) $session['user_id'])
+            : ['title' => 'All decks', 'id' => null];
 
         $revealed = (bool) $session['revealed'];
 
-        // Prevent answer content from reaching the view
-        // before the user reveals the flashcard.
+        // Strip answer payload until the user explicitly flips the card.
         if (!$revealed) {
-            unset(
-                $card['answer'],
-                $card['explanation']
-            );
+            unset($card['answer'], $card['explanation']);
         }
 
         render('study', [
@@ -146,74 +136,64 @@ final class StudyController
     }
 
     /**
-     * Reveal the answer to the current flashcard.
+     * Mark the current flashcard's answer as revealed.
      */
     public static function reveal(): void
     {
+        self::assertPostRequest();
+
         $session = &self::session();
 
-        if (!self::validNonce($session)) {
-            flash(
-                'That card has already moved on. '
-                . 'Here is your current card.',
-                'info'
-            );
-
-            redirect(self::SESSION_ROUTE);
-            return;
+        if (!self::hasValidNonce($session)) {
+            flash('That card has already moved on. Here is your current card.', 'info');
+            redirect(self::ROUTE_SESSION);
         }
 
-        if (empty($session['queue'])) {
-            self::finish(false);
+        if ($session['queue'] === []) {
+            self::finish(abandoned: false);
         }
 
         $session['revealed'] = true;
 
-        redirect(self::SESSION_ROUTE);
+        redirect(self::ROUTE_SESSION);
     }
 
     /**
-     * Save a recall rating and advance the study session.
+     * Record a recall rating for the current card and advance the queue.
      */
     public static function rate(): void
     {
+        self::assertPostRequest();
+
         $session = &self::session();
 
-        if (!self::validNonce($session)) {
-            flash(
-                'That review was already processed.',
-                'info'
-            );
-
-            redirect(self::SESSION_ROUTE);
-            return;
+        if (!self::hasValidNonce($session)) {
+            flash('That review was already processed.', 'info');
+            redirect(self::ROUTE_SESSION);
         }
 
-        if (empty($session['queue'])) {
-            self::finish(false);
+        if ($session['queue'] === []) {
+            self::finish(abandoned: false);
         }
 
         if (!$session['revealed']) {
             abort_request(
-                409,
+                self::HTTP_CONFLICT,
                 'Reveal the answer before rating your recall.'
             );
-            return;
         }
 
         $rating = input_text('rating');
-
         if (!in_array($rating, self::VALID_RATINGS, true)) {
             abort_request(
-                422,
+                self::HTTP_UNPROCESSABLE_ENTITY,
                 'Choose a valid recall rating.'
             );
-            return;
         }
 
-        $cardId = (int) $session['queue'][0];
-        $userId = (int) $session['user_id'];
-        $isPractice = $session['mode'] === 'practice';
+        $cardId     = (int) $session['queue'][0];
+        $userId     = (int) $session['user_id'];
+        $isPractice = $session['mode'] === self::MODE_PRACTICE;
 
         try {
             $saved = store()->review(
@@ -221,64 +201,51 @@ final class StudyController
                 $cardId,
                 $rating,
                 $isPractice,
-                $session['nonce']
+                (string) $session['nonce']
             );
         } catch (DomainException $exception) {
             flash($exception->getMessage(), 'info');
-
-            redirect(self::SESSION_ROUTE);
-            return;
+            redirect(self::ROUTE_SESSION);
         }
 
         if ($saved) {
             $session['completed']++;
             $session['ratings'][$rating]++;
         } else {
-            $session['total'] = max(
-                $session['completed'],
-                $session['total'] - 1
-            );
+            self::decrementRemainingTotal($session);
         }
 
         self::advanceQueue($session);
 
-        if (empty($session['queue'])) {
-            self::finish(false);
+        if ($session['queue'] === []) {
+            self::finish(abandoned: false);
         }
 
-        redirect(self::SESSION_ROUTE);
+        redirect(self::ROUTE_SESSION);
     }
 
     /**
-     * End the current session before completion.
+     * Terminate the active study session early and show partial results.
      */
     public static function exitSession(): void
     {
-        self::finish(true);
+        self::assertPostRequest();
+        self::finish(abandoned: true);
     }
 
     /**
-     * Display the authenticated user's session results.
+     * Display the summary of the most recently completed study session.
      */
     public static function results(): void
     {
-        $user = require_user();
-
+        $userId = self::currentUserId();
         $result = $_SESSION[self::RESULT_KEY] ?? null;
 
-        if (
-            !is_array($result)
-            || (int) ($result['user_id'] ?? 0)
-                !== (int) $user['id']
-        ) {
+        if (!is_array($result) || (int) ($result['user_id'] ?? 0) !== $userId) {
             unset($_SESSION[self::RESULT_KEY]);
-
-            redirect(self::STUDY_ROUTE);
-            return;
+            redirect(self::ROUTE_STUDY);
         }
 
-        // Internal ownership information is not
-        // required by the results view.
         unset($result['user_id']);
 
         render('results', [
@@ -287,90 +254,55 @@ final class StudyController
         ]);
     }
 
+    // -------------------------------------------------------------------------
+    // Session & Queue Management
+    // -------------------------------------------------------------------------
+
     /**
-     * Retrieve the authenticated user's active session.
+     * Retrieve a mutable reference to the authenticated user's active study session.
+     *
+     * @return array<string, mixed>
      */
     private static function &session(): array
     {
-        $user = require_user();
-
+        $userId  = self::currentUserId();
         $session = $_SESSION[self::SESSION_KEY] ?? null;
 
-        if (
-            !is_array($session)
-            || (int) ($session['user_id'] ?? 0)
-                !== (int) $user['id']
-        ) {
+        if (!is_array($session) || (int) ($session['user_id'] ?? 0) !== $userId) {
             unset($_SESSION[self::SESSION_KEY]);
-
-            flash(
-                'Choose a deck to start your next session.',
-                'info'
-            );
-
-            redirect(self::STUDY_ROUTE);
-
-            exit;
+            flash('Choose a deck to start your next session.', 'info');
+            redirect(self::ROUTE_STUDY);
         }
 
         return $_SESSION[self::SESSION_KEY];
     }
 
     /**
-     * Resolve the selected deck ID.
+     * Pop and return the next valid, eligible card in the queue, skipping deleted or non-due cards.
      *
-     * A null value represents all available decks.
+     * @param array<string, mixed> $session
+     * @return array<string, mixed>|null
      */
-    private static function resolveDeckId(
-        string $rawId
-    ): ?int {
-        if ($rawId === '' || $rawId === '0') {
-            return null;
-        }
-
-        $deckId = valid_id($rawId);
-
-        if (!is_int($deckId) || $deckId <= 0) {
-            abort_request(
-                404,
-                'This deck is unavailable.'
-            );
-
-            exit;
-        }
-
-        return $deckId;
-    }
-
-    /**
-     * Find the next available and eligible flashcard.
-     *
-     * Removed or no-longer-due cards are skipped.
-     */
-    private static function getCurrentCard(
-        array &$session
-    ): ?array {
+    private static function resolveNextEligibleCard(array &$session): ?array
+    {
         $userId = (int) $session['user_id'];
+        $db     = store();
+        $now    = utc_now();
 
-        while (!empty($session['queue'])) {
+        while ($session['queue'] !== []) {
             $cardId = (int) $session['queue'][0];
+            $card   = $db->card($cardId, $userId);
 
-            $card = store()->card($cardId, $userId);
-
-            $isEligible = $card && (
-                $session['mode'] === 'practice'
-                || $card['due_at'] <= utc_now()
+            $isEligible = is_array($card) && (
+                $session['mode'] === self::MODE_PRACTICE
+                || (string) ($card['due_at'] ?? '') <= $now
             );
 
             if ($isEligible) {
                 return $card;
             }
 
-            $session['total'] = max(
-                $session['completed'],
-                $session['total'] - 1
-            );
-
+            self::decrementRemainingTotal($session);
             self::advanceQueue($session);
         }
 
@@ -378,89 +310,121 @@ final class StudyController
     }
 
     /**
-     * Advance the queue and reset card-specific state.
+     * Advance the queue pointer and rotate the single-use submission nonce.
+     *
+     * @param array<string, mixed> $session
      */
-    private static function advanceQueue(
-        array &$session
-    ): void {
+    private static function advanceQueue(array &$session): void
+    {
         array_shift($session['queue']);
 
         $session['revealed'] = false;
-        $session['nonce'] = self::generateNonce();
+        $session['nonce']    = self::generateNonce();
     }
 
     /**
-     * Validate the current card's submission token.
+     * @param array<string, mixed> $session
      */
-    private static function validNonce(
-        array $session
-    ): bool {
-        $nonce = input_text('nonce');
-        $expected = $session['nonce'] ?? '';
-
-        return $nonce !== ''
-            && is_string($expected)
-            && $expected !== ''
-            && hash_equals($expected, $nonce);
-    }
-
-    /**
-     * Generate a cryptographically secure card token.
-     */
-    private static function generateNonce(): string
+    private static function decrementRemainingTotal(array &$session): void
     {
-        return bin2hex(random_bytes(24));
-    }
-
-    /**
-     * Handle a study request containing no eligible cards.
-     */
-    private static function handleEmptySession(
-        string $mode,
-        ?int $deckId
-    ): never {
-        $message = $mode === 'due'
-            ? 'You’re all caught up. Come back when more '
-                . 'cards are due, or choose practice.'
-            : 'Add a few flashcards before starting a session.';
-
-        flash($message, 'info');
-
-        redirect(
-            $deckId !== null
-                ? '/decks/' . $deckId
-                : self::STUDY_ROUTE
+        $session['total'] = max(
+            (int) $session['completed'],
+            (int) $session['total'] - 1
         );
-
-        exit;
     }
 
     /**
-     * Finalize the session and store its summary.
+     * Finalize the study session, persist summary metrics, and redirect to results.
      */
-    private static function finish(
-        bool $abandoned
-    ): never {
+    private static function finish(bool $abandoned): never
+    {
         $session = &self::session();
 
         $result = array_diff_key(
             $session,
-            array_flip([
-                'queue',
-                'nonce',
-                'revealed',
-            ])
+            array_flip(['queue', 'nonce', 'revealed'])
         );
 
         $result['finished_at'] = utc_now();
-        $result['abandoned'] = $abandoned;
+        $result['abandoned']   = $abandoned;
 
         $_SESSION[self::RESULT_KEY] = $result;
-
         unset($_SESSION[self::SESSION_KEY]);
 
-        redirect(self::RESULTS_ROUTE);
+        redirect(self::ROUTE_RESULTS);
+    }
 
-        exit;
+    private static function handleEmptySession(string $mode, ?int $deckId): never
+    {
+        $message = $mode === self::MODE_DUE
+            ? 'You’re all caught up. Come back when more cards are due, or choose practice.'
+            : 'Add a few flashcards before starting a session.';
+
+        flash($message, 'info');
+
+        redirect($deckId !== null ? '/decks/' . $deckId : self::ROUTE_STUDY);
+    }
+
+    // -------------------------------------------------------------------------
+    // Authorization, Request & Token Helpers
+    // -------------------------------------------------------------------------
+
+    private static function currentUserId(): int
+    {
+        $user = require_user();
+
+        return (int) $user['id'];
+    }
+
+    private static function assertPostRequest(): void
+    {
+        if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
+            abort_request(
+                self::HTTP_METHOD_NOT_ALLOWED,
+                'This action requires a POST request.'
+            );
+        }
+    }
+
+    private static function resolveDeckId(string $rawId): ?int
+    {
+        if ($rawId === '' || $rawId === '0') {
+            return null;
+        }
+
+        $deckId = valid_id($rawId);
+        if (!is_int($deckId) || $deckId <= 0) {
+            abort_request(self::HTTP_NOT_FOUND, 'This deck is unavailable.');
+        }
+
+        return $deckId;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private static function requireOwnedDeck(int $deckId, int $userId): array
+    {
+        return store()->deck($deckId, $userId)
+            ?? abort_request(self::HTTP_NOT_FOUND, 'This deck is unavailable.');
+    }
+
+    /**
+     * @param array<string, mixed> $session
+     */
+    private static function hasValidNonce(array $session): bool
+    {
+        $submitted = input_text('nonce');
+        $expected  = $session['nonce'] ?? '';
+
+        return $submitted !== ''
+            && is_string($expected)
+            && $expected !== ''
+            && hash_equals($expected, $submitted);
+    }
+
+    private static function generateNonce(): string
+    {
+        return bin2hex(random_bytes(24));
     }
 }
