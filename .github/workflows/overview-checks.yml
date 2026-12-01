@@ -22,10 +22,12 @@ jobs:
           extensions: dom
           coverage: none
           tools: none
-      - name: Check overview and test dependency syntax
+      - name: Check page controller and test dependency syntax
         run: |
-          for file in app/controllers/PageController.php app/core/helpers.php app/core/urls.php app/views/partials/icons.php app/views/pages/dashboard.php app/views/pages/analytics.php app/views/layouts/main.php tests/page-controller.php; do
+          for file in app/controllers/PageController.php app/core/helpers.php app/core/urls.php app/views/partials/icons.php app/views/pages/dashboard.php app/views/pages/analytics.php app/views/pages/search.php app/views/layouts/main.php tests/page-controller.php tests/search-controller.php; do
             php -l "$file" || exit 1
           done
       - name: Check overview ownership and rendered views
         run: php -d output_buffering=0 tests/page-controller.php
+      - name: Check search query feedback and rendered views
+        run: php -d output_buffering=0 tests/search-controller.php
