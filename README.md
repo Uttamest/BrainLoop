@@ -270,6 +270,8 @@ php tests/run.php --unit-only
 
 This explicitly reports database integration as not requested. A passing unit-only run does not mean the database/HTTP suites passed. Current dated results and environment limitations are recorded in [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
+For the current study controller without a database, run `php -d output_buffering=0 tests/study-controller.php`. It checks lifecycle and POST/deck request flow with synthetic collaborators; see [December 2 evidence and limits](docs/STUDY_CONTROLLER_CHECKS.md). It does not replace the required database/HTTP checks.
+
 For an optional check against **real XAMPP Apache and MySQL**, start those services first and run:
 
 ```powershell

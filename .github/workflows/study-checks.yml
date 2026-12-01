@@ -1,0 +1,30 @@
+name: Study checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.2', '8.3', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: none
+      - name: Check study controller and test dependency syntax
+        run: |
+          for file in app/controllers/StudyController.php app/core/helpers.php tests/study-controller.php; do
+            php -l "$file" || exit 1
+          done
+      - name: Check study lifecycle, request methods and deck selection
+        run: php -d output_buffering=0 tests/study-controller.php
