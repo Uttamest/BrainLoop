@@ -270,6 +270,8 @@ php tests/run.php --unit-only
 
 This explicitly reports database integration as not requested. A passing unit-only run does not mean the database/HTTP suites passed. Current dated results and environment limitations are recorded in [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
+For the current study controller without a database, run `php -d output_buffering=0 tests/study-controller.php`. It checks lifecycle and POST/deck request flow with synthetic collaborators; see [December 2 evidence and limits](docs/STUDY_CONTROLLER_CHECKS.md). It does not replace the required database/HTTP checks.
+
 For an optional check against **real XAMPP Apache and MySQL**, start those services first and run:
 
 ```powershell
@@ -351,8 +353,7 @@ The planned project timeline runs from **15 September to 8 December 2026**, with
 - [Team contributions](docs/TEAM_CONTRIBUTIONS.md), based on the contribution areas confirmed by the team.
 - [Lecture mapping and page references](docs/LECTURE_MAPPING.md), connecting the implementation and plan to all nine supplied lecture PDFs.
 - [Dated verification record](docs/VERIFICATION.md) and [local MySQL recovery note](docs/MYSQL_RECOVERY_NOTE.md).
-- [Dashboard and analytics controller checks](docs/PAGE_CONTROLLER_CHECKS.md): available scoped command, November 28 evidence and current full-application verification limits.
-- [Study result checks](docs/STUDY_RESULTS_CHECKS.md): December 1 zero-review feedback correction, shared-view command and current verification limits.
+
 
 The PDF and Markdown files are opened from the project folder. Apache deliberately blocks `/docs/` requests to keep internal project documents outside the public website.
 
