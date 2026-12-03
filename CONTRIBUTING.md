@@ -1,71 +1,90 @@
 # Contributing to BrainLoop
 
-Thank you for your interest in contributing to **BrainLoop**. Every improvement helps make the project a more focused, accessible, and reliable study tool.
+Thank you for your interest in contributing to **BrainLoop**. Every thoughtful contribution helps make BrainLoop a more focused, accessible, and reliable learning tool.
 
-This guide outlines the development standards, security requirements, and submission process for contributing to the project. Please review it before making changes.
+This guide explains how to set up a development environment, follow project conventions, maintain security, test changes, and submit contributions. Please read it before making changes.
 
-## 1. Get Started
+## 1. Getting Started
 
-Before making changes:
+Before contributing, make sure you have:
 
 1. Read the project documentation in `README.md`.
-2. Set up your own local development environment and initialize a separate database.
-3. Register your own development account.
-4. Verify that the application runs correctly before modifying the code.
+2. Set up your own local development environment.
+3. Initialized a separate local database for development and testing.
+4. Registered your own development account.
+5. Confirmed that the application runs correctly before making changes.
 
-Use your own local configuration and test data. Never use another contributor's credentials, database, or personal information.
+Use only your own local configuration, database, account, and test data. Never use another contributor's credentials, database, or personal information.
 
-## 2. Create a Focused Change
+## 2. Keep Contributions Focused
 
-- Create a dedicated branch for each feature, fix, or improvement.
-- Keep each contribution focused on one clearly defined objective.
-- Avoid unrelated refactoring, formatting changes, or unnecessary modifications.
-- Do not include generated files, local development data, or private information in your changes.
-- Follow the existing project conventions and architecture.
+Each contribution should address one clearly defined feature, bug, or improvement.
+
+- Create a dedicated branch for each change.
+- Keep changes small, relevant, and easy to review.
+- Avoid unrelated refactoring, formatting changes, or unnecessary file modifications.
+- Follow the existing coding conventions and project structure.
+- Do not include generated files, local development data, or private information.
+- Update relevant documentation when a change affects existing behavior or development procedures.
+
+A focused contribution makes reviews easier and reduces the risk of introducing unintended changes.
 
 ## 3. Preserve the Technology Stack
 
-BrainLoop uses a deliberately lightweight, server-rendered architecture. Contributions must preserve the existing technology stack:
+BrainLoop is intentionally built around a lightweight, server-rendered architecture. Contributions must preserve the existing technology stack:
 
-- PHP 8.2 or later
-- PDO with MySQL or MariaDB
-- HTML5
-- CSS3
-- Native HTML forms
-- Server-side rendering
+- **PHP 8.2 or later**
+- **PDO** with MySQL or MariaDB
+- **HTML5**
+- **CSS3**
+- **Native HTML forms**
+- **Server-side rendering**
 
-Do not introduce JavaScript, frontend frameworks, alternative database backends, external APIs, or package build steps.
+Do not introduce:
 
-Keep the implementation simple, maintainable, and consistent with the project's existing architecture.
+- JavaScript or JavaScript-based dependencies.
+- Frontend frameworks or client-side application architectures.
+- Alternative database backends.
+- External APIs or third-party runtime services.
+- Package managers, bundlers, or additional build steps.
+
+Keep implementations lightweight, maintainable, and consistent with the project's established architecture.
 
 ## 4. Follow the Project Architecture
 
-Keep responsibilities separated and place new functionality in the appropriate layer:
+Keep responsibilities clearly separated. Place new functionality in the appropriate application layer:
 
-- **Models:** Database queries, data access, and resource ownership checks.
-- **Services:** Business logic, study scheduling, and reusable application rules.
-- **Controllers:** Request handling, input coordination, and application flow.
-- **Views:** Reusable presentation and HTML rendering.
+| Layer | Responsibility |
+|---|---|
+| **Models** | Database queries, data access, and resource ownership checks. |
+| **Services** | Business logic, study scheduling, and reusable application rules. |
+| **Controllers** | Request handling, input coordination, and application flow. |
+| **Views** | Reusable presentation components and HTML rendering. |
 
-Avoid mixing database operations, business logic, request handling, and presentation in a single component.
+Avoid placing database operations, business logic, request handling, and presentation code in a single component.
+
+Prefer existing abstractions and reusable components over duplicated or unnecessarily complex implementations.
 
 ## 5. Security and Data Protection
 
-Security is a core requirement for every contribution. All changes must follow these practices:
+Security is a fundamental requirement for every contribution. All changes must follow these practices:
 
-- Use prepared statements for database queries.
+- Use PDO prepared statements for database queries.
 - Escape output appropriately before rendering it in HTML.
-- Validate and normalize input on the server.
+- Validate and normalize all untrusted input on the server.
 - Protect state-changing requests with CSRF tokens.
-- Enforce resource ownership checks for all private user data.
-- Use **POST** for all data-changing operations.
-- Never rely solely on client-side validation or interface restrictions for security.
+- Enforce authorization and resource ownership checks for private user data.
+- Use **POST** requests for all data-changing operations.
+- Regenerate session identifiers when appropriate, particularly after authentication.
+- Never rely exclusively on client-side validation or interface restrictions for security.
 
-Pay particular attention to authentication, authorization, session handling, data isolation, and access to user-owned resources.
+Pay particular attention to authentication, authorization, session management, user data isolation, and access to user-owned resources.
+
+Never expose sensitive information through error messages, application logs, URLs, or rendered pages.
 
 ## 6. Testing and Quality Checks
 
-Before opening a pull request, run the project's test suite:
+Before submitting a pull request, run the project's test suite:
 
 ```bash
 php tests/run.php
@@ -73,59 +92,71 @@ php tests/http.php
 php tests/http.php --subdirectory
 ```
 
-Also run PHP syntax checks on the PHP files you have changed.
+Also run PHP syntax checks on every PHP file you modify.
 
-Database tests must use isolated MySQL schemas and scoped test accounts. Do not run tests against production data or another user's development database.
+Database tests must use isolated MySQL schemas and dedicated test accounts. Never run tests against production data or another contributor's development database.
 
-When changing application logic, add meaningful tests covering the affected business rules, expected behavior, and relevant security scenarios.
+When modifying application logic, add meaningful tests covering:
 
-When changing the interface, also verify:
+- Expected functionality and application behavior.
+- Relevant business rules and edge cases.
+- Authentication, authorization, and resource ownership.
+- Input validation and other applicable security scenarios.
+
+For interface changes, also verify:
 
 - Keyboard navigation and usability.
 - Responsive layouts at **375px, 768px, 1024px, and 1440px**.
-- Consistent behavior across the affected pages and components.
+- Consistent presentation and behavior across affected pages and components.
 
-Report test results accurately. Do not claim that a check passed unless you actually ran it.
+Report verification results accurately. Do not claim that a test, syntax check, or quality check passed unless you actually ran it.
 
 ## 7. Pull Request Guidelines
 
-Keep pull requests focused, descriptive, and easy to review.
+Pull requests should be focused, descriptive, and straightforward to review.
 
-Include:
+Include the following information:
 
-1. **Problem:** Describe the issue or limitation being addressed.
-2. **Changes:** Explain what you changed and how the resulting behavior differs.
-3. **Verification:** List the checks and tests you actually ran, including any that failed or could not be completed.
-4. **Screenshots:** Include before-and-after screenshots when they help demonstrate visual changes.
+1. **Problem:** Explain the issue, limitation, or improvement being addressed.
+2. **Changes:** Summarize the implementation and describe how the behavior has changed.
+3. **Verification:** List the tests and checks you actually performed, including failures or checks you could not complete.
+4. **Screenshots:** Provide before-and-after screenshots when they help demonstrate interface changes.
 
-For screenshots, use sample study material only. Do not expose private user information, credentials, account details, or personal study history.
+For visual changes, use sample study material and test accounts in screenshots. Never expose real credentials, private user information, account details, or personal study and review history.
+
+Before submitting, review the complete diff to ensure that it contains only the intended changes.
 
 ## 8. Files and Information That Must Never Be Committed
 
-Never include the following in a contribution:
+Never include the following in a commit or pull request:
 
 - Database files, database dumps, or production data.
-- Credentials, passwords, password hashes, or API secrets.
-- Session files or authentication data.
-- Private environment files or local configuration.
-- Personal information or private study and review history.
+- Passwords, credentials, password hashes, or API secrets.
+- Session files, authentication tokens, or other authentication data.
+- Private environment files or machine-specific configuration.
+- Personal information or private user study and review history.
+- Generated files or temporary development artifacts that do not belong in the repository.
 
-Before submitting a pull request, inspect your changes and ensure that no sensitive or generated files have been included.
+Check your staged changes before committing. Pay particular attention to configuration files, database exports, logs, and files containing sensitive information.
 
 ## 9. Reporting Security Vulnerabilities
 
-Do not disclose potential security vulnerabilities in public issues or pull requests.
+Do not disclose suspected security vulnerabilities through public issues, discussions, or pull requests.
 
-Report suspected vulnerabilities privately by following the instructions in [`SECURITY.md`](SECURITY.md).
+Report potential vulnerabilities privately using the procedure described in [`SECURITY.md`](SECURITY.md).
 
-Provide enough information to explain the potential issue and reproduce it safely, without exposing real user data or credentials.
+Provide enough information to explain the suspected vulnerability and reproduce it safely. Do not include real user data, credentials, or other sensitive information in your report.
 
 ## 10. License and Project Attribution
 
 By submitting a contribution, you agree that your contribution is made available under the project's **MIT License**.
 
-Preserve the existing project team attribution exactly as documented in the repository. Do not invent or modify institutional affiliations, contributor biographies, academic credentials, or organizational endorsements.
+Please preserve the existing project team attribution exactly as documented in the repository.
+
+Do not invent or modify institutional affiliations, contributor biographies, academic credentials, or organizational endorsements.
 
 ---
 
-Thank you for helping make **BrainLoop** better. Thoughtful, secure, well-tested contributions are always welcome.
+Thank you for helping improve **BrainLoop**.
+
+Every thoughtful contribution matters. We appreciate improvements that make the application more useful, secure, accessible, and reliable.
