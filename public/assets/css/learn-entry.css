@@ -1,0 +1,89 @@
+/*
+ * learn-entry.css - Learn entry points, the public Learn guide cards and the mobile bottom bar.
+ * Loaded fourth on every page, after styles.css, responsive.css and polish.css.
+ * learn.css loads after it, but only on the Learn pages.
+ */
+
+/* Entry points shared by decks, Dashboard, scheduled reviews, and the public guide. */
+.learn-entry { display: flex; align-items: center; gap: 21px; margin: 0 0 27px; padding: 26px; border: 1px solid #e0dbf3; border-radius: 15px; background: #f1eefb; }
+.learn-entry > div:not(.learn-entry-actions) { flex: 1; min-width: 0; }
+.learn-entry-icon { display: grid; place-items: center; flex: 0 0 51px; width: 51px; height: 51px; border: 1px solid #ded6f6; border-radius: 14px; color: #5144c7; background: #e9e3fc; }
+.learn-entry h2 { margin: 0 0 7px; color: #252b44; font-size: 1.25rem; font-weight: 650; line-height: 1.5; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.app-main .learn-entry p:not(.eyebrow) { max-width: 570px; margin: 0; color: #68627d; font-size: .875rem; line-height: 1.8; }
+.app-main .learn-entry .eyebrow { margin: 0 0 6px; color: #6253b2; font-size: .6875rem; letter-spacing: .09em; }
+.learn-entry-actions { display: flex; flex-direction: column; align-items: stretch; gap: 9px; min-width: 156px; }
+.learn-entry-actions > form { display: flex; margin: 0; }
+.learn-entry-actions .btn { width: 100%; min-height: 43px; white-space: nowrap; }
+.learn-entry-compact { padding: 22px 24px; }
+.learn-entry-compact h2 { font-size: 1.0625rem; }
+.learn-entry-compact > .btn { flex-shrink: 0; }
+.learn-entry-dashboard { flex-wrap: wrap; gap: 16px; }
+.learn-entry-dashboard .learn-entry-actions { flex-direction: row; flex-basis: 100%; padding-left: 67px; }
+.learn-entry-dashboard .learn-entry-actions > .btn,
+.learn-entry-dashboard .learn-entry-actions > form { flex: 1; }
+.app-main p.learn-activity-note { margin: 20px 0 14px; color: #5f6b7c; font-size: .75rem; line-height: 1.75; }
+
+/* Learn guide cards on the Features and How it works pages. */
+.learn-guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 23px; }
+.learn-guide-grid-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.learn-guide-grid > article { min-width: 0; padding: 30px; border: 1px solid #e4e2ed; border-radius: 15px; background: #fff; }
+.learn-guide-icon { display: grid; place-items: center; width: 49px; height: 49px; margin-bottom: 23px; border-radius: 13px; color: #5144c7; background: #f0edfc; }
+.learn-guide-grid > article:nth-child(2) .learn-guide-icon { color: #08796c; background: #e9f7f3; }
+.learn-guide-grid h3 { margin: 0 0 13px; color: #252b44; font-size: 1.25rem; line-height: 1.5; letter-spacing: -.025em; }
+.learn-guide-grid p { margin: 0; color: #5f6b7c; font-size: 1rem; line-height: 1.8; }
+.learn-guide-grid article > span:last-child:not(.learn-guide-icon) { display: block; margin-top: 23px; padding-top: 18px; border-top: 1px solid #e9e6f1; color: #746d87; font-size: .8125rem; line-height: 1.8; }
+.learn-guide p.learn-guide-note { margin: 25px 0 13px; color: #5f6b7c; font-size: .875rem; line-height: 1.8; }
+.learn-guide-details { max-width: 800px; margin: 33px 0 28px; }
+.learn-guide-details h3 { margin: 26px 0 9px; font-size: 1.125rem; letter-spacing: -.02em; line-height: 1.6; }
+.learn-guide-details p { margin: 0 0 16px; color: #5f6b7c; font-size: 1rem; line-height: 1.85; }
+#guide-learn { scroll-margin-top: 90px; }
+/* About page: team role line. */
+.team-card .team-role { min-height: 44px; font-size: .75rem; line-height: 1.7; }
+
+/* Up to 1200px: the Learn entry buttons move below the text. */
+@media (max-width: 1200px) {
+  .learn-entry { flex-wrap: wrap; gap: 17px; }
+  .learn-entry > div:not(.learn-entry-actions) { flex-basis: calc(100% - 70px); }
+  .learn-entry-actions { flex-direction: row; flex-basis: 100%; padding-left: 68px; }
+  .learn-entry-actions > .btn,
+  .learn-entry-actions > form { flex: 1; }
+  .learn-entry-compact > .btn { margin-left: 68px; }
+}
+
+/* Up to 900px: guide cards in one column. */
+@media (max-width: 900px) {
+  .learn-guide-grid { grid-template-columns: minmax(0, 1fr); }
+  .learn-guide-grid > article { padding: 27px; }
+  .learn-guide-icon { margin-bottom: 19px; }
+}
+
+/* Bottom app bar with six links (responsive.css only shows the bar on phones). */
+@media (max-width: 768px) {
+  .mobile-app-nav { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .mobile-app-nav > a { min-width: 0; padding-inline: 2px; color: #5f6b7c; font-size: .6875rem; font-weight: 550; line-height: 1.7; }
+  .mobile-app-nav > a[aria-current] { color: #5144c7; background: #f0edff; font-weight: 650; box-shadow: inset 0 3px 0 #5144c7; }
+  .mobile-app-nav > a:hover:not([aria-current]) { color: #5144c7; background: #f8f6fe; }
+  .mobile-app-nav > a > .icon { width: 19px; height: 19px; }
+}
+/* Very narrow phones: smaller bottom bar labels. */
+@media (max-width: 359px) { .mobile-app-nav > a { font-size: .625rem; } }
+
+/* Phones (up to 600px): smaller Learn entry boxes and guide cards. */
+@media (max-width: 600px) {
+  .learn-entry { padding: 22px 20px; gap: 14px; border-radius: 13px; }
+  .learn-entry-icon { flex-basis: 39px; width: 39px; height: 39px; border-radius: 11px; }
+  .learn-entry-icon > .icon { width: 22px; height: 22px; }
+  .learn-entry > div:not(.learn-entry-actions) { flex-basis: calc(100% - 53px); }
+  .learn-entry h2 { font-size: 1.125rem; }
+  .app-main .learn-entry p:not(.eyebrow) { font-size: .875rem; }
+  .learn-entry-actions,
+  .learn-entry-dashboard .learn-entry-actions { padding-left: 0; gap: 9px; }
+  .learn-entry-actions .btn { min-height: 44px; padding-inline: 11px; font-size: .8125rem; }
+  .learn-entry-compact > .btn { width: 100%; margin-left: 0; }
+  .learn-guide-grid > article { padding: 26px 23px; }
+  .learn-guide-grid h3 { font-size: 1.1875rem; }
+  .learn-guide-grid p,
+  .learn-guide-details p { font-size: .9375rem; }
+  .learn-guide-details h3 { font-size: 1.0625rem; }
+  .team-card .team-role { min-height: 0; margin-bottom: 12px; font-size: .75rem; }
+}
