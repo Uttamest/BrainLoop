@@ -21,10 +21,12 @@ jobs:
           php-version: ${{ matrix.php }}
           coverage: none
           tools: none
-      - name: Check study controller and test dependency syntax
+      - name: Check study controller, scheduler and test dependency syntax
         run: |
-          for file in app/controllers/StudyController.php app/core/helpers.php tests/study-controller.php; do
+          for file in app/controllers/StudyController.php app/services/Scheduler.php app/core/helpers.php tests/study-controller.php tests/scheduler-load.php; do
             php -l "$file" || exit 1
           done
+      - name: Check Scheduler loads without construction
+        run: php -d output_buffering=0 tests/scheduler-load.php
       - name: Check study lifecycle, request methods and deck selection
         run: php -d output_buffering=0 tests/study-controller.php
