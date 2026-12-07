@@ -52,9 +52,9 @@ No institution, course, instructor, or academic affiliation is implied by this p
 
 ## Quick start with XAMPP
 
-These steps are for a fresh Windows installation using the supplied `BrainLoop-XAMPP.zip` package. The clean package intentionally excludes private database credentials and runtime data so that each installation can create its own configuration.
+Use the current [GitHub source](https://github.com/Uttamest/BrainLoop): select **Code → Download ZIP**, or clone the repository. A fresh checkout excludes local database settings and runtime data so that each installation can create its own configuration. Preserve your existing private settings when updating an installed copy.
 
-1. **Extract and copy the project.** Extract the ZIP and copy the complete `BrainLoop` folder to `C:\xampp\htdocs\BrainLoop`. The project root must contain `index.php`, `.htaccess`, `app`, and `public`. Do not create an extra nested `BrainLoop` folder.
+1. **Extract and copy the project.** Extract the source and copy the complete project folder to `C:\xampp\htdocs\BrainLoop`. The project root must contain `index.php`, `.htaccess`, `app`, `public`, and `database`. Do not create an extra nested folder. Use this source tree rather than an older bundled archive.
 2. **Start the services.** Open the XAMPP Control Panel and start **Apache** and **MySQL**. Depending on the XAMPP version, its MySQL service may run MariaDB; BrainLoop supports both.
 3. **Open BrainLoop.** Visit [http://localhost/BrainLoop/](http://localhost/BrainLoop/).
 4. **Configure the database.** On the fresh-install **Set up BrainLoop** screen, use `127.0.0.1` as the host, `3306` as the port unless you changed it, and choose a new database name such as `brainloop`.
@@ -77,7 +77,7 @@ Database records are stored by MySQL/MariaDB, not in the source folder. Copying 
 
 ### Command-line setup
 
-The browser installer is intended for a fresh local installation. The XAMPP CLI provisioning script creates the database and a dedicated database account, generates a random password, and writes the private configuration without printing the password. It does not create a BrainLoop login account.
+For a fresh local installation, use the browser installer above. For an existing manually configured installation, `scripts/setup.php` applies the checked-in schema using your configured database identity. It does not create a database account or write private configuration. First follow the manual database setup below.
 
 Run these commands in PowerShell from the project folder:
 
@@ -87,7 +87,6 @@ $env:Path = "C:\xampp\php;" + $env:Path
 php -v
 php --ini
 php -m
-php scripts/setup-xampp.php
 php scripts/setup.php
 ```
 
@@ -106,7 +105,7 @@ Alternatively, call the executable directly:
 & "C:\xampp\php\php.exe" scripts/setup.php
 ```
 
-The XAMPP provisioning script uses the local database administrator connection, which is commonly `root` with an empty password on an unchanged installation. If your administrator credentials differ, provide `BRAINLOOP_ADMIN_DB_USER` and `BRAINLOOP_ADMIN_DB_PASSWORD` privately before running the script. The script preserves an existing local configuration. The application itself uses its dedicated database account, not the administrator account.
+The application uses its dedicated database account. Keep administrator credentials private and use them only for local provisioning. The CLI script preserves existing rows and does not create a learning account or review history.
 
 ### PHP development server
 
@@ -126,16 +125,10 @@ Use this method when you prefer to create the database and application account y
 2. Create a new database named `brainloop` with the `utf8mb4_unicode_ci` collation. If a database with that name already contains data, preserve it and choose a different name instead of replacing its tables.
 3. Select the new database, open **Import**, choose `database/schema.mysql.sql`, and run the import. The schema creates `users`, `decks`, `flashcards`, `card_progress`, `review_history`, and `login_attempts`.
 4. Create a separate database account, such as `brainloop_app` at host `127.0.0.1`, with a strong password. Grant database-specific privileges on this database only: `SELECT`, `INSERT`, `UPDATE`, `DELETE`, `CREATE`, `INDEX`, and `REFERENCES`. Do not use the database administrator account for normal application access.
-5. Create the ignored `app/config.local.php` file using the example in [MySQL connection settings](#mysql-connection-settings). Enter your actual database name, account, and password. Do not replace an existing private configuration without checking which database it uses.
+5. Create the ignored `app/config.local.php` file using the example in [Configuration](#configuration). Enter your actual database name, account, and password. Do not replace an existing private configuration without checking which database it uses.
 6. Run `php scripts/diagnose.php`, open [http://localhost/BrainLoop/](http://localhost/BrainLoop/), and register your BrainLoop account. Replace `BrainLoop` in the URL if you used a different folder name.
 
 Both setup methods use the same schema. Neither creates a default learning account or fabricated review history.
-
-### Optional Apache virtual host
-
-The optional `scripts/setup-apache.ps1` script configures a separate [http://brainloop.localhost](http://brainloop.localhost) virtual host pointing to `public/`. It is not needed for the normal `/BrainLoop/` XAMPP installation.
-
-The script defaults to `C:\xampp` (override with `-XamppPath`), backs up the virtual-host configuration, validates its changes, and rolls back if validation fails. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) before using it.
 
 ### Enabling the PHP MySQL extension on Windows
 
@@ -250,9 +243,9 @@ These checks cover lifecycle and POST/deck request flow using synthetic collabor
 
 ### Additional test commands
 
-The broader database and HTTP test runners described below may not be present in the current main source. Check the current checkout and `docs/VERIFICATION.md` before relying on them.
+The source checkout includes a combined test runner and root/subdirectory HTTP checks. See `docs/VERIFICATION.md` for the dated results and limits.
 
-When those runners are available, the dependency-free scheduler, database, model, analytics, and security-helper tests can be invoked with:
+Run the isolated service/controller/rendering checks, real MySQL persistence/provisioning checks, and HTTP flows with:
 
 ```powershell
 php tests/run.php
@@ -276,7 +269,7 @@ The MySQL tests create randomly named `brainloop_test_...` databases and scoped 
 
 The HTTP suite starts and stops its own localhost PHP server and requires CLI `proc_open`, `allow_url_fopen`, and DOM. The `--subdirectory` option exercises the same forms and study workflow through the root entry point mounted at `/BrainLoop/`, including path-aware links and redirects. A nonzero exit code indicates failure.
 
-To run only deterministic scheduling, input/output, and URL unit checks without a database, use:
+To run the available scheduler, controller, rendering and class-loading checks without a database, use:
 
 ```powershell
 php tests/run.php --unit-only
@@ -284,13 +277,7 @@ php tests/run.php --unit-only
 
 A passing unit-only run means only that the selected unit checks passed; it does not mean database or HTTP integration tests passed.
 
-For an optional test against real XAMPP Apache and MySQL, start both services first and run the following **when `tests/apache-copy.php` is available**:
-
-```powershell
-php tests/apache-copy.php
-```
-
-This test creates a disposable project copy under XAMPP `htdocs`, exercises browser-based database setup and the study workflow over HTTP, then removes the copy, test database, and generated test user. It is designed to preserve existing installed data. The default XAMPP path is `C:\xampp`; override it with `BRAINLOOP_TEST_XAMPP_PATH` when needed. The test uses `BRAINLOOP_TEST_DB_USER`, `BRAINLOOP_TEST_DB_PASSWORD`, and `BRAINLOOP_TEST_DB_PORT` for local database administrator settings. It requires a running XAMPP Apache/MySQL installation and is not part of GitHub CI.
+The automated HTTP checks use PHP's development server. They do not establish real XAMPP Apache or production-host behavior.
 
 To lint the PHP source files from PowerShell:
 
@@ -304,7 +291,7 @@ Get-ChildItem app, public, scripts, tests -Recurse -Filter *.php | ForEach-Objec
 }
 ```
 
-The GitHub Actions workflow is configured to check extensions, PHP syntax, and MySQL/MariaDB tests on PHP 8.2, 8.3, and 8.4, at both the hostname root and a mounted `/BrainLoop/` path using an isolated MariaDB service. Check the actual workflow run for its result. See [docs/TESTING.md](docs/TESTING.md) for functional and responsive QA and screenshot instructions. Local interface screenshots are stored in `docs/screenshots/` when included in the checkout.
+The **Application checks** workflow checks PHP syntax, the combined suites, and HTTP flows on PHP 8.2, 8.3 and 8.4 with an isolated MariaDB service. Check the actual workflow run for its result. See [runtime verification](docs/RUNTIME_RECOVERY.md) for browser and responsive checks performed on December 7.
 
 ## Backup, restore, and updates
 
@@ -341,7 +328,7 @@ Use the actual database name, port, and an authorized backup account. Do not app
 4. Verify login, deck and card ownership, review history, due dates, and analytics.
 5. Keep the original installation unchanged until the restore has been verified.
 
-When updating source files, preserve the installed `app/config.local.php` and private storage files. Do not replace user data with demo content. For production, enable HTTPS, restrict the application account to its own database, keep private paths inaccessible, and follow [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+When updating source files, preserve the installed `app/config.local.php` and private storage files. Do not replace user data with demo content. For production, enable HTTPS, restrict the application account to its own database, keep private paths inaccessible, and follow [the security policy](SECURITY.md).
 
 ## Optional sample flashcards
 
@@ -399,8 +386,8 @@ BrainLoop/
 ├── database/                 # MySQL schema definition
 ├── scripts/                  # Setup and optional sample content
 ├── tests/                    # PHP test runners
-├── docs/                     # Scheduling, deployment, and manual QA
-├── .github/workflows/ci.yml  # GitHub Actions workflow
+├── docs/                     # Scheduling and dated verification evidence
+├── .github/workflows/        # Focused and full application checks
 ├── .env.example               # Environment-variable reference; not auto-loaded
 ├── CONTRIBUTING.md
 ├── SECURITY.md
@@ -422,7 +409,7 @@ For a dedicated production host:
 - Keep PHP and the database server on maintained security releases.
 - Use Apache with `mod_rewrite` and the supplied `public/.htaccess`, or configure Nginx to send application routes to `public/index.php`.
 
-Security safeguards include password hashing, login throttling, session regeneration, HttpOnly/SameSite cookies, CSRF tokens, prepared SQL statements, output escaping, ownership checks, POST-only mutation, and duplicate-review prevention. See [SECURITY.md](SECURITY.md) for responsible vulnerability reporting and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for server configuration, database privileges, backups, HTTPS termination, and portability limitations.
+Security safeguards include password hashing, login throttling, session regeneration, HttpOnly/SameSite cookies, CSRF tokens, prepared SQL statements, output escaping, ownership checks, POST-only mutation, and duplicate-review prevention. See [SECURITY.md](SECURITY.md) for responsible vulnerability reporting and host configuration requirements.
 
 BrainLoop does not currently provide email delivery, email verification, or password-reset emails.
 
@@ -432,15 +419,12 @@ The project documentation includes implementation details and materials prepared
 
 The planned project timeline runs from **15 September to 8 December 2026**. The presentation and submission date is **8 December 2026**. These dates describe the plan; they are not a completed activity log.
 
-- [Detailed project report (PDF)](docs/BrainLoop_Project_Report.pdf) · [Editable report source](docs/PROJECT_REPORT.md) — requirements, use cases, architecture, MySQL data dictionary, workflows, security, testing, traceability, risks, installation, and presentation plan.
-- [Project plan](docs/PROJECT_PLAN.md) — timeline, milestones, rehearsal week, and presentation date.
-- [Team contributions](docs/TEAM_CONTRIBUTIONS.md) — contribution areas confirmed by the team.
-- [Lecture mapping](docs/LECTURE_MAPPING.md) — implementation and plan references to the nine supplied lecture PDFs.
 - [Verification record](docs/VERIFICATION.md) — dated test results and environment limitations.
-- [MySQL recovery note](docs/MYSQL_RECOVERY_NOTE.md) — local database recovery guidance.
-- [Testing guide](docs/TESTING.md) — functional, responsive, and screenshot QA.
+- [Runtime recovery and browser checks](docs/RUNTIME_RECOVERY.md) — current runnable source, full HTTP checks and responsive verification.
+- [Authentication loading](docs/AUTH_CONTROLLER_CHECKS.md), [deck imports](docs/DECK_CONTROLLER_CHECKS.md) and [form accessibility](docs/FORM_ACCESSIBILITY_CHECKS.md) — focused December 7 checks.
+- [Core service recovery](docs/CORE_RECOVERY_CHECKS.md) — actual persistence and local setup checks.
+- [Overview](docs/PAGE_CONTROLLER_CHECKS.md), [study lifecycle](docs/STUDY_CONTROLLER_CHECKS.md) and [study results](docs/STUDY_RESULTS_CHECKS.md) — scoped behavior checks.
 - [Scheduling details](docs/SCHEDULING.md) — review intervals, rules, and examples.
-- [Deployment guide](docs/DEPLOYMENT.md) — XAMPP, Apache/Nginx, HTTPS, and hosting guidance.
 
 These internal project documents are opened from the project folder. Apache deliberately blocks `/docs/` requests so that internal documentation is not served as part of the public website.
 

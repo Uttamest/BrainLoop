@@ -1,5 +1,16 @@
 # Verification
 
+## Current runtime verification — December 7, 2026 (Asia/Seoul)
+
+The public runtime, styles, schema and full HTTP checks have been recovered while
+preserving the team's newer controllers and Scheduler. See
+[runtime recovery evidence](RUNTIME_RECOVERY.md) for the exact source provenance,
+66 passing PHP syntax checks, 13 passing suites, 87 root HTTP checks, 90 mounted
+HTTP checks and the actual browser/responsive flow inspected with disposable data.
+Earlier entries below describe the historical checkout tested at that time;
+their missing-runtime limitations are superseded by this dated recovery.
+CI outcomes remain attached to the corresponding GitHub pull requests.
+
 ## Installer controller checks — November 27, 2026 (Asia/Seoul)
 
 The installer controller was refactored in `f8f4ac1`. This increment adds independent regressions on top of main `211569d`, preserving that controller and the updated team license. PR #3 was closed without merging, so its runtime restoration and other checks are absent from this branch.
