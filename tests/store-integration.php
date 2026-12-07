@@ -149,10 +149,21 @@ check('a current locking read rejects a card rescheduled after an older snapshot
     try {
         progress($snapshot, $card); // Establish the older consistent-read snapshot.
         expect($store->review($owner, $card, 'good', false, 'snapshot-first') === true, 'First review did not complete.');
+        $committedProgress = progress($pdo, $card);
         $history = historyCount($pdo);
-        rejected(static fn() => (new Store($snapshot))->review($owner, $card, 'easy', false, 'snapshot-stale'));
-        expect(historyCount($pdo) === $history, 'A stale snapshot produced another committed review.');
-    } finally { $snapshot->rollBack(); }
+        $rejected = false;
+        try { (new Store($snapshot))->review($owner, $card, 'easy', false, 'snapshot-stale'); }
+        catch (DomainException) { $rejected = true; }
+        catch (PDOException $error) {
+            // Newer MariaDB may reject the older snapshot at the progress-row lock.
+            if (($error->errorInfo[1] ?? null) !== 1020) { throw $error; }
+            $rejected = true;
+        }
+        expect($rejected, 'The stale snapshot should not accept another review.');
+    } finally {
+        if ($snapshot->inTransaction()) { $snapshot->rollBack(); }
+    }
+    expect(progress($pdo, $card) === $committedProgress && historyCount($pdo) === $history, 'A stale attempt changed committed progress or history.');
     expect((int) progress($pdo, $card)['total_reviews'] === 1, 'A stale snapshot changed the scheduled review count.');
 });
 
