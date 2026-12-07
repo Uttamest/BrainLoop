@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1124" width="1200" height="1124" role="img" aria-labelledby="t d" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <title id="t">Study session (Due review / Practice): UML state machine</title>
+  <desc id="d">State machine of the traditional study session kept in $_SESSION['study'] by StudyController: the question is shown, the answer is revealed, a rating is saved, and the session ends as completed or finished early.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1,1.5 L11,6 L1,10.5" fill="none" stroke="#1B1F4B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="1124" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="40" y="52" font-size="28" font-weight="700" fill="#1B1F4B">Study session state machine (Due review / Practice)</text>
+  <text x="40" y="80" font-size="16" fill="#4B5563">Traditional study session in StudyController: one temporary $_SESSION['study'] array; each accepted rating is saved to MySQL at once.</text>
+
+  <!-- Top row: start, choice, no-session end -->
+  <circle cx="80" cy="150" r="10" fill="#1B1F4B"/>
+  <polygon points="520,132 538,150 520,168 502,150" fill="#FFFFFF" stroke="#1B1F4B" stroke-width="1.8"/>
+  <circle cx="1110" cy="150" r="13" fill="#FFFFFF" stroke="#1B1F4B" stroke-width="2"/>
+  <circle cx="1110" cy="150" r="8" fill="#1B1F4B"/>
+
+  <!-- Composite state -->
+  <rect x="60" y="214" width="1080" height="526" rx="14" fill="#FFFFFF" stroke="#1B1F4B" stroke-width="1.8"/>
+  <path d="M60,280 V228 Q60,214 74,214 H1126 Q1140,214 1140,228 V280 Z" fill="#F6F7FB" stroke="#1B1F4B" stroke-width="1.8"/>
+  <text x="80" y="242" font-size="17" font-weight="700" fill="#1B1F4B">Active study session</text>
+  <text x="80" y="268" font-size="15" fill="#4B5563">$_SESSION['study']: mode 'due' | 'practice', queue (≤ 200 owned card IDs), total, completed, ratings, revealed, nonce</text>
+
+  <!-- Inner initial -->
+  <circle cx="100" cy="378" r="8" fill="#1B1F4B"/>
+
+  <!-- Simple states -->
+  <g fill="#F3F1FF" stroke="#6C5CE7" stroke-width="1.8">
+    <rect x="150" y="310" width="300" height="136" rx="10"/>
+    <rect x="740" y="310" width="300" height="136" rx="10"/>
+  </g>
+  <g stroke="#6C5CE7" stroke-width="1.6">
+    <line x1="150" y1="346" x2="450" y2="346"/>
+    <line x1="740" y1="346" x2="1040" y2="346"/>
+  </g>
+  <g font-size="15" fill="#1B1F4B">
+    <text x="300" y="334" font-size="17" font-weight="700" fill="#4C3DC4" text-anchor="middle">Question shown</text>
+    <text x="164" y="368">revealed = false</text>
+    <text x="164" y="388">entry / skip deleted cards and, in</text>
+    <text x="164" y="408">due mode, not-due cards (total − 1)</text>
+    <text x="164" y="428">do / show the question only</text>
+
+    <text x="890" y="334" font-size="17" font-weight="700" fill="#4C3DC4" text-anchor="middle">Answer revealed</text>
+    <text x="754" y="368">revealed = true</text>
+    <text x="754" y="388">do / show the answer, explanation</text>
+    <text x="754" y="408">and the rating buttons (Again,</text>
+    <text x="754" y="428">Hard, Good, Easy)</text>
+  </g>
+
+  <!-- Choice inside composite -->
+  <polygon points="595,502 613,520 595,538 577,520" fill="#FFFFFF" stroke="#1B1F4B" stroke-width="1.8"/>
+
+  <!-- Result states -->
+  <g fill="#E7F6F4" stroke="#0F9D8E" stroke-width="1.8">
+    <rect x="420" y="800" width="350" height="114" rx="10"/>
+    <rect x="800" y="800" width="340" height="114" rx="10"/>
+  </g>
+  <g stroke="#0F9D8E" stroke-width="1.6">
+    <line x1="420" y1="836" x2="770" y2="836"/>
+    <line x1="800" y1="836" x2="1140" y2="836"/>
+  </g>
+  <g font-size="15" fill="#1B1F4B">
+    <text x="595" y="824" font-size="17" font-weight="700" fill="#0B6E63" text-anchor="middle">Completed</text>
+    <text x="434" y="858">abandoned = false</text>
+    <text x="434" y="878">entry / store study_result and</text>
+    <text x="434" y="898">unset $_SESSION['study']</text>
+
+    <text x="970" y="824" font-size="17" font-weight="700" fill="#0B6E63" text-anchor="middle">Finished early</text>
+    <text x="814" y="858">abandoned = true</text>
+    <text x="814" y="878">entry / store study_result and</text>
+    <text x="814" y="898">unset $_SESSION['study']</text>
+  </g>
+
+  <!-- Final state -->
+  <circle cx="785" cy="980" r="13" fill="#FFFFFF" stroke="#1B1F4B" stroke-width="2"/>
+  <circle cx="785" cy="980" r="8" fill="#1B1F4B"/>
+
+  <!-- Notes -->
+  <g fill="#F6F7FB" stroke="#9AA3B5" stroke-width="1.6">
+    <rect x="730" y="556" width="395" height="164" rx="10"/>
+    <rect x="60" y="940" width="420" height="76" rx="10"/>
+  </g>
+  <line x1="440" y1="940" x2="440" y2="914" stroke="#9AA3B5" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <line x1="960" y1="556" x2="894" y2="496" stroke="#9AA3B5" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <g font-size="15" fill="#1B1F4B">
+    <text x="744" y="580" font-weight="700">Rating effect (Store::review)</text>
+    <text x="744" y="602">due: card_progress + review_history row</text>
+    <text x="744" y="622">practice: review_history only (is_practice = 1)</text>
+    <text x="744" y="642">if saved: completed + 1, ratings[r] + 1;</text>
+    <text x="744" y="662">then next queue card, revealed = false, new nonce</text>
+    <text x="744" y="684">Stale nonce: flash + redirect, no extra credit.</text>
+    <text x="744" y="704">Rate before reveal: HTTP 409; bad rating: 422.</text>
+
+    <text x="74" y="964">GET /study/results shows 'Session complete' only</text>
+    <text x="74" y="984">if not abandoned and completed ≥ total;</text>
+    <text x="74" y="1004">otherwise 'Session finished'.</text>
+  </g>
+
+  <!-- Transitions -->
+  <g fill="none" stroke="#1B1F4B" stroke-width="1.8" stroke-linejoin="round">
+    <path d="M90,150 H502" marker-end="url(#arrow)"/>
+    <path d="M538,150 H1097" marker-end="url(#arrow)"/>
+    <path d="M520,168 V214" marker-end="url(#arrow)"/>
+    <path d="M108,378 H150" marker-end="url(#arrow)"/>
+    <path d="M450,378 H740" marker-end="url(#arrow)"/>
+    <path d="M890,446 V520 H613" marker-end="url(#arrow)"/>
+    <path d="M577,520 H380 V446" marker-end="url(#arrow)"/>
+    <path d="M595,538 V800" marker-end="url(#arrow)"/>
+    <path d="M200,446 V857 H420" marker-end="url(#arrow)"/>
+    <path d="M980,740 V800" marker-end="url(#arrow)"/>
+    <path d="M595,914 V980 H772" marker-end="url(#arrow)"/>
+    <path d="M970,914 V980 H798" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- Transition labels (white halo) -->
+  <g font-size="15" fill="#1B1F4B" paint-order="stroke" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">
+    <text x="296" y="142" text-anchor="middle"><tspan fill="#0B6E63">POST /study/start</tspan> <tspan fill="#4C3DC4">[mode 'due' or 'practice']</tspan></text>
+    <text x="818" y="142" text-anchor="middle"><tspan fill="#4C3DC4">[no eligible cards]</tspan> / flash, redirect; no session</text>
+    <text x="532" y="198"><tspan fill="#4C3DC4">[cards found]</tspan> / create $_SESSION['study'] with a new nonce</text>
+
+    <text x="595" y="352" text-anchor="middle"><tspan fill="#0B6E63">POST /study/reveal</tspan> <tspan fill="#4C3DC4">[valid nonce]</tspan></text>
+    <text x="595" y="370" text-anchor="middle">/ revealed = true</text>
+
+    <text x="878" y="470" text-anchor="end"><tspan fill="#0B6E63">POST /study/rate</tspan> <tspan fill="#4C3DC4">[valid nonce,</tspan></text>
+    <text x="878" y="490" text-anchor="end" fill="#4C3DC4">rating in Scheduler::RATINGS]</text>
+    <text x="878" y="510" text-anchor="end">/ Store::review(), next card</text>
+
+    <text x="478" y="512" text-anchor="middle" fill="#4C3DC4">[cards remain]</text>
+
+    <text x="607" y="610" fill="#4C3DC4">[queue empty]</text>
+    <text x="607" y="630">/ finish(false)</text>
+
+    <text x="212" y="600" fill="#4C3DC4">[no card left after</text>
+    <text x="212" y="620" fill="#4C3DC4">skipping]</text>
+    <text x="212" y="640">/ finish(false)</text>
+
+    <text x="968" y="764" text-anchor="end" fill="#0B6E63">POST /study/exit (any substate)</text>
+    <text x="968" y="784" text-anchor="end">/ finish(true)</text>
+  </g>
+
+  <!-- Legend -->
+  <g font-size="15" fill="#1B1F4B">
+    <text x="40" y="1056" font-weight="700">Legend</text>
+    <circle cx="112" cy="1051" r="7" fill="#1B1F4B"/>
+    <text x="125" y="1056">initial</text>
+    <circle cx="196" cy="1051" r="8" fill="#FFFFFF" stroke="#1B1F4B" stroke-width="1.6"/>
+    <circle cx="196" cy="1051" r="4.5" fill="#1B1F4B"/>
+    <text x="210" y="1056">final</text>
+    <polygon points="270,1042 279,1051 270,1060 261,1051" fill="#FFFFFF" stroke="#1B1F4B" stroke-width="1.6"/>
+    <text x="287" y="1056">choice</text>
+    <rect x="352" y="1042" width="26" height="18" rx="4" fill="#F3F1FF" stroke="#6C5CE7" stroke-width="1.6"/>
+    <text x="386" y="1056">substate</text>
+    <rect x="470" y="1042" width="26" height="18" rx="4" fill="#E7F6F4" stroke="#0F9D8E" stroke-width="1.6"/>
+    <text x="504" y="1056">result state</text>
+    <rect x="612" y="1042" width="26" height="18" rx="4" fill="#FFFFFF" stroke="#1B1F4B" stroke-width="1.6"/>
+    <text x="646" y="1056">composite state (exit edge leaves from its border)</text>
+    <text x="40" y="1082"><tspan fill="#0B6E63">POST /route</tspan> trigger&#160;&#160;&#160;·&#160;&#160;&#160;<tspan fill="#4C3DC4">[guard]</tspan> condition&#160;&#160;&#160;·&#160;&#160;&#160;/ effect&#160;&#160;&#160;·&#160;&#160;&#160;entry / do = state behaviour&#160;&#160;&#160;·&#160;&#160;&#160;session data is a PHP array, not an entity class</text>
+  </g>
+</svg>

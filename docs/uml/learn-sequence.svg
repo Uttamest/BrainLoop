@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 2316" width="1200" height="2316" role="img" aria-labelledby="t d" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <title id="t">Learn: one accepted answer</title>
+  <desc id="d">UML sequence diagram of one Learn answer: the browser posts to public/index.php, LearnController checks the nonce (a break fragment redirects stale requests), reloads the owned card and answer pool through Store, LearnSession grades the answer, persist() saves it through a revision-checked MySQL transaction, and an alt fragment shows the accepted branch (redirect to feedback) and the stale-revision branch (no credit).</desc>
+  <defs>
+    <marker id="sync" viewBox="0 0 12 12" refX="12" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,0 L12,6 L0,12 z" fill="#1B1F4B"/>
+    </marker>
+    <marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1,1 L11,6 L1,11" fill="none" stroke="#1B1F4B" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="2316" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="40" y="52" font-size="28" font-weight="700" fill="#1B1F4B">Learn: one accepted answer</text>
+  <text x="40" y="80" font-size="16" fill="#4B5563">UML sequence diagram · POST /learn/answer is graded on the server, saved with a revision check, then shown after a redirect</text>
+
+  <!-- Lifeline heads -->
+  <g stroke="#1B1F4B" stroke-width="1.8">
+    <rect x="20" y="100" width="100" height="60" rx="10" fill="#E7F6F4"/>
+    <rect x="160" y="100" width="150" height="60" rx="10" fill="#F6F7FB"/>
+    <rect x="345" y="100" width="150" height="60" rx="10" fill="#F3F1FF"/>
+    <rect x="565" y="100" width="140" height="60" rx="10" fill="#F3F1FF"/>
+    <rect x="775" y="100" width="160" height="60" rx="10" fill="#F3F1FF"/>
+    <rect x="1055" y="100" width="120" height="60" rx="10" fill="#E7F6F4"/>
+  </g>
+  <g text-anchor="middle" fill="#1B1F4B">
+    <g font-size="17" font-weight="700">
+      <text x="70" y="126">Learner</text>
+      <text x="235" y="126">public/index.php</text>
+      <text x="420" y="126">LearnController</text>
+      <text x="635" y="126">LearnSession</text>
+      <text x="855" y="126">Store</text>
+      <text x="1115" y="126">MySQL 8.4</text>
+    </g>
+    <g font-size="15" fill="#4B5563">
+      <text x="70" y="148">web browser</text>
+      <text x="235" y="148">front controller</text>
+      <text x="420" y="148">controller</text>
+      <text x="635" y="148">pure rules</text>
+      <text x="855" y="148">+ LearnStore trait</text>
+      <text x="1115" y="148">InnoDB</text>
+    </g>
+  </g>
+
+  <!-- Lifelines -->
+  <g stroke="#9AA3B5" stroke-width="1.6" stroke-dasharray="7 5">
+    <line x1="70" y1="160" x2="70" y2="2106"/>
+    <line x1="235" y1="160" x2="235" y2="2106"/>
+    <line x1="420" y1="160" x2="420" y2="2106"/>
+    <line x1="635" y1="160" x2="635" y2="2106"/>
+    <line x1="855" y1="160" x2="855" y2="2106"/>
+    <line x1="1115" y1="160" x2="1115" y2="2106"/>
+  </g>
+
+  <!-- Combined fragment: break (invalid nonce) -->
+  <g stroke="#6C5CE7" stroke-width="1.8">
+    <rect x="20" y="412" width="560" height="168" fill="none"/>
+    <polygon points="20,412 80,412 80,430 71,440 20,440" fill="#F3F1FF"/>
+  </g>
+  <text x="29" y="431" font-size="15" font-weight="700" fill="#4C3DC4">break</text>
+
+  <!-- Combined fragment: alt (revision check) -->
+  <g stroke="#6C5CE7" stroke-width="1.8">
+    <rect x="20" y="1308" width="1160" height="782" fill="none"/>
+    <polygon points="20,1308 70,1308 70,1326 61,1336 20,1336" fill="#F3F1FF"/>
+    <line x1="20" y1="1880" x2="1180" y2="1880" stroke-dasharray="7 5"/>
+  </g>
+  <text x="31" y="1327" font-size="15" font-weight="700" fill="#4C3DC4">alt</text>
+
+  <!-- Activation bars -->
+  <g fill="#F3F1FF" stroke="#6C5CE7" stroke-width="1.6">
+    <rect x="229" y="246" width="12" height="74"/>
+    <rect x="229" y="1744" width="12" height="54"/>
+    <rect x="414" y="320" width="12" height="1370"/>
+    <rect x="414" y="1798" width="12" height="54"/>
+    <rect x="414" y="1880" width="12" height="186"/>
+    <rect x="629" y="374" width="12" height="26"/>
+    <rect x="629" y="850" width="12" height="26"/>
+    <rect x="629" y="925" width="12" height="76"/>
+    <rect x="849" y="634" width="12" height="54"/>
+    <rect x="849" y="742" width="12" height="54"/>
+    <rect x="849" y="1150" width="12" height="416"/>
+    <rect x="849" y="1880" width="12" height="112"/>
+    <rect x="1109" y="1226" width="12" height="286"/>
+    <rect x="1109" y="1880" width="12" height="58"/>
+  </g>
+
+  <!-- Synchronous messages -->
+  <g stroke="#1B1F4B" stroke-width="1.8" fill="none" marker-end="url(#sync)">
+    <line x1="70" y1="246" x2="229" y2="246"/>
+    <line x1="241" y1="320" x2="414" y2="320"/>
+    <line x1="426" y1="374" x2="629" y2="374"/>
+    <path d="M426,466 H468 V492 H426"/>
+    <line x1="426" y1="634" x2="849" y2="634"/>
+    <line x1="426" y1="742" x2="849" y2="742"/>
+    <line x1="426" y1="850" x2="629" y2="850"/>
+    <line x1="426" y1="925" x2="629" y2="925"/>
+    <path d="M426,1050 H468 V1076 H426"/>
+    <line x1="426" y1="1150" x2="849" y2="1150"/>
+    <line x1="861" y1="1226" x2="1109" y2="1226"/>
+    <line x1="861" y1="1382" x2="1109" y2="1382"/>
+    <line x1="861" y1="1458" x2="1109" y2="1458"/>
+    <line x1="861" y1="1512" x2="1109" y2="1512"/>
+    <path d="M426,1610 H468 V1636 H426"/>
+    <line x1="70" y1="1744" x2="229" y2="1744"/>
+    <line x1="241" y1="1798" x2="414" y2="1798"/>
+    <line x1="861" y1="1938" x2="1109" y2="1938"/>
+  </g>
+
+  <!-- Returns and HTTP responses -->
+  <g stroke="#1B1F4B" stroke-width="1.8" fill="none" stroke-dasharray="7 5" marker-end="url(#open)">
+    <line x1="414" y1="560" x2="70" y2="560"/>
+    <line x1="849" y1="688" x2="426" y2="688"/>
+    <line x1="849" y1="796" x2="426" y2="796"/>
+    <line x1="629" y1="1001" x2="426" y2="1001"/>
+    <line x1="1109" y1="1280" x2="861" y2="1280"/>
+    <line x1="849" y1="1566" x2="426" y2="1566"/>
+    <line x1="414" y1="1690" x2="70" y2="1690"/>
+    <line x1="414" y1="1852" x2="70" y2="1852"/>
+    <line x1="849" y1="1992" x2="426" y2="1992"/>
+    <line x1="414" y1="2066" x2="70" y2="2066"/>
+  </g>
+
+  <!-- Note attached to LearnSession::answer -->
+  <line x1="641" y1="963" x2="653" y2="963" stroke="#0F9D8E" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <rect x="653" y="907" width="192" height="112" rx="10" fill="#E7F6F4" stroke="#0F9D8E" stroke-width="1.6"/>
+  <g font-size="15" fill="#1B1F4B">
+    <text x="665" y="930">Grades choice token or</text>
+    <text x="665" y="949">normalized written text;</text>
+    <text x="665" y="968">updates counters, queue;</text>
+    <text x="665" y="987">phase = feedback;</text>
+    <text x="665" y="1006">rotates the nonce.</text>
+  </g>
+
+  <!-- Message labels (white halo) -->
+  <g font-size="15" fill="#1B1F4B" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">
+    <text x="150" y="199"><tspan font-weight="700" fill="#4C3DC4">1.</tspan> POST /learn/answer</text>
+    <text x="150" y="218">csrf_token, nonce,</text>
+    <text x="150" y="237">choice or response</text>
+    <text x="327" y="292"><tspan font-weight="700" fill="#4C3DC4">2.</tspan> [POST + CSRF ok]</text>
+    <text x="327" y="311">answer()</text>
+    <text x="527" y="365"><tspan font-weight="700" fill="#4C3DC4">3.</tspan> validNonce(state, nonce)</text>
+    <text x="476" y="484" text-anchor="start"><tspan font-weight="700" fill="#4C3DC4">4.</tspan> stale()</text>
+    <text x="242" y="532"><tspan font-weight="700" fill="#4C3DC4">5.</tspan> 303 → /learn/session + flash</text>
+    <text x="242" y="551">“That action was already processed.”</text>
+    <text x="637" y="625"><tspan font-weight="700" fill="#4C3DC4">6.</tspan> card(id, user_id)</text>
+    <text x="637" y="679"><tspan font-weight="700" fill="#4C3DC4">7.</tspan> owned card row (PDO array)</text>
+    <text x="637" y="733"><tspan font-weight="700" fill="#4C3DC4">8.</tspan> learnAnswerPool(user_id, deck_id)</text>
+    <text x="637" y="787"><tspan font-weight="700" fill="#4C3DC4">9.</tspan> answer texts from owned decks</text>
+    <text x="527" y="841"><tspan font-weight="700" fill="#4C3DC4">10.</tspan> prepare(state, card, pool)</text>
+    <text x="527" y="897"><tspan font-weight="700" fill="#4C3DC4">11.</tspan> answer(state, nonce,</text>
+    <text x="527" y="916">response, choice)</text>
+    <text x="527" y="973"><tspan font-weight="700" fill="#4C3DC4">12.</tspan> next state</text>
+    <text x="527" y="992">(not yet published)</text>
+    <text x="476" y="1058" text-anchor="start"><tspan font-weight="700" fill="#4C3DC4">13.</tspan> persist(state, next)</text>
+    <text x="476" y="1077" text-anchor="start">reconcile, revision + 1</text>
+    <text x="637" y="1122"><tspan font-weight="700" fill="#4C3DC4">14.</tspan> saveLearnSession(user_id, id,</text>
+    <text x="637" y="1141">expectedRevision, summary, items)</text>
+    <text x="985" y="1198"><tspan font-weight="700" fill="#4C3DC4">15.</tspan> BEGIN; SELECT owned</text>
+    <text x="985" y="1217">learn_sessions row FOR UPDATE</text>
+    <text x="985" y="1271"><tspan font-weight="700" fill="#4C3DC4">16.</tspan> row: status, revision</text>
+    <text x="985" y="1354"><tspan font-weight="700" fill="#4C3DC4">17.</tspan> SELECT learn_session_items</text>
+    <text x="985" y="1373">… FOR UPDATE</text>
+    <text x="985" y="1430"><tspan font-weight="700" fill="#4C3DC4">18.</tspan> UPDATE learn_session_items</text>
+    <text x="985" y="1449">+ learn_sessions (revision + 1)</text>
+    <text x="985" y="1503"><tspan font-weight="700" fill="#4C3DC4">19.</tspan> COMMIT</text>
+    <text x="637" y="1557"><tspan font-weight="700" fill="#4C3DC4">20.</tspan> true</text>
+    <text x="476" y="1618" text-anchor="start"><tspan font-weight="700" fill="#4C3DC4">21.</tspan> store next state</text>
+    <text x="476" y="1637" text-anchor="start">in $_SESSION['learn']</text>
+    <text x="242" y="1681"><tspan font-weight="700" fill="#4C3DC4">22.</tspan> 303 → /learn/session</text>
+    <text x="150" y="1735"><tspan font-weight="700" fill="#4C3DC4">23.</tspan> GET /learn/session</text>
+    <text x="327" y="1789"><tspan font-weight="700" fill="#4C3DC4">24.</tspan> show()</text>
+    <text x="242" y="1843"><tspan font-weight="700" fill="#4C3DC4">25.</tspan> 200: feedback + expected answer</text>
+    <text x="985" y="1929"><tspan font-weight="700" fill="#4C3DC4">26.</tspan> COMMIT (nothing written)</text>
+    <text x="637" y="1983"><tspan font-weight="700" fill="#4C3DC4">27.</tspan> false (stale revision)</text>
+    <text x="242" y="2037"><tspan font-weight="700" fill="#4C3DC4">28.</tspan> 303 → /learn/results?id=…</text>
+    <text x="242" y="2056">flash “This session changed.” · no credit</text>
+  </g>
+
+  <!-- Guards -->
+  <g font-size="15" fill="#4C3DC4" paint-order="stroke" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">
+    <text x="92" y="433">[invalid nonce]</text>
+    <text x="82" y="1329">[row active and revision = expected]</text>
+    <text x="82" y="1903">[else: stale revision]</text>
+  </g>
+
+  <!-- Notes about the no-credit cases -->
+  <rect x="20" y="2126" width="1160" height="110" rx="10" fill="#F6F7FB" stroke="#9AA3B5" stroke-width="1.6"/>
+  <g font-size="15" fill="#1B1F4B">
+    <text x="36" y="2152"><tspan font-weight="700" fill="#0B6E63">Invalid nonce</tspan> (3, or a DomainException from 11): stale() redirects to /learn/session with a flash message. Nothing is saved.</text>
+    <text x="36" y="2174"><tspan font-weight="700" fill="#0B6E63">Stale revision</tspan> (16 fails the guard): Store commits without writing and returns false; persist() clears $_SESSION['learn'] and redirects.</text>
+    <text x="36" y="2196"><tspan font-weight="700" fill="#0B6E63">Edited card or choices</tspan> (10): prepare() returns a new nonce, so the controller redirects to the updated question without grading.</text>
+    <text x="36" y="2218"><tspan font-weight="700" fill="#0B6E63">Data</tspan>: state, cards and rows are plain PHP arrays (PDO rows); no entity classes. Learn never writes card_progress or review_history.</text>
+  </g>
+
+  <!-- Legend -->
+  <g font-size="15" fill="#1B1F4B">
+    <line x1="40" y1="2265" x2="84" y2="2265" stroke="#1B1F4B" stroke-width="1.8" marker-end="url(#sync)"/>
+    <text x="92" y="2270">synchronous call</text>
+    <line x1="222" y1="2265" x2="266" y2="2265" stroke="#1B1F4B" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#open)"/>
+    <text x="274" y="2270">return / HTTP response</text>
+    <rect x="450" y="2254" width="12" height="22" fill="#F3F1FF" stroke="#6C5CE7" stroke-width="1.6"/>
+    <text x="470" y="2270">activation</text>
+    <polygon points="556,2253 592,2253 592,2267 585,2275 556,2275" fill="#F3F1FF" stroke="#6C5CE7" stroke-width="1.6"/>
+    <text x="562" y="2269" font-size="14" font-weight="700" fill="#4C3DC4">alt</text>
+    <text x="600" y="2270">one branch per [guard]</text>
+    <polygon points="766,2253 822,2253 822,2267 815,2275 766,2275" fill="#F3F1FF" stroke="#6C5CE7" stroke-width="1.6"/>
+    <text x="772" y="2269" font-size="14" font-weight="700" fill="#4C3DC4">break</text>
+    <text x="830" y="2270">[guard]: skip the rest</text>
+    <text x="996" y="2270"><tspan font-weight="700" fill="#4C3DC4">1.</tspan> = message order</text>
+  </g>
+</svg>

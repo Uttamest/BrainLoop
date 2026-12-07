@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1316" width="1200" height="1316" role="img" aria-labelledby="t d" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="15" fill="#1B1F4B">
+<title id="t">UML class diagram: Learn implementation classes</title>
+<desc id="d">LearnController calls the stateless LearnSession service and reads and saves owned data through Store, obtained from the store() helper. Store uses the LearnStore trait and runs prepared SQL and transactions on a PDO; helpers.php builds new Store(db()) and db() returns Database::connection(), which creates one shared PDO. Session state is a PHP array kept in $_SESSION['learn']; LearnStore writes learn_sessions and learn_session_items in one transaction; Learn never calls Scheduler or writes card_progress or review_history.</desc>
+<defs>
+<marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L11 6L1 11" fill="none" stroke="#1B1F4B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="openTeal" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L11 6L1 11" fill="none" stroke="#0F9D8E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="1200" height="1316" fill="#FFFFFF"/>
+<text x="40" y="52" font-size="28" font-weight="700">Learn implementation classes</text>
+<text x="40" y="80" font-size="16" fill="#4B5563">Actual PHP 8.2 classes behind Learn mode. All LearnController and LearnSession members are static; operations return void unless shown.</text>
+<g id="LearnController">
+<rect x="40" y="120" width="420" height="366" fill="#FFFFFF"/>
+<rect x="40" y="120" width="420" height="44" fill="#F3F1FF"/>
+<text x="250" y="138" fill="#4C3DC4" text-anchor="middle">«final»</text>
+<text x="250" y="158" font-size="17" font-weight="700" text-anchor="middle">LearnController</text>
+<path d="M40 164H460M40 174H460" stroke="#1B1F4B" stroke-width="1.6" fill="none"/>
+<text x="50" y="194">+ chooser()</text>
+<path d="M50 198.5h75.8" stroke="#1B1F4B" stroke-width="1"/>
+<text x="50" y="214">+ start()</text>
+<path d="M50 218.5h52.8" stroke="#1B1F4B" stroke-width="1"/>
+<text x="50" y="234">+ show()</text>
+<path d="M50 238.5h57.9" stroke="#1B1F4B" stroke-width="1"/>
+<text x="50" y="254">+ answer()</text>
+<path d="M50 258.5h69.8" stroke="#1B1F4B" stroke-width="1"/>
+<text x="50" y="274">+ continueSession()</text>
+<path d="M50 278.5h130.6" stroke="#1B1F4B" stroke-width="1"/>
+<text x="50" y="294">+ exitSession()</text>
+<path d="M50 298.5h96.3" stroke="#1B1F4B" stroke-width="1"/>
+<text x="50" y="314">+ results()</text>
+<path d="M50 318.5h66.4" stroke="#1B1F4B" stroke-width="1"/>
+<text x="50" y="334">- session(): array</text>
+<path d="M50 338.5h107.3" stroke="#1B1F4B" stroke-width="1"/>
+<text x="50" y="354">- persist(state, next)</text>
+<path d="M50 358.5h130.2" stroke="#1B1F4B" stroke-width="1"/>
+<text x="50" y="374">- reconcile(state): array</text>
+<path d="M50 378.5h150.8" stroke="#1B1F4B" stroke-width="1"/>
+<text x="50" y="394">- currentCard(state): ?array</text>
+<path d="M50 398.5h176.4" stroke="#1B1F4B" stroke-width="1"/>
+<text x="50" y="414">- renderQuestion(state, card, errors = [],</text>
+<path d="M50 418.5h262.8" stroke="#1B1F4B" stroke-width="1"/>
+<text x="72" y="434">response = '', status = 200)</text>
+<path d="M72 438.5h178.8" stroke="#1B1F4B" stroke-width="1"/>
+<text x="50" y="454">- finish(state, next = null): never</text>
+<path d="M50 458.5h208.8" stroke="#1B1F4B" stroke-width="1"/>
+<text x="50" y="474">- stale(): never</text>
+<path d="M50 478.5h93.7" stroke="#1B1F4B" stroke-width="1"/>
+<rect x="40" y="120" width="420" height="366" fill="none" stroke="#1B1F4B" stroke-width="1.6"/>
+</g>
+<g id="LearnSession">
+<rect x="640" y="120" width="520" height="448" fill="#FFFFFF"/>
+<rect x="640" y="120" width="520" height="44" fill="#F3F1FF"/>
+<text x="900" y="138" fill="#4C3DC4" text-anchor="middle">«final»</text>
+<text x="900" y="158" font-size="17" font-weight="700" text-anchor="middle">LearnSession</text>
+<path d="M640 164H1160M640 216H1160" stroke="#1B1F4B" stroke-width="1.6" fill="none"/>
+<text x="650" y="184">+ MODES = ['learn', 'quick']</text>
+<path d="M650 188.5h182.1" stroke="#1B1F4B" stroke-width="1"/>
+<text x="650" y="204">+ MAX_RESPONSE_CHARACTERS = 5000</text>
+<path d="M650 208.5h270.3" stroke="#1B1F4B" stroke-width="1"/>
+<text x="650" y="236">+ create(cardIds, mode, ownerId, deckId, recordId, startedAt): array</text>
+<path d="M650 240.5h441.6" stroke="#1B1F4B" stroke-width="1"/>
+<text x="650" y="256">+ prepare(state, card, answerPool): array</text>
+<path d="M650 260.5h265.9" stroke="#1B1F4B" stroke-width="1"/>
+<text x="650" y="276">+ answer(state, nonce, response, choice): array</text>
+<path d="M650 280.5h307.1" stroke="#1B1F4B" stroke-width="1"/>
+<text x="650" y="296">+ advance(state, nonce): array</text>
+<path d="M650 300.5h198.2" stroke="#1B1F4B" stroke-width="1"/>
+<text x="650" y="316">+ unavailable(state, id): array</text>
+<path d="M650 320.5h190.2" stroke="#1B1F4B" stroke-width="1"/>
+<text x="650" y="336">+ finish(state, finishedAt): array</text>
+<path d="M650 340.5h205.2" stroke="#1B1F4B" stroke-width="1"/>
+<text x="650" y="356">+ summary(state): array</text>
+<path d="M650 360.5h156.5" stroke="#1B1F4B" stroke-width="1"/>
+<text x="650" y="376">+ progress(state): array</text>
+<path d="M650 380.5h153.2" stroke="#1B1F4B" stroke-width="1"/>
+<text x="650" y="396">+ choices(state): array</text>
+<path d="M650 400.5h144.7" stroke="#1B1F4B" stroke-width="1"/>
+<text x="650" y="416">+ currentId(state): ?int</text>
+<path d="M650 420.5h146.8" stroke="#1B1F4B" stroke-width="1"/>
+<text x="650" y="436">+ currentMatches(state, card): bool</text>
+<path d="M650 440.5h231.9" stroke="#1B1F4B" stroke-width="1"/>
+<text x="650" y="456">+ validNonce(state, nonce): bool</text>
+<path d="M650 460.5h214.9" stroke="#1B1F4B" stroke-width="1"/>
+<text x="650" y="476">+ validResponse(text, requireContent = true): bool</text>
+<path d="M650 480.5h332.3" stroke="#1B1F4B" stroke-width="1"/>
+<text x="650" y="496">+ normalize(text): string</text>
+<path d="M650 500.5h158.2" stroke="#1B1F4B" stroke-width="1"/>
+<text x="650" y="516">+ equivalent(left, right): bool</text>
+<path d="M650 520.5h189.4" stroke="#1B1F4B" stroke-width="1"/>
+<text x="650" y="536">- fingerprint(card): string</text>
+<path d="M650 540.5h162.7" stroke="#1B1F4B" stroke-width="1"/>
+<text x="650" y="556">- nonce(): string</text>
+<path d="M650 560.5h104.7" stroke="#1B1F4B" stroke-width="1"/>
+<rect x="640" y="120" width="520" height="448" fill="none" stroke="#1B1F4B" stroke-width="1.6"/>
+</g>
+<g id="Store">
+<rect x="40" y="580" width="420" height="268" fill="#FFFFFF"/>
+<rect x="40" y="580" width="420" height="44" fill="#F3F1FF"/>
+<text x="250" y="598" fill="#4C3DC4" text-anchor="middle">«final»</text>
+<text x="250" y="618" font-size="17" font-weight="700" text-anchor="middle">Store</text>
+<path d="M40 624H460M40 656H460" stroke="#1B1F4B" stroke-width="1.6" fill="none"/>
+<text x="50" y="644">- pdo: PDO</text>
+<text x="50" y="676">+ __construct(pdo: PDO)</text>
+<text x="50" y="696">+ card(id, userId): ?array</text>
+<text x="50" y="716">+ deck(id, userId): ?array</text>
+<text x="50" y="736">+ decks(userId, query = '', subject = ''): array</text>
+<text x="50" y="756">+ stats(userId): array</text>
+<text x="50" y="776">- all(sql, params = []): array</text>
+<text x="50" y="796">- one(sql, params = []): ?array</text>
+<text x="50" y="816">- execute(sql, params = []): void</text>
+<text x="50" y="836" fill="#4B5563">+ 23 more, e.g. review(), createCard() …</text>
+<rect x="40" y="580" width="420" height="268" fill="none" stroke="#1B1F4B" stroke-width="1.6"/>
+</g>
+<g id="LearnStore">
+<rect x="640" y="620" width="520" height="246" fill="#FFFFFF"/>
+<rect x="640" y="620" width="520" height="44" fill="#E7F6F4"/>
+<text x="900" y="638" fill="#0B6E63" text-anchor="middle">«trait»</text>
+<text x="900" y="658" font-size="17" font-weight="700" text-anchor="middle">LearnStore</text>
+<path d="M640 664H1160M640 674H1160" stroke="#1B1F4B" stroke-width="1.6" fill="none"/>
+<text x="650" y="694">+ learnAnswerPool(userId, deckId = null): array</text>
+<text x="650" y="714">+ learnCardIds(userId, deckId = null): array</text>
+<text x="650" y="734">+ createLearnSession(userId, deckId, mode, cardIds, startedAt): int</text>
+<text x="650" y="754">+ saveLearnSession(userId, sessionId, expectedRevision,</text>
+<text x="672" y="774">summary, items): bool</text>
+<text x="650" y="794">+ learnSession(userId, sessionId): ?array</text>
+<text x="650" y="814">+ recentLearnSessions(userId, limit = 5): array</text>
+<text x="650" y="834">- learnCounter(value): bool</text>
+<path d="M650 838.5h177.3" stroke="#1B1F4B" stroke-width="1"/>
+<text x="650" y="854">- learnTimestamp(value): bool</text>
+<path d="M650 858.5h197.2" stroke="#1B1F4B" stroke-width="1"/>
+<rect x="640" y="620" width="520" height="246" fill="none" stroke="#1B1F4B" stroke-width="1.6"/>
+</g>
+<g id="PDO">
+<rect x="40" y="950" width="300" height="146" fill="#FFFFFF"/>
+<rect x="40" y="950" width="300" height="44" fill="#F6F7FB"/>
+<text x="190" y="968" fill="#4B5563" text-anchor="middle">«PHP built-in»</text>
+<text x="190" y="988" font-size="17" font-weight="700" text-anchor="middle">PDO</text>
+<path d="M40 994H340M40 1004H340" stroke="#1B1F4B" stroke-width="1.6" fill="none"/>
+<text x="50" y="1024">+ prepare(query)</text>
+<text x="50" y="1044">+ beginTransaction() · commit()</text>
+<text x="50" y="1064">+ rollBack() · inTransaction()</text>
+<text x="50" y="1084">+ lastInsertId()</text>
+<rect x="40" y="950" width="300" height="146" fill="none" stroke="#1B1F4B" stroke-width="1.6"/>
+</g>
+<g id="Database">
+<rect x="460" y="950" width="340" height="148" fill="#FFFFFF"/>
+<rect x="460" y="950" width="340" height="44" fill="#F3F1FF"/>
+<text x="630" y="968" fill="#4C3DC4" text-anchor="middle">«final»</text>
+<text x="630" y="988" font-size="17" font-weight="700" text-anchor="middle">Database</text>
+<path d="M460 994H800M460 1026H800" stroke="#1B1F4B" stroke-width="1.6" fill="none"/>
+<text x="470" y="1014">- pdo: ?PDO</text>
+<path d="M470 1018.5h80.9" stroke="#1B1F4B" stroke-width="1"/>
+<text x="470" y="1046">+ connection(): PDO</text>
+<path d="M470 1050.5h134.5" stroke="#1B1F4B" stroke-width="1"/>
+<text x="470" y="1066">+ mysqlConnection(withDatabase, …): PDO</text>
+<path d="M470 1070.5h283.8" stroke="#1B1F4B" stroke-width="1"/>
+<text x="470" y="1086" fill="#4B5563">+ 4 more: migrate(), driver(), …</text>
+<rect x="460" y="950" width="340" height="148" fill="none" stroke="#1B1F4B" stroke-width="1.6"/>
+</g>
+<g id="helpers">
+<rect x="960" y="950" width="200" height="110" rx="10" fill="#F6F7FB" stroke="#9AA3B5" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="1060" y="974" font-size="17" font-weight="700" text-anchor="middle">helpers.php</text>
+<text x="1060" y="994" fill="#4B5563" text-anchor="middle">global functions</text>
+<path d="M960 1004H1160" stroke="#9AA3B5" stroke-width="1.2"/>
+<text x="974" y="1026">store(): Store</text>
+<text x="974" y="1046">db(): PDO</text>
+</g>
+<path d="M460 230 L640 230" fill="none" stroke="#1B1F4B" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<text x="550" y="221" fill="#4C3DC4" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">«uses»</text>
+<text x="550" y="250" fill="#4B5563" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">create() · answer() · …</text>
+<path d="M250 486 L250 580" fill="none" stroke="#1B1F4B" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<text x="258" y="526" fill="#4C3DC4" paint-order="stroke" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">owned reads / saves</text>
+<text x="258" y="546" fill="#4B5563" paint-order="stroke" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">via store()</text>
+<path d="M460 700 L640 700" fill="none" stroke="#0F9D8E" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#openTeal)"/>
+<text x="550" y="691" fill="#0B6E63" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">«use»</text>
+<path d="M190 848 L190 950" fill="none" stroke="#1B1F4B" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<text x="198" y="904" fill="#4C3DC4" paint-order="stroke" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">prepared SQL · transactions</text>
+<path d="M1060 950 L1060 915 L420 915 L420 848" fill="none" stroke="#1B1F4B" stroke-width="1.6" stroke-dasharray="7 5" stroke-linejoin="round" marker-end="url(#open)"/>
+<text x="740" y="906" fill="#4C3DC4" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">new Store(db())</text>
+<path d="M460 1020 L340 1020" fill="none" stroke="#1B1F4B" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<text x="400" y="1011" fill="#4C3DC4" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">«create»</text>
+<path d="M960 1020 L800 1020" fill="none" stroke="#1B1F4B" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<text x="880" y="1011" fill="#4C3DC4" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">connection()</text>
+<g id="note">
+<rect x="40" y="1136" width="1120" height="96" rx="10" fill="#E7F6F4" stroke="#0F9D8E" stroke-width="1.6"/>
+<text x="60" y="1164">Session state is a PHP array (queue, items, phase, current, nonce, revision) kept in $_SESSION['learn'];</text>
+<text x="60" y="1188">LearnStore writes learn_sessions and learn_session_items in one transaction;</text>
+<text x="60" y="1212">Learn never calls Scheduler or writes card_progress/review_history.</text>
+</g>
+<g id="legend">
+<text x="40" y="1272" font-weight="700">Legend:</text>
+<text x="118" y="1272">+ public</text>
+<text x="195" y="1272">- private</text>
+<text x="273" y="1272">underlined</text>
+<path d="M273 1276.5h71.3" stroke="#1B1F4B" stroke-width="1"/>
+<text x="348" y="1272">= static (class scope)</text>
+<text x="506" y="1272">«final» = PHP final class</text>
+<text x="684" y="1272">«trait» = PHP trait</text>
+<path d="M825 1267H865" fill="none" stroke="#1B1F4B" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<text x="873" y="1272">dependency</text>
+<path d="M973 1267H1013" fill="none" stroke="#0F9D8E" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#openTeal)"/>
+<text x="1021" y="1272">«use» = trait use</text>
+</g>
+</svg>

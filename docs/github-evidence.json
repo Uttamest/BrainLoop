@@ -1,0 +1,86 @@
+{
+  "checked_date": "2026-12-02",
+  "repository_url": "https://github.com/Uttamest/BrainLoop",
+  "default_branch": "main",
+  "head_sha": "fe61f0323a33703415148997999663a2fdb28716",
+  "head_commit_utc": "2026-12-01T23:35:37Z",
+  "head_commit_korea": "2026-12-02 08:35:37 +09:00",
+  "local_folder_is_git_checkout": false,
+  "merged_pull_requests": [
+    {
+      "number": 9,
+      "title": "Refresh study checks for current requests and deck selection",
+      "url": "https://github.com/Uttamest/BrainLoop/pull/9",
+      "merged_at": "2026-12-01T23:31:35Z"
+    },
+    {
+      "number": 8,
+      "title": "Show accurate results when no cards were reviewed",
+      "url": "https://github.com/Uttamest/BrainLoop/pull/8",
+      "merged_at": "2026-12-01T23:35:06Z"
+    },
+    {
+      "number": 6,
+      "title": "Show feedback for rejected search queries",
+      "url": "https://github.com/Uttamest/BrainLoop/pull/6",
+      "merged_at": "2026-12-01T23:33:34Z"
+    },
+    {
+      "number": 5,
+      "title": "Cover dashboard and analytics ownership",
+      "url": "https://github.com/Uttamest/BrainLoop/pull/5",
+      "merged_at": "2026-11-28T14:42:11Z"
+    },
+    {
+      "number": 4,
+      "title": "Cover first-run installer controller policies",
+      "url": "https://github.com/Uttamest/BrainLoop/pull/4",
+      "merged_at": "2026-12-01T23:35:37Z"
+    },
+    {
+      "number": 2,
+      "title": "Cover review scheduling and document interval rules",
+      "url": "https://github.com/Uttamest/BrainLoop/pull/2",
+      "merged_at": "2026-11-25T09:40:07Z"
+    }
+  ],
+  "head_workflow_runs": [
+    {
+      "name": "Study result checks",
+      "url": "https://github.com/Uttamest/BrainLoop/actions/runs/46771256944",
+      "conclusion": "success",
+      "head_sha": "fe61f0323a33703415148997999663a2fdb28716"
+    },
+    {
+      "name": "Study checks",
+      "url": "https://github.com/Uttamest/BrainLoop/actions/runs/46771256803",
+      "conclusion": "success",
+      "head_sha": "fe61f0323a33703415148997999663a2fdb28716"
+    },
+    {
+      "name": "Installer checks",
+      "url": "https://github.com/Uttamest/BrainLoop/actions/runs/46771256664",
+      "conclusion": "success",
+      "head_sha": "fe61f0323a33703415148997999663a2fdb28716"
+    },
+    {
+      "name": "Overview checks",
+      "url": "https://github.com/Uttamest/BrainLoop/actions/runs/46771256621",
+      "conclusion": "success",
+      "head_sha": "fe61f0323a33703415148997999663a2fdb28716"
+    },
+    {
+      "name": "pages build and deployment",
+      "url": "https://github.com/Uttamest/BrainLoop/actions/runs/46771255811",
+      "conclusion": "success",
+      "head_sha": "fe61f0323a33703415148997999663a2fdb28716"
+    }
+  ],
+  "scope_limit": "Hosted targeted controller/view checks and static Pages deployment concern the remote revision. They do not validate the newer local MySQL-only class package or deploy PHP/MySQL.",
+  "license": "SHA-pinned remote LICENSE text contains MIT License. The GitHub API license classification was NOASSERTION, so the actual file text was inspected.",
+  "sources": [
+    "https://github.com/Uttamest/BrainLoop/tree/fe61f0323a33703415148997999663a2fdb28716",
+    "https://github.com/Uttamest/BrainLoop/pull/4",
+    "https://github.com/Uttamest/BrainLoop/blob/fe61f0323a33703415148997999663a2fdb28716/LICENSE"
+  ]
+}

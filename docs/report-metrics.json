@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-04",
+  "environment": "Windows 11; PHP 8.2.12; PDO MySQL; Oracle MySQL Community Server 8.4.13; XAMPP Apache 2.4.58",
+  "syntax": "70 files; 0 errors",
+  "syntax_files": 70,
+  "model": "95 passed; 0 failed",
+  "sql_import": "26 passed; 0 failed",
+  "http_root": "92 passed; 0 failed",
+  "http_mount": "95 passed; 0 failed",
+  "apache": "34 passed; 0 failed",
+  "learn_unit": "45 passed; 0 failed",
+  "learn_store": "28 passed; 0 failed",
+  "learn_http": "39 passed; 0 failed",
+  "learn_http_mount": "39 passed; 0 failed",
+  "total_automated": 493,
+  "failures": 0,
+  "baseline_before_refinement": "477 passed; 0 failed; 70 PHP files passed syntax (re-run on 2026-12-04 before the interface refinement pass)",
+  "new_checks": "16 assertions: 5 HTTP checks and 3 Learn HTTP checks, each run at the site root and under /BrainLoop",
+  "browser": "Headless Microsoft Edge on a disposable copy with its own temporary database: 74 full-page captures before and 74 after the refinement pass at 1440x900 and 390x844; a Learn session finished early, a partial Quick review and a due review with reveal and rating; no horizontal overflow, console errors or HTTP errors. Counted separately from the PHP total.",
+  "browser_date": "2026-12-04",
+  "browser_viewports": [
+    390,
+    1440
+  ],
+  "interface_review": "61 issues found in a structured review of the captures and source; 35 confirmed and fixed after checking each against the code and tests",
+  "refactor_date": "2026-11-30",
+  "refactor_before": "95 model and 90 mounted HTTP checks passed",
+  "refactor_after": "330 automated checks passed; 61 PHP files passed syntax"
+}

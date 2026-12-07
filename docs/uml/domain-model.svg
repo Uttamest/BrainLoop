@@ -1,0 +1,234 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1300" width="1200" height="1300" role="img" aria-labelledby="t d" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <title id="t">Domain model: core classes and relationships</title>
+  <desc id="d">UML class diagram of the eight persistent BrainLoop concepts (User, Deck, Flashcard, CardProgress, ReviewHistory, LoginAttempt, LearnSession, LearnSessionItem) with key attributes from database/schema.mysql.sql and the multiplicities the application enforces.</desc>
+  <defs>
+    <marker id="diamond" viewBox="0 -7 22 14" refX="0" refY="0" markerWidth="22" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto" overflow="visible">
+      <path d="M0,0 L10,-6 L20,0 L10,6 Z" fill="#1B1F4B" stroke="#1B1F4B" stroke-width="1.2" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="1300" fill="#FFFFFF"/>
+
+  <text x="40" y="52" font-size="28" font-weight="700" fill="#1B1F4B">Domain model: core classes and relationships</text>
+  <text x="40" y="80" font-size="16" fill="#4B5563">Conceptual view of the eight persistent concepts: attributes from database/schema.mysql.sql, multiplicities as the app enforces them</text>
+
+  <!-- Associations (drawn under the class boxes) -->
+  <g fill="none" stroke="#1B1F4B" stroke-width="1.8" stroke-linejoin="round">
+    <path d="M460,210 H330"/>
+    <path d="M750,210 H880"/>
+    <path d="M605,308 V440"/>
+    <path d="M720,308 V384 H940 V440"/>
+    <path d="M605,654 V760"/>
+    <path d="M460,476 H290 V396"/>
+    <path d="M185,396 V760" marker-start="url(#diamond)"/>
+    <path d="M750,790 H940 V698"/>
+    <path d="M750,896 H1125 V330"/>
+    <path d="M460,820 H330"/>
+  </g>
+
+  <!-- LearnSession -->
+  <g>
+    <rect x="40" y="116" width="290" height="280" fill="#FFFFFF" stroke="#1B1F4B" stroke-width="1.8"/>
+    <rect x="40" y="116" width="290" height="56" fill="#F3F1FF" stroke="#1B1F4B" stroke-width="1.8"/>
+    <text x="185" y="141" text-anchor="middle" font-size="17" font-weight="700" fill="#1B1F4B">LearnSession</text>
+    <text x="185" y="162" text-anchor="middle" font-size="15" fill="#4C3DC4">learn_sessions table</text>
+    <g font-size="15" fill="#1B1F4B">
+      <text x="54" y="192">scope: all | deck</text>
+      <text x="54" y="214">mode: learn | quick</text>
+      <text x="54" y="236">status: active | completed | partial</text>
+      <text x="54" y="258">total_cards: int</text>
+      <text x="54" y="280">learned_count: int</text>
+      <text x="54" y="302">reviewed_count: int</text>
+      <text x="54" y="324">revision: int</text>
+      <text x="54" y="346">started_at: datetime</text>
+      <text x="54" y="368">finished_at: datetime [0..1]</text>
+    </g>
+    <line x1="40" y1="380" x2="330" y2="380" stroke="#1B1F4B" stroke-width="1.8"/>
+  </g>
+
+  <!-- User -->
+  <g>
+    <rect x="460" y="116" width="290" height="192" fill="#FFFFFF" stroke="#1B1F4B" stroke-width="1.8"/>
+    <rect x="460" y="116" width="290" height="56" fill="#F3F1FF" stroke="#1B1F4B" stroke-width="1.8"/>
+    <text x="605" y="141" text-anchor="middle" font-size="17" font-weight="700" fill="#1B1F4B">User</text>
+    <text x="605" y="162" text-anchor="middle" font-size="15" fill="#4C3DC4">users table</text>
+    <g font-size="15" fill="#1B1F4B">
+      <text x="474" y="192">full_name: string</text>
+      <text x="474" y="214">email: string {unique}</text>
+      <text x="474" y="236">password_hash: string</text>
+      <text x="474" y="258">created_at: datetime</text>
+      <text x="474" y="280">updated_at: datetime</text>
+    </g>
+    <line x1="460" y1="292" x2="750" y2="292" stroke="#1B1F4B" stroke-width="1.8"/>
+  </g>
+
+  <!-- ReviewHistory -->
+  <g>
+    <rect x="880" y="116" width="280" height="214" fill="#FFFFFF" stroke="#1B1F4B" stroke-width="1.8"/>
+    <rect x="880" y="116" width="280" height="56" fill="#F3F1FF" stroke="#1B1F4B" stroke-width="1.8"/>
+    <text x="1020" y="141" text-anchor="middle" font-size="17" font-weight="700" fill="#1B1F4B">ReviewHistory</text>
+    <text x="1020" y="162" text-anchor="middle" font-size="15" fill="#4C3DC4">review_history table</text>
+    <g font-size="15" fill="#1B1F4B">
+      <text x="894" y="192">rating: again | hard | good | easy</text>
+      <text x="894" y="214">interval_before: float</text>
+      <text x="894" y="236">interval_after: float</text>
+      <text x="894" y="258">reviewed_at: datetime</text>
+      <text x="894" y="280">is_practice: bool</text>
+      <text x="894" y="302">submission_key: string {unique}</text>
+    </g>
+    <line x1="880" y1="314" x2="1160" y2="314" stroke="#1B1F4B" stroke-width="1.8"/>
+  </g>
+
+  <!-- Deck -->
+  <g>
+    <rect x="460" y="440" width="290" height="214" fill="#FFFFFF" stroke="#1B1F4B" stroke-width="1.8"/>
+    <rect x="460" y="440" width="290" height="56" fill="#F3F1FF" stroke="#1B1F4B" stroke-width="1.8"/>
+    <text x="605" y="465" text-anchor="middle" font-size="17" font-weight="700" fill="#1B1F4B">Deck</text>
+    <text x="605" y="486" text-anchor="middle" font-size="15" fill="#4C3DC4">decks table</text>
+    <g font-size="15" fill="#1B1F4B">
+      <text x="474" y="516">title: string</text>
+      <text x="474" y="538">description: text</text>
+      <text x="474" y="560">subject: string</text>
+      <text x="474" y="582">color: string = '#6C5CE7'</text>
+      <text x="474" y="604">created_at: datetime</text>
+      <text x="474" y="626">updated_at: datetime</text>
+    </g>
+    <line x1="460" y1="638" x2="750" y2="638" stroke="#1B1F4B" stroke-width="1.8"/>
+  </g>
+
+  <!-- CardProgress -->
+  <g>
+    <rect x="790" y="440" width="300" height="258" fill="#FFFFFF" stroke="#1B1F4B" stroke-width="1.8"/>
+    <rect x="790" y="440" width="300" height="56" fill="#F3F1FF" stroke="#1B1F4B" stroke-width="1.8"/>
+    <text x="940" y="465" text-anchor="middle" font-size="17" font-weight="700" fill="#1B1F4B">CardProgress</text>
+    <text x="940" y="486" text-anchor="middle" font-size="15" fill="#4C3DC4">card_progress table</text>
+    <g font-size="15" fill="#1B1F4B">
+      <text x="804" y="516">review_state: new | relearning | review</text>
+      <text x="804" y="538">due_at: datetime</text>
+      <text x="804" y="560">interval_days: float {&#8805; 0}</text>
+      <text x="804" y="582">ease_factor: decimal = 2.5</text>
+      <text x="804" y="604">repetition_count: int</text>
+      <text x="804" y="626">total_reviews: int</text>
+      <text x="804" y="648">last_rating: string [0..1]</text>
+      <text x="804" y="670">last_reviewed_at: datetime [0..1]</text>
+    </g>
+    <line x1="790" y1="682" x2="1090" y2="682" stroke="#1B1F4B" stroke-width="1.8"/>
+  </g>
+
+  <!-- Flashcard -->
+  <g>
+    <rect x="460" y="760" width="290" height="192" fill="#FFFFFF" stroke="#1B1F4B" stroke-width="1.8"/>
+    <rect x="460" y="760" width="290" height="56" fill="#F3F1FF" stroke="#1B1F4B" stroke-width="1.8"/>
+    <text x="605" y="785" text-anchor="middle" font-size="17" font-weight="700" fill="#1B1F4B">Flashcard</text>
+    <text x="605" y="806" text-anchor="middle" font-size="15" fill="#4C3DC4">flashcards table</text>
+    <g font-size="15" fill="#1B1F4B">
+      <text x="474" y="836">question: text</text>
+      <text x="474" y="858">answer: text</text>
+      <text x="474" y="880">explanation: text (default empty)</text>
+      <text x="474" y="902">created_at: datetime</text>
+      <text x="474" y="924">updated_at: datetime</text>
+    </g>
+    <line x1="460" y1="936" x2="750" y2="936" stroke="#1B1F4B" stroke-width="1.8"/>
+  </g>
+
+  <!-- LearnSessionItem -->
+  <g>
+    <rect x="40" y="760" width="290" height="280" fill="#FFFFFF" stroke="#1B1F4B" stroke-width="1.8"/>
+    <rect x="40" y="760" width="290" height="56" fill="#F3F1FF" stroke="#1B1F4B" stroke-width="1.8"/>
+    <text x="185" y="785" text-anchor="middle" font-size="17" font-weight="700" fill="#1B1F4B">LearnSessionItem</text>
+    <text x="185" y="806" text-anchor="middle" font-size="15" fill="#4C3DC4">learn_session_items table</text>
+    <g font-size="15" fill="#1B1F4B">
+      <text x="54" y="836">original_card_id: int</text>
+      <text x="54" y="858">position: int</text>
+      <text x="54" y="880">attempts: int</text>
+      <text x="54" y="902">correct_count: int</text>
+      <text x="54" y="924">written_correct: int</text>
+      <text x="54" y="946">retries: int</text>
+      <text x="54" y="968">learned: bool</text>
+      <text x="54" y="990">unavailable: bool</text>
+      <text x="54" y="1012">last_correct: bool [0..1]</text>
+    </g>
+    <line x1="40" y1="1024" x2="330" y2="1024" stroke="#1B1F4B" stroke-width="1.8"/>
+  </g>
+
+  <!-- LoginAttempt (no association) -->
+  <g>
+    <rect x="880" y="930" width="280" height="126" fill="#FFFFFF" stroke="#1B1F4B" stroke-width="1.8"/>
+    <rect x="880" y="930" width="280" height="56" fill="#F3F1FF" stroke="#1B1F4B" stroke-width="1.8"/>
+    <text x="1020" y="955" text-anchor="middle" font-size="17" font-weight="700" fill="#1B1F4B">LoginAttempt</text>
+    <text x="1020" y="976" text-anchor="middle" font-size="15" fill="#4C3DC4">login_attempts table, no FK</text>
+    <g font-size="15" fill="#1B1F4B">
+      <text x="894" y="1006">identifier: string (SHA-256)</text>
+      <text x="894" y="1028">attempted_at: int (Unix time)</text>
+    </g>
+    <line x1="880" y1="1040" x2="1160" y2="1040" stroke="#1B1F4B" stroke-width="1.8"/>
+  </g>
+
+  <!-- Association names (italic) and multiplicities (bold), all with a white halo -->
+  <g font-size="15" paint-order="stroke" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">
+    <g font-style="italic" fill="#1B1F4B">
+      <text x="395" y="200" text-anchor="middle">starts</text>
+      <text x="815" y="200" text-anchor="middle">logs</text>
+      <text x="595" y="380" text-anchor="end">owns</text>
+      <text x="830" y="374" text-anchor="middle">owns</text>
+      <text x="595" y="712" text-anchor="end">contains</text>
+      <text x="375" y="466" text-anchor="middle">scopes</text>
+      <text x="175" y="584" text-anchor="end">consists of</text>
+      <text x="845" y="780" text-anchor="middle">scheduled by</text>
+      <text x="1010" y="886" text-anchor="middle">rated in</text>
+      <text x="395" y="810" text-anchor="middle">links</text>
+    </g>
+    <g font-weight="700" fill="#4C3DC4">
+      <!-- User - LearnSession -->
+      <text x="452" y="230" text-anchor="end">1</text>
+      <text x="338" y="230">0..*</text>
+      <!-- User - ReviewHistory -->
+      <text x="758" y="230">1</text>
+      <text x="872" y="230" text-anchor="end">0..*</text>
+      <!-- User - Deck -->
+      <text x="615" y="330">1</text>
+      <text x="615" y="432">0..*</text>
+      <!-- User - CardProgress -->
+      <text x="730" y="330">1</text>
+      <text x="950" y="432">0..*</text>
+      <!-- Deck - Flashcard -->
+      <text x="615" y="676">1</text>
+      <text x="615" y="752">0..*</text>
+      <!-- Deck - LearnSession -->
+      <text x="452" y="496" text-anchor="end">0..1</text>
+      <text x="298" y="420">0..*</text>
+      <!-- LearnSession - LearnSessionItem -->
+      <text x="195" y="436">1</text>
+      <text x="195" y="752">1..*</text>
+      <!-- Flashcard - CardProgress -->
+      <text x="758" y="810">1</text>
+      <text x="950" y="720">1</text>
+      <!-- Flashcard - ReviewHistory -->
+      <text x="758" y="916">1</text>
+      <text x="1115" y="352" text-anchor="end">0..*</text>
+      <!-- Flashcard - LearnSessionItem -->
+      <text x="338" y="840">0..*</text>
+      <text x="452" y="840" text-anchor="end">0..1</text>
+    </g>
+  </g>
+
+  <!-- Implementation note -->
+  <rect x="40" y="1080" width="1120" height="140" rx="10" fill="#E7F6F4" stroke="#0F9D8E" stroke-width="1.6"/>
+  <text x="60" y="1108" font-size="16" font-weight="700" fill="#0B6E63">Implemented as MySQL tables and PDO associative arrays, not PHP entity classes.</text>
+  <g font-size="15" fill="#1B1F4B">
+    <text x="60" y="1132">Store (with its LearnStore trait) reads and writes these rows using prepared SQL; foreign-key columns are drawn as associations.</text>
+    <text x="60" y="1156">Store::createCard adds one CardProgress row with every card, so a Flashcard has exactly 1 (UNIQUE flashcard_id alone allows 0..1).</text>
+    <text x="60" y="1180">LearnStore::createLearnSession rejects an empty card list, so a session has 1..* items; LoginAttempt has no foreign key.</text>
+    <text x="60" y="1204">Deleting a Deck or Flashcard keeps Learn results: the session's deck link and the item's card link become NULL; original_card_id stays.</text>
+  </g>
+
+  <!-- Legend -->
+  <g font-size="15" fill="#1B1F4B">
+    <text x="40" y="1256" font-weight="700">Legend:</text>
+    <path d="M112,1251 H162" fill="none" stroke="#1B1F4B" stroke-width="1.8"/>
+    <text x="170" y="1256">association</text>
+    <path d="M272,1251 H332" fill="none" stroke="#1B1F4B" stroke-width="1.8" marker-start="url(#diamond)"/>
+    <text x="340" y="1256">composition (items are deleted with their session)</text>
+    <text x="712" y="1256"><tspan font-weight="700" fill="#4C3DC4">1 / 0..1 / 0..* / 1..*</tspan> multiplicity · <tspan font-weight="700">[0..1]</tspan> nullable column</text>
+  </g>
+</svg>

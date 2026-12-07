@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1014" width="1200" height="1014" role="img" aria-labelledby="t d" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <title id="t">Physical view: BrainLoop deployment on one Windows 11 PC</title>
+  <desc id="d">UML deployment diagram in which one Windows 11 PC hosts a web browser, XAMPP Apache 2.4.58 with PHP 8.2.12 serving the BrainLoop source, native PHP session files, and Oracle MySQL Community Server 8.4.13 reached over loopback TCP port 3306.</desc>
+  <defs>
+    <marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1,1 L11,6 L1,11" fill="none" stroke="#1B1F4B" stroke-width="1.8" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="1014" fill="#FFFFFF"/>
+
+  <text x="40" y="52" font-size="28" font-weight="700" fill="#1B1F4B">Physical view: deployment on one Windows 11 PC</text>
+  <text x="40" y="80" font-size="16" fill="#4B5563">UML deployment diagram of the observed classroom install. Web and database run as separate processes on the same machine.</text>
+
+  <!-- Device node: Windows 11 PC -->
+  <polygon points="40,120 56,104 1156,104 1140,120" fill="#9AA3B5" fill-opacity="0.22" stroke="#1B1F4B" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="1140,120 1156,104 1156,900 1140,916" fill="#9AA3B5" fill-opacity="0.22" stroke="#1B1F4B" stroke-width="1.8" stroke-linejoin="round"/>
+  <rect x="40" y="120" width="1100" height="796" fill="#F6F7FB" stroke="#1B1F4B" stroke-width="1.8"/>
+  <text x="62" y="154" font-size="20" fill="#1B1F4B"><tspan font-size="16" fill="#4B5563">«device»</tspan><tspan dx="8" font-weight="700">Windows 11 PC</tspan><tspan dx="14" font-size="15" fill="#4B5563">(single machine, everything on localhost)</tspan></text>
+
+  <!-- Execution environment: Web browser -->
+  <polygon points="72,192 82,182 622,182 612,192" fill="#F3F1FF" stroke="#6C5CE7" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="612,192 622,182 622,312 612,322" fill="#F3F1FF" stroke="#6C5CE7" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="72" y="192" width="540" height="130" fill="#FFFFFF" stroke="#6C5CE7" stroke-width="1.8"/>
+  <text x="92" y="218" font-size="15" fill="#4B5563">«execution environment»</text>
+  <text x="92" y="241" font-size="17" font-weight="700" fill="#4C3DC4">Web browser</text>
+  <text x="92" y="267" font-size="15" fill="#1B1F4B">HTML/CSS pages and forms; no JavaScript (CSP script-src 'none')</text>
+  <text x="92" y="291" font-size="15" fill="#1B1F4B">Cookie brainloop_session (HttpOnly, SameSite=Lax)</text>
+
+  <!-- Note: blank root password -->
+  <path d="M700,192 H1080 L1098,210 V326 Q1098,336 1088,336 H700 Q690,336 690,326 V202 Q690,192 700,192 Z" fill="#FFFFFF" stroke="#9AA3B5" stroke-width="1.6"/>
+  <path d="M1080,192 V210 H1098" fill="none" stroke="#9AA3B5" stroke-width="1.6"/>
+  <text x="710" y="220" font-size="15" font-weight="700" fill="#0B6E63">Note: classroom install only</text>
+  <text x="710" y="244" font-size="15" fill="#1B1F4B">MySQL root has a blank password, limited to loopback.</text>
+  <text x="710" y="268" font-size="15" fill="#1B1F4B">mysqld bind-address = 127.0.0.1; web setup accepts</text>
+  <text x="710" y="292" font-size="15" fill="#1B1F4B">only DB host 127.0.0.1 / localhost, from this PC.</text>
+  <text x="710" y="316" font-size="15" fill="#1B1F4B">A public install would need a restricted database user.</text>
+  <line x1="944" y1="336" x2="944" y2="391" stroke="#9AA3B5" stroke-width="1.6" stroke-dasharray="7 5"/>
+
+  <!-- Communication path: HTTP -->
+  <line x1="250" y1="322" x2="250" y2="391" stroke="#1B1F4B" stroke-width="2"/>
+  <text x="264" y="352" font-size="15" font-weight="700" fill="#1B1F4B" paint-order="stroke" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">HTTP :80 (localhost)</text>
+  <text x="264" y="372" font-size="15" fill="#1B1F4B" paint-order="stroke" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">GET / POST forms; HTML pages, CSV export</text>
+
+  <!-- Execution environment: XAMPP Apache + PHP -->
+  <polygon points="72,400 82,390 622,390 612,400" fill="#F3F1FF" stroke="#6C5CE7" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="612,400 622,390 622,698 612,708" fill="#F3F1FF" stroke="#6C5CE7" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="72" y="400" width="540" height="308" fill="#FFFFFF" stroke="#6C5CE7" stroke-width="1.8"/>
+  <text x="92" y="426" font-size="15" fill="#4B5563">«execution environment»</text>
+  <text x="92" y="449" font-size="17" font-weight="700" fill="#4C3DC4">XAMPP Apache 2.4.58 + PHP 8.2.12</text>
+  <text x="92" y="473" font-size="15" fill="#1B1F4B">Listen 80 · DocumentRoot C:\xampp\htdocs</text>
+
+  <!-- Artifact: BrainLoop PHP source -->
+  <rect x="96" y="488" width="492" height="118" rx="10" fill="#F3F1FF" stroke="#6C5CE7" stroke-width="1.6"/>
+  <path d="M560,498 H569 L574,503 V516 H560 Z" fill="#FFFFFF" stroke="#4C3DC4" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M569,498 V503 H574" fill="none" stroke="#4C3DC4" stroke-width="1.4"/>
+  <text x="112" y="512" font-size="15" fill="#1B1F4B"><tspan fill="#4B5563">«artifact»</tspan><tspan dx="6" font-size="17" font-weight="700" fill="#4C3DC4">BrainLoop PHP source</tspan></text>
+  <text x="112" y="536" font-size="15" fill="#1B1F4B">C:\xampp\htdocs\BrainLoop  →  http://localhost/BrainLoop/</text>
+  <text x="112" y="560" font-size="15" fill="#1B1F4B">index.php → public/index.php → controllers, Store, views</text>
+  <text x="112" y="584" font-size="15" fill="#1B1F4B">.htaccess denies app/, database/, docs/, scripts/, tests/ …</text>
+
+  <!-- Artifact: optional phpMyAdmin -->
+  <rect x="96" y="620" width="492" height="70" rx="10" fill="#FFFFFF" stroke="#6C5CE7" stroke-width="1.6" stroke-dasharray="7 5"/>
+  <path d="M560,630 H569 L574,635 V648 H560 Z" fill="#FFFFFF" stroke="#4C3DC4" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M569,630 V635 H574" fill="none" stroke="#4C3DC4" stroke-width="1.4"/>
+  <text x="112" y="645" font-size="15" fill="#1B1F4B"><tspan fill="#4B5563">«artifact»</tspan><tspan dx="6" font-size="17" font-weight="700" fill="#4C3DC4">phpMyAdmin 5.2.1</tspan><tspan dx="6" fill="#4B5563">(optional)</tspan></text>
+  <text x="112" y="670" font-size="15" fill="#1B1F4B">C:\xampp\phpMyAdmin at /phpmyadmin: SQL import, inspection</text>
+
+  <!-- Execution environment: Oracle MySQL -->
+  <polygon points="790,400 800,390 1108,390 1098,400" fill="#E7F6F4" stroke="#0F9D8E" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="1098,400 1108,390 1108,698 1098,708" fill="#E7F6F4" stroke="#0F9D8E" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="790" y="400" width="308" height="308" fill="#FFFFFF" stroke="#0F9D8E" stroke-width="1.8"/>
+  <text x="810" y="426" font-size="15" fill="#4B5563">«execution environment»</text>
+  <text x="810" y="449" font-size="17" font-weight="700" fill="#0B6E63">Oracle MySQL Community</text>
+  <text x="810" y="471" font-size="17" font-weight="700" fill="#0B6E63">Server 8.4.13</text>
+  <text x="810" y="495" font-size="15" fill="#1B1F4B">mysqld.exe · 127.0.0.1:3306</text>
+
+  <!-- Artifact: database brainloop -->
+  <rect x="810" y="512" width="268" height="122" rx="10" fill="#E7F6F4" stroke="#0F9D8E" stroke-width="1.6"/>
+  <path d="M1046,524 v14 a8,3.5 0 0 0 16,0 v-14" fill="#FFFFFF" stroke="#0B6E63" stroke-width="1.4"/>
+  <ellipse cx="1054" cy="524" rx="8" ry="3.5" fill="#FFFFFF" stroke="#0B6E63" stroke-width="1.4"/>
+  <text x="826" y="536" font-size="15" fill="#1B1F4B"><tspan fill="#4B5563">«database»</tspan><tspan dx="6" font-size="17" font-weight="700" fill="#0B6E63">brainloop</tspan></text>
+  <text x="826" y="560" font-size="15" fill="#1B1F4B">8 InnoDB tables, utf8mb4</text>
+  <text x="826" y="584" font-size="15" fill="#1B1F4B">schema from</text>
+  <text x="826" y="608" font-size="15" fill="#1B1F4B">database/schema.mysql.sql</text>
+  <text x="810" y="664" font-size="15" fill="#1B1F4B">PDO session: time_zone +00:00,</text>
+  <text x="810" y="688" font-size="15" fill="#1B1F4B">strict sql_mode, utf8mb4</text>
+
+  <!-- Communication path: PDO MySQL -->
+  <line x1="622" y1="547" x2="790" y2="547" stroke="#0F9D8E" stroke-width="2"/>
+  <text x="706" y="517" font-size="15" font-weight="700" fill="#0B6E63" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">PDO MySQL</text>
+  <text x="706" y="537" font-size="15" fill="#1B1F4B" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">loopback TCP 3306</text>
+
+  <!-- Communication path: optional admin -->
+  <line x1="622" y1="655" x2="790" y2="655" stroke="#0F9D8E" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="706" y="625" font-size="15" font-weight="700" fill="#0B6E63" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">optional admin</text>
+  <text x="706" y="645" font-size="15" fill="#1B1F4B" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">TCP 3306</text>
+
+  <!-- Dependency: PHP uses session files -->
+  <line x1="342" y1="708" x2="342" y2="768" stroke="#1B1F4B" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#open)"/>
+  <text x="356" y="744" font-size="15" fill="#1B1F4B" paint-order="stroke" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">«use» session_start() reads/writes</text>
+
+  <!-- Artifact: PHP session files -->
+  <rect x="72" y="770" width="540" height="120" rx="10" fill="#F3F1FF" stroke="#6C5CE7" stroke-width="1.6"/>
+  <path d="M580,780 H589 L594,785 V798 H580 Z" fill="#FFFFFF" stroke="#4C3DC4" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M589,780 V785 H594" fill="none" stroke="#4C3DC4" stroke-width="1.4"/>
+  <text x="92" y="795" font-size="15" fill="#1B1F4B"><tspan fill="#4B5563">«artifact»</tspan><tspan dx="6" font-size="17" font-weight="700" fill="#4C3DC4">PHP native session files</tspan></text>
+  <text x="92" y="819" font-size="15" fill="#1B1F4B">C:\xampp\tmp (session.save_handler = files), one per browser</text>
+  <text x="92" y="843" font-size="15" fill="#1B1F4B">$_SESSION keys: user_id, csrf_token, flashes, study,</text>
+  <text x="92" y="867" font-size="15" fill="#1B1F4B">study_result, learn, learn_result_id</text>
+
+  <!-- Dependency: mysqld uses data directory -->
+  <line x1="944" y1="708" x2="944" y2="768" stroke="#1B1F4B" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#open)"/>
+  <text x="958" y="744" font-size="15" fill="#1B1F4B" paint-order="stroke" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">«use» stores data</text>
+
+  <!-- Artifact: MySQL data directory -->
+  <rect x="790" y="770" width="308" height="120" rx="10" fill="#E7F6F4" stroke="#0F9D8E" stroke-width="1.6"/>
+  <path d="M1066,780 H1075 L1080,785 V798 H1066 Z" fill="#FFFFFF" stroke="#0B6E63" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M1075,780 V785 H1080" fill="none" stroke="#0B6E63" stroke-width="1.4"/>
+  <text x="810" y="795" font-size="15" fill="#1B1F4B"><tspan fill="#4B5563">«artifact»</tspan><tspan dx="6" font-size="17" font-weight="700" fill="#0B6E63">MySQL data dir</tspan></text>
+  <text x="810" y="819" font-size="15" fill="#1B1F4B">C:\BrainLoop-MySQL\data</text>
+  <text x="810" y="843" font-size="15" fill="#1B1F4B">set by datadir in my.ini</text>
+  <text x="810" y="867" font-size="15" fill="#1B1F4B">outside htdocs, never served</text>
+
+  <!-- Legend -->
+  <text x="40" y="968" font-size="15" font-weight="700" fill="#1B1F4B">Notation:</text>
+  <polygon points="126,958 131,953 153,953 148,958" fill="#F3F1FF" stroke="#6C5CE7" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="148,958 153,953 153,969 148,974" fill="#F3F1FF" stroke="#6C5CE7" stroke-width="1.4" stroke-linejoin="round"/>
+  <rect x="126" y="958" width="22" height="16" fill="#FFFFFF" stroke="#6C5CE7" stroke-width="1.4"/>
+  <text x="162" y="968" font-size="15" fill="#1B1F4B">node / execution environment</text>
+  <path d="M392,955 H401 L406,960 V973 H392 Z" fill="#FFFFFF" stroke="#4C3DC4" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M401,955 V960 H406" fill="none" stroke="#4C3DC4" stroke-width="1.4"/>
+  <text x="414" y="968" font-size="15" fill="#1B1F4B">artifact</text>
+  <line x1="490" y1="963" x2="530" y2="963" stroke="#1B1F4B" stroke-width="2"/>
+  <text x="540" y="968" font-size="15" fill="#1B1F4B">communication path</text>
+  <line x1="700" y1="963" x2="740" y2="963" stroke="#1B1F4B" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#open)"/>
+  <text x="750" y="968" font-size="15" fill="#1B1F4B">dependency</text>
+  <rect x="852" y="955" width="24" height="16" rx="4" fill="#FFFFFF" stroke="#6C5CE7" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="886" y="968" font-size="15" fill="#1B1F4B">dashed = optional</text>
+  <path d="M1020,954 H1034 L1040,960 V973 H1020 Z" fill="#FFFFFF" stroke="#9AA3B5" stroke-width="1.4"/>
+  <text x="1048" y="968" font-size="15" fill="#1B1F4B">note</text>
+</svg>

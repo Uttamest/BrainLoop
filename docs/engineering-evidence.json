@@ -1,0 +1,701 @@
+{
+    "audit_date": "2026-12-04",
+    "status": "Current source/documentation integration; dated local checks and verified remote snapshot kept separate",
+    "professor_reference": {
+        "pages": 4,
+        "required_sections": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+        ],
+        "source_pdf": "C:/Users/acer/Downloads/Software+Engineering+Project+Documentation+.pdf",
+        "text_evidence": "C:/BrainLoop-Backups/20261130/professor-reference/reference-text.txt"
+    },
+    "environment": {
+        "apache": "2.4.58",
+        "php": "8.2.12",
+        "mysql": "Oracle MySQL Community Server 8.4.13",
+        "phpmyadmin": "5.2.1",
+        "web_url": "http://localhost/BrainLoop/index.php",
+        "installed_source": "C:/xampp/htdocs/BrainLoop",
+        "development_source": "C:/Users/acer/OneDrive/Desktop/BrainLoop",
+        "database_files": "C:/BrainLoop-MySQL/data",
+        "session_files": "C:/xampp/tmp",
+        "local_database_login": "root with empty password; local demonstration only"
+    },
+    "git": {
+        "repository_present": false,
+        "commands_checked": [
+            "git status --short --branch",
+            "git remote -v",
+            "git log -5 --format"
+        ],
+        "observed": "The local release folder is not a Git checkout. Separately, the user-supplied public repository was verified at main fe61f0323a33703415148997999663a2fdb28716 with recorded commits and merged pull requests. See GITHUB_EVIDENCE.md.",
+        "branch_strategy": "Observed remote pull-request merges. Proposed next-release policy: small feature/fix branches, review by the relevant owner, recorded checks and careful conflict resolution. Branch protection and formal peer sign-offs remain unverified.",
+        "remote_snapshot": {
+            "checked_date": "2026-12-02",
+            "repository_url": "https://github.com/Uttamest/BrainLoop",
+            "default_branch": "main",
+            "head_sha": "fe61f0323a33703415148997999663a2fdb28716",
+            "head_commit_utc": "2026-12-01T23:35:37Z",
+            "head_commit_korea": "2026-12-02 08:35:37 +09:00",
+            "local_folder_is_git_checkout": false,
+            "merged_pull_requests": [
+                {
+                    "number": 9,
+                    "title": "Refresh study checks for current requests and deck selection",
+                    "url": "https://github.com/Uttamest/BrainLoop/pull/9",
+                    "merged_at": "2026-12-01T23:31:35Z"
+                },
+                {
+                    "number": 8,
+                    "title": "Show accurate results when no cards were reviewed",
+                    "url": "https://github.com/Uttamest/BrainLoop/pull/8",
+                    "merged_at": "2026-12-01T23:35:06Z"
+                },
+                {
+                    "number": 6,
+                    "title": "Show feedback for rejected search queries",
+                    "url": "https://github.com/Uttamest/BrainLoop/pull/6",
+                    "merged_at": "2026-12-01T23:33:34Z"
+                },
+                {
+                    "number": 5,
+                    "title": "Cover dashboard and analytics ownership",
+                    "url": "https://github.com/Uttamest/BrainLoop/pull/5",
+                    "merged_at": "2026-11-28T14:42:11Z"
+                },
+                {
+                    "number": 4,
+                    "title": "Cover first-run installer controller policies",
+                    "url": "https://github.com/Uttamest/BrainLoop/pull/4",
+                    "merged_at": "2026-12-01T23:35:37Z"
+                },
+                {
+                    "number": 2,
+                    "title": "Cover review scheduling and document interval rules",
+                    "url": "https://github.com/Uttamest/BrainLoop/pull/2",
+                    "merged_at": "2026-11-25T09:40:07Z"
+                }
+            ],
+            "head_workflow_runs": [
+                {
+                    "name": "Study result checks",
+                    "url": "https://github.com/Uttamest/BrainLoop/actions/runs/46771256944",
+                    "conclusion": "success",
+                    "head_sha": "fe61f0323a33703415148997999663a2fdb28716"
+                },
+                {
+                    "name": "Study checks",
+                    "url": "https://github.com/Uttamest/BrainLoop/actions/runs/46771256803",
+                    "conclusion": "success",
+                    "head_sha": "fe61f0323a33703415148997999663a2fdb28716"
+                },
+                {
+                    "name": "Installer checks",
+                    "url": "https://github.com/Uttamest/BrainLoop/actions/runs/46771256664",
+                    "conclusion": "success",
+                    "head_sha": "fe61f0323a33703415148997999663a2fdb28716"
+                },
+                {
+                    "name": "Overview checks",
+                    "url": "https://github.com/Uttamest/BrainLoop/actions/runs/46771256621",
+                    "conclusion": "success",
+                    "head_sha": "fe61f0323a33703415148997999663a2fdb28716"
+                },
+                {
+                    "name": "pages build and deployment",
+                    "url": "https://github.com/Uttamest/BrainLoop/actions/runs/46771255811",
+                    "conclusion": "success",
+                    "head_sha": "fe61f0323a33703415148997999663a2fdb28716"
+                }
+            ],
+            "scope_limit": "Hosted targeted controller/view checks and static Pages deployment concern the remote revision. They do not validate the newer local MySQL-only class package or deploy PHP/MySQL.",
+            "license": "SHA-pinned remote LICENSE text contains MIT License. The GitHub API license classification was NOASSERTION, so the actual file text was inspected.",
+            "sources": [
+                "https://github.com/Uttamest/BrainLoop/tree/fe61f0323a33703415148997999663a2fdb28716",
+                "https://github.com/Uttamest/BrainLoop/pull/4",
+                "https://github.com/Uttamest/BrainLoop/blob/fe61f0323a33703415148997999663a2fdb28716/LICENSE"
+            ]
+        }
+    },
+    "ci": {
+        "workflow": ".github/workflows/ci.yml",
+        "configured": true,
+        "executed_on_github_verified": false,
+        "cd_configured": false,
+        "details": "Push/pull-request triggers; PHP 8.2/8.3/8.4; MySQL 8.4 service; pdo_mysql and DOM; lint, model, demo and root/mounted HTTP tests. No deployment job.",
+        "local_workflow_hosted_run_limit": "No hosted run for the local .github/workflows/ci.yml and class-release revision was established.",
+        "separate_remote_targeted_runs_verified": true,
+        "remote_evidence": "github-evidence.json"
+    },
+    "read_only_health": {
+        "date": "2026-11-30",
+        "command": "php scripts/diagnose.php",
+        "result": "Passed: MySQL 8.4.13, UTC +00:00, utf8mb4, six required InnoDB tables. No account/study records read or stored data changed."
+    },
+    "recorded_tests": {
+        "date": "2026-12-04",
+        "source": "docs/report-metrics.json and docs/VERIFICATION.md",
+        "rerun_for_this_audit": true,
+        "scope": "Final local gate after the 4 December 2026 interface refinement pass",
+        "syntax_files": 70,
+        "model_passed": 95,
+        "demo_passed": 26,
+        "http_root_passed": 92,
+        "http_mount_passed": 95,
+        "apache_passed": 34,
+        "learn_engine_model_passed": 45,
+        "learn_persistence_passed": 28,
+        "learn_http_passed": 39,
+        "learn_http_mount_passed": 39,
+        "total_automated": 493,
+        "failures_recorded": 0,
+        "new_assertions": "16: five HTTP checks and three Learn HTTP checks, each run at the site root and under /BrainLoop",
+        "browser_date": "2026-12-04",
+        "browser_result": "Headless Microsoft Edge on a disposable copy with its own temporary database: 74 full-page captures before and 74 after the refinement pass at 1440x900 and 390x844; a Learn session finished early, a partial Quick review and a due review with reveal and rating; no horizontal overflow, console errors or HTTP errors.",
+        "browser_viewports": [
+            390,
+            1440
+        ],
+        "interface_review": "61 issues found; 35 confirmed against the code and tests and fixed",
+        "limits": "Recorded local results. The verified public GitHub snapshot and its targeted checks are separate and older; this local release was not pushed. Classroom acceptance on 8 December remains planned."
+    },
+    "architecture_views": [
+        {
+            "id": "logical",
+            "title": "Logical view",
+            "summary": "Account access, private decks/cards, Learn and Quick review, traditional scheduled review, and progress reporting are the main abstractions. Controllers coordinate; Store persists; LearnSession grades/transitions; Scheduler calculates dates; templates render HTML.",
+            "evidence": [
+                "app/controllers/AuthController.php",
+                "app/controllers/DeckController.php",
+                "app/controllers/StudyController.php",
+                "app/controllers/PageController.php",
+                "app/models/Store.php",
+                "app/services/Scheduler.php",
+                "database/schema.mysql.sql",
+                "app/controllers/LearnController.php",
+                "app/services/LearnSession.php",
+                "app/models/LearnStore.php"
+            ],
+            "decisions": [
+                "User/Deck/Flashcard/Progress/ReviewHistory are table/record concepts, not PHP entity classes.",
+                "State is represented by PDO associative arrays and a PHP session array.",
+                "Pure scheduling is separated from HTTP and persistence.",
+                "Learn counters are separate from scheduled-review history and due dates."
+            ]
+        },
+        {
+            "id": "process",
+            "title": "Process view",
+            "summary": "Apache executes PHP GET/POST requests. PHP validates session/CSRF/ownership, grades Learn answers or processes traditional ratings, and uses PDO transactions. Learn publishes next session state only after a revision-checked snapshot commits; due queues are calculated on request.",
+            "evidence": [
+                "public/index.php",
+                "app/bootstrap.php",
+                "app/controllers/StudyController.php",
+                "app/models/Store.php",
+                "app/controllers/LearnController.php",
+                "app/services/LearnSession.php",
+                "app/models/LearnStore.php"
+            ],
+            "decisions": [
+                "Traditional question-only HTML omits the answer before reveal; Learn choice candidates have no correctness marker and written questions omit the expected answer.",
+                "A scheduled rating locks card_progress with SELECT FOR UPDATE and commits schedule/history together.",
+                "Session nonce and unique review_history.submission_key prevent duplicate credit.",
+                "Practice saves real history without changing scheduling fields.",
+                "PHP session files serialize same-session state changes; separate users remain independent.",
+                "Fixed Learn item IDs/positions, monotonic counts and expected revision are validated atomically before answer credit.",
+                "Missing cards are unavailable rather than counted as learned."
+            ]
+        },
+        {
+            "id": "development",
+            "title": "Development view",
+            "summary": "Entry points, shared core, controllers, Store with a composed LearnStore trait, pure Scheduler/LearnSession services, views/assets, eight-table schema/import, scripts, tests and documentation use native PHP autoloading.",
+            "evidence": [
+                "index.php",
+                "public/index.php",
+                "app/bootstrap.php",
+                "app/core/Database.php",
+                "app/core/urls.php",
+                "app/core/helpers.php",
+                "app/controllers/",
+                "app/models/Store.php",
+                "app/services/",
+                "app/views/",
+                "database/",
+                "scripts/",
+                "tests/"
+            ],
+            "decisions": [
+                "This is MVC-inspired layered code with a repository-style Store, not an installed MVC framework or ORM.",
+                "There are no Composer/npm manifests or application vendor/node_modules dependencies in the audited source.",
+                "HTML/CSS/SVG are served locally; no frontend script framework is required."
+            ]
+        },
+        {
+            "id": "physical",
+            "title": "Physical view",
+            "summary": "The current deployment is one Windows PC. Browser HTTP goes to Apache/PHP on localhost port 80. PDO MySQL connects to genuine MySQL 8.4.13 on 127.0.0.1:3306. MySQL data lives outside htdocs. phpMyAdmin is an optional local administration tool.",
+            "evidence": [
+                "START_LOCAL.cmd",
+                "scripts/start-local.ps1",
+                "scripts/install-mysql.ps1",
+                "scripts/check-server.php",
+                "scripts/configure-phpmyadmin.php",
+                "index.php",
+                ".htaccess"
+            ],
+            "decisions": [
+                "Working source is Desktop/BrainLoop; the installed copy is C:/xampp/htdocs/BrainLoop.",
+                "Native session files are configured in C:/xampp/tmp.",
+                "The local root/empty-password connection uses loopback only; public hosting will require a restricted database user.",
+                "A dedicated public/ document root, HTTPS and scoped credentials are future deployment choices, not an observed cloud deployment."
+            ],
+            "diagram": "docs/uml/physical-deployment.svg"
+        }
+    ],
+    "patterns": [
+        {
+            "name": "Front Controller",
+            "implementation": "Root index.php detects the mount; public/index.php dispatches requests and centralizes method/CSRF/setup checks."
+        },
+        {
+            "name": "MVC-inspired layered design",
+            "implementation": "Controllers handle request decisions, Store handles prepared SQL and ownership, services handle focused rules, PHP templates render the response."
+        },
+        {
+            "name": "Repository-style data access",
+            "implementation": "Store exposes operations such as decks(), card(), review() and stats(); PDO is supplied to its constructor."
+        },
+        {
+            "name": "Client-server",
+            "implementation": "The browser, Apache/PHP web tier and MySQL database have separate responsibilities even when physically on one machine."
+        }
+    ],
+    "object_mapping": [
+        {
+            "concept": "Database connection",
+            "implementation": "App\\Core\\Database",
+            "kind": "Actual final PHP class",
+            "notes": "Private static PDO cache; validation, product/version check and schema initialization."
+        },
+        {
+            "concept": "Data access",
+            "implementation": "App\\Models\\Store",
+            "kind": "Actual final PHP class",
+            "notes": "Constructor-injected PDO; owner-scoped prepared statements; transactional review and analytics. LearnStore is composed as a trait for separate revision-checked Learn persistence."
+        },
+        {
+            "concept": "Request actions",
+            "implementation": "AuthController, DeckController, StudyController, PageController, InstallController, LearnController",
+            "kind": "Six actual final PHP controller classes",
+            "notes": "Static action methods; not persistent domain entity objects."
+        },
+        {
+            "concept": "Learn state and grading",
+            "implementation": "App\\Services\\LearnSession",
+            "kind": "Actual final PHP class",
+            "notes": "Pure static transitions over array state: prepare choices/written question, grade, retry, advance, mark unavailable, finish and summarize."
+        },
+        {
+            "concept": "Learn persistence reuse",
+            "implementation": "App\\Models\\LearnStore",
+            "kind": "Actual PHP trait used by Store",
+            "notes": "Uses the Store PDO/query helpers; owner-scoped fixed queues, atomic summary/item snapshots, optimistic revisions and current-text reads."
+        },
+        {
+            "concept": "Next review calculation",
+            "implementation": "App\\Services\\Scheduler",
+            "kind": "Actual final PHP class",
+            "notes": "Stateless schedule(array, rating, optional DateTimeImmutable): array."
+        },
+        {
+            "concept": "Local setup and sample reuse",
+            "implementation": "LocalInstaller, DemoSeeder, SampleContent",
+            "kind": "Three actual final PHP classes",
+            "notes": "Setup validation, idempotent account/deck/card initialization, shared sample source."
+        },
+        {
+            "concept": "User, Deck, Flashcard, Progress, ReviewHistory",
+            "implementation": "MySQL tables plus PDO/session associative arrays",
+            "kind": "Domain/data concepts, not authored PHP entity classes",
+            "notes": "Do not draw inheritance or methods for entity classes that do not exist."
+        },
+        {
+            "concept": "Framework/library objects",
+            "implementation": "PDO, DateTimeImmutable, DateTimeZone, DateInterval",
+            "kind": "PHP-supplied classes",
+            "notes": "Reused native runtime services, not original project classes."
+        }
+    ],
+    "licenses": [
+        {
+            "component": "BrainLoop original software",
+            "version": "Local 2026 source",
+            "license": "MIT",
+            "role": "Application source",
+            "local_evidence": "LICENSE",
+            "official_url": "https://opensource.org/license/mit",
+            "handoff": "Keep the copyright and permission notice with redistributed source. This does not relicense external runtimes or the team photograph."
+        },
+        {
+            "component": "Apache HTTP Server",
+            "version": "2.4.58 installed",
+            "license": "Apache License 2.0",
+            "role": "Web server supplied by XAMPP",
+            "local_evidence": "C:/xampp/apache/LICENSE.txt",
+            "official_url": "https://httpd.apache.org/docs/2.4/license.html",
+            "handoff": "If redistributing Apache binaries or modifications, preserve the license, applicable NOTICE/attribution and modification notices."
+        },
+        {
+            "component": "PHP interpreter/runtime",
+            "version": "8.2.12 installed",
+            "license": "PHP License 3.01 in installed distribution",
+            "role": "Server-side language and native APIs",
+            "local_evidence": "C:/xampp/php/license.txt",
+            "official_url": "https://www.php.net/license/3_01.txt",
+            "additional_url": "https://www.php.net/license/",
+            "handoff": "Retain this distribution's required notices if redistributing it. The current PHP website describes PHP License v4/BSD-3-Clause for newer releases; audit the selected version instead of treating 3.01 as universal."
+        },
+        {
+            "component": "Oracle MySQL Community Server",
+            "version": "8.4.13 installed",
+            "license": "GPL version 2 with distribution-specific additional permissions/notices",
+            "role": "Separate database server",
+            "local_evidence": "C:/BrainLoop-MySQL/server/LICENSE",
+            "official_url": "https://www.mysql.com/about/legal/licensing/oem/",
+            "handoff": "Preserve the exact server release's license and notices when redistributing it and satisfy applicable source obligations. The project's MIT file is not a substitute for the server's terms."
+        },
+        {
+            "component": "phpMyAdmin",
+            "version": "5.2.1 installed",
+            "license": "GPL version 2",
+            "role": "Optional local administration tool",
+            "local_evidence": "C:/xampp/phpMyAdmin/LICENSE",
+            "official_url": "https://www.phpmyadmin.net/license/",
+            "handoff": "Keep its own license/source obligations when redistributing the tool. It is outside BrainLoop's learner request path and not an application dependency."
+        },
+        {
+            "component": "XAMPP compilation",
+            "version": "8.2.12 local package",
+            "license": "Compilation under GPL; individual product licenses remain applicable",
+            "role": "Development packaging/control tools",
+            "local_evidence": "C:/xampp/readme_en.txt plus component licenses",
+            "official_url": "https://www.apachefriends.org/about.html",
+            "handoff": "Do not label every bundled component with one blanket license. The present application uses XAMPP Apache/PHP/phpMyAdmin with a separately installed Oracle MySQL server."
+        },
+        {
+            "component": "actions/checkout",
+            "version": "v4 reference in workflow",
+            "license": "MIT",
+            "role": "CI-only action reference; not vendored application code",
+            "local_evidence": ".github/workflows/ci.yml",
+            "official_url": "https://raw.githubusercontent.com/actions/checkout/v4/LICENSE",
+            "handoff": "Preserve upstream notices if redistributing the action itself. The current project only references its major-version tag; no hosted execution or immutable action commit is verified."
+        },
+        {
+            "component": "shivammathur/setup-php",
+            "version": "v2 reference in workflow",
+            "license": "MIT",
+            "role": "CI-only PHP setup action reference; not vendored application code",
+            "local_evidence": ".github/workflows/ci.yml",
+            "official_url": "https://raw.githubusercontent.com/shivammathur/setup-php/v2/LICENSE",
+            "handoff": "The action's license and the licenses of downloaded PHP/tooling remain separate. No action source is bundled in the BrainLoop runtime."
+        },
+        {
+            "component": "Team photograph",
+            "version": "public/assets/images/team-photo.jpg",
+            "license": "Not an OSS component; separate copyright/consent context",
+            "role": "Team-provided project media",
+            "local_evidence": "Team-supplied group photograph used in About and the class report",
+            "official_url": null,
+            "handoff": "Keep attribution and provenance with the project. Check the photographer's rights and wider redistribution permission before a public release; no separate media license was supplied."
+        }
+    ],
+    "practice_evidence": {
+        "observed": [
+            "Native CLI test runners and recorded regression results",
+            "Source-level separation, validation, ownership checks and deployment safeguards",
+            "Documented responsibilities and planned schedule",
+            "Local review/retest activity recorded in verification documentation",
+            "Public GitHub commits, merged pull requests and successful targeted workflows verified at a pinned remote revision on 2 December 2026."
+        ],
+        "not_verified": [
+            "Contemporaneous pair-programming logs",
+            "Proof that tests were written before the implementation",
+            "Formal inspection minutes or signed review records",
+            "Completed December 8 classroom acceptance",
+            "Hosted full regression run for the local class release",
+            "Protected main branch and signed peer-review records",
+            "A dynamic PHP/MySQL production deployment"
+        ],
+        "future_policy": "For subsequent changes, record a small issue/story, reproduce the defect, review its code/test impact, run the focused and regression checks, and attach results to a reviewed change. Pair programming and test-first work are proposed practices for future changes."
+    },
+    "refactoring": {
+        "observed_record": {
+            "date": "2026-11-30",
+            "source": "docs/REFACTORING_RECORD.md",
+            "change": "StudyController::start/rate and Store::review/ratings now reuse the existing Scheduler::RATINGS constant instead of four repeated allowed-value/zero-count definitions.",
+            "preserved": "Values, order, validation errors, scheduler formulas, schema, transaction behavior, URLs and visible labels.",
+            "before_checks": {
+                "model": 95,
+                "mounted_http": 90,
+                "failures": 0
+            },
+            "after_checks": {
+                "model": 95,
+                "demo": 24,
+                "http_root": 87,
+                "http_mount": 90,
+                "apache": 34,
+                "total_automated": 330,
+                "syntax_files": 61,
+                "failures": 0
+            },
+            "limit": "Regression-supported local refactoring with a dated record and retained local diff/logs; not evidence of historical TDD or a Git commit."
+        },
+        "current_structural_evidence": [
+            "Shared URL helpers in app/core/urls.php keep logical route names consistent across root/mounted deployments.",
+            "SampleContent is consumed by DemoSeeder for PHP setup and generated database/brainloop.sql; tests/demo.php checks generated-source equality.",
+            "Shared layouts/partials keep navigation and form feedback consistent."
+        ],
+        "evidence_limit": "The November 30 rating-list refactor has a dated before/after record. Other consolidation points demonstrate current reuse; earlier edit history is unavailable. Dataset changes and new mount support belong to feature history.",
+        "proposed": [
+            "If Store becomes difficult to maintain, split auth/content/review query responsibilities behind the current facade and preserve method contracts.",
+            "Move repeated validation rules into a small shared service only when duplication is real.",
+            "Use fixed-clock scheduler tests and root/mounted HTTP tests as regression gates; keep returned schedules, access rules, redirects and data unchanged for a pure refactor."
+        ]
+    },
+    "handoff_files": [
+        {
+            "purpose": "Install and operate",
+            "files": [
+                "README.md",
+                "START_LOCAL.cmd",
+                "scripts/start-local.ps1",
+                "scripts/install-mysql.ps1",
+                "scripts/check-server.php",
+                "scripts/diagnose.php",
+                "scripts/configure-phpmyadmin.php"
+            ]
+        },
+        {
+            "purpose": "Configure and protect",
+            "files": [
+                "app/config.php",
+                ".env.example",
+                ".htaccess",
+                "public/.htaccess",
+                "SECURITY.md",
+                ".gitignore"
+            ],
+            "private_note": "Keep any app/config.local.php and real credentials outside source sharing; preserve existing operator settings."
+        },
+        {
+            "purpose": "Schema and samples",
+            "files": [
+                "database/schema.mysql.sql",
+                "database/brainloop.sql",
+                "app/services/SampleContent.php",
+                "app/services/DemoSeeder.php",
+                "scripts/build-import.php",
+                "scripts/seed-demo.php"
+            ]
+        },
+        {
+            "purpose": "Business rules and verification",
+            "files": [
+                "app/services/Scheduler.php",
+                "docs/SCHEDULING.md",
+                "tests/run.php",
+                "tests/demo.php",
+                "tests/http.php",
+                "tests/apache-copy.php",
+                "docs/TESTING.md",
+                "docs/VERIFICATION.md",
+                ".github/workflows/ci.yml",
+                "app/services/LearnSession.php",
+                "app/models/LearnStore.php",
+                "tests/learn.php",
+                "tests/learn-store.php",
+                "tests/learn-http.php"
+            ]
+        },
+        {
+            "purpose": "Design and responsibility",
+            "files": [
+                "docs/PROJECT_REPORT.md",
+                "docs/BrainLoop_Project_Report.pdf",
+                "docs/UML_DIAGRAMS.md",
+                "docs/UML_DIAGRAMS.html",
+                "docs/uml/",
+                "docs/PROJECT_PLAN.md",
+                "docs/TEAM_CONTRIBUTIONS.md",
+                "CONTRIBUTING.md",
+                "LICENSE"
+            ]
+        }
+    ],
+    "roadmap": [
+        {
+            "period": "December 2026 handoff",
+            "goal": "Freeze a reproducible local release and transfer operational knowledge.",
+            "artifacts": [
+                "README.md",
+                "database/brainloop.sql",
+                "docs/VERIFICATION.md",
+                "docs/TEAM_CONTRIBUTIONS.md",
+                "LICENSE"
+            ],
+            "acceptance": "A second PC can install/import, log in, study and export. Record actual versions/checks, backup and restore into an isolated database, and preserve existing learner data. Classroom acceptance is recorded only after it happens."
+        },
+        {
+            "period": "2027 - dependable maintenance",
+            "goal": "Patch the chosen runtimes, retain regression coverage and establish auditable change management.",
+            "artifacts": [
+                ".github/workflows/ci.yml",
+                "tests/",
+                "SECURITY.md",
+                "CONTRIBUTING.md",
+                "docs/VERIFICATION.md"
+            ],
+            "acceptance": "Monthly upstream/security review and backup checks; quarterly restore rehearsal; small reviewed changes with actual test evidence. Maintain the verified GitHub workflow and reconcile the local class release. Record actual branch protection, reviews and full regression runs before relying on release enforcement."
+        },
+        {
+            "period": "2028 - measured growth and refactoring",
+            "goal": "Measure query/page cost and improve only demonstrated bottlenecks.",
+            "artifacts": [
+                "app/models/Store.php",
+                "database/schema.mysql.sql",
+                "tests/http.php",
+                "docs/DEPLOYMENT.md"
+            ],
+            "acceptance": "Record a representative workload before claiming capacity. Add pagination/index/query improvements and schema migrations with owner-isolation and schedule-regression tests. Preserve the HTML/CSS/PHP/MySQL stack unless new requirements explicitly change it."
+        },
+        {
+            "period": "2029 - optional wider deployment",
+            "goal": "Expand the deployment only if usage and ownership justify it.",
+            "artifacts": [
+                "app/config.php",
+                "app/bootstrap.php",
+                "docs/DEPLOYMENT.md",
+                "SECURITY.md",
+                "tests/apache-copy.php"
+            ],
+            "acceptance": "For public hosting, introduce HTTPS, restricted password-protected DB access and protected backups. Before multiple web nodes, plan shared session storage, secret distribution and database concurrency/restore drills. These are proposed future capabilities."
+        },
+        {
+            "period": "December 2029 review",
+            "goal": "Decide whether to continue, transfer, archive or retire the service.",
+            "artifacts": [
+                "README.md",
+                "docs/VERIFICATION.md",
+                "license inventory",
+                "release records"
+            ],
+            "acceptance": "A named maintainer receives the current code, data ownership/retention plan, tested restore instructions, supported runtime inventory and unresolved risks. Record the decision and migration/export path."
+        }
+    ],
+    "figure": {
+        "svg": "docs/uml/physical-deployment.svg",
+        "factory": "C:/BrainLoop-Backups/20261203/report-work/tools/physical_deployment.py",
+        "function": "make_physical_deployment",
+        "caption": "The observed local deployment places browser, Apache/PHP and genuine MySQL on one Windows PC. MySQL storage is outside htdocs; PHP session files and phpMyAdmin administration have separate responsibilities."
+    },
+    "learn_increment": {
+        "date": "2026-12-03",
+        "publication": "Local class release; not present in the verified 2 December remote snapshot",
+        "files": [
+            "app/controllers/LearnController.php",
+            "app/services/LearnSession.php",
+            "app/models/LearnStore.php",
+            "app/models/Store.php",
+            "database/schema.mysql.sql"
+        ],
+        "goals": {
+            "learn": "Two accumulated correct recalls per available selected card, including at least one written recall.",
+            "quick": "One accepted attempt per available selected card, with zero learned credit."
+        },
+        "selection": "Every card in one owned deck or all owned decks; no traditional 200-card queue cap. The distractor pool is selected-deck scoped, or all-owned for all-deck sessions, and independently bounded to 200 answers.",
+        "grading": "Choice tokens or exact written-answer equivalence after Unicode whitespace/case normalization; no fuzzy, semantic or AI grading.",
+        "feedback": "Choice questions expose candidates without a correct-option marker. Written questions omit expected answers. Expected answer and explanation follow accepted submission.",
+        "persistence": "Revision-checked summary/item snapshots in learn_sessions and learn_session_items, committed before publishing next browser state.",
+        "deleted_cards": "During an active session, retain original selection identity/position; a missing card gets a nullable live FK, unavailable state and no learned credit. Finished earned totals survive later deletion; unavailable_now separately reports current missing content.",
+        "separation": "No Learn/Quick writes to card_progress or review_history. Learned-this-session is separate from scheduled deck progress and retention.",
+        "resume": "Browser-session queue survives ordinary navigation; saved result history survives session expiry, but an expired browser queue is not restored.",
+        "tests": {
+            "learn_unit": "45 passed; 0 failed",
+            "learn_store": "28 passed; 0 failed",
+            "learn_http": "36 passed; 0 failed",
+            "learn_http_mount": "36 passed; 0 failed"
+        },
+        "verified_date": "2026-12-04"
+    },
+    "learn_figures": [
+        "docs/uml/learn-classes.svg",
+        "docs/uml/learn-sequence.svg",
+        "docs/uml/learn-activity.svg"
+    ],
+    "recorded_test_history": [
+        {
+            "date": "2026-11-30",
+            "source": "docs/report-metrics.json and docs/VERIFICATION.md",
+            "rerun_for_this_audit": false,
+            "syntax_files": 61,
+            "model_passed": 95,
+            "demo_passed": 24,
+            "http_root_passed": 87,
+            "http_mount_passed": 90,
+            "apache_passed": 34,
+            "total_automated": 330,
+            "failures_recorded": 0,
+            "browser_date": "2026-11-29",
+            "browser_result": "Sample login, Korean search, practice and responsive navigation passed.",
+            "limits": "These are recorded local results, not hosted CI runs, load benchmarks, formal accessibility certification or completed December classroom acceptance."
+        }
+    ],
+    "schema_tables": [
+        "users",
+        "decks",
+        "flashcards",
+        "card_progress",
+        "review_history",
+        "login_attempts",
+        "learn_sessions",
+        "learn_session_items"
+    ],
+    "earlier_recorded_tests_2026_12_04": {
+        "date": "2026-12-04",
+        "source": "docs/report-metrics.json and docs/VERIFICATION.md",
+        "rerun_for_this_audit": true,
+        "syntax_files": 70,
+        "model_passed": 95,
+        "demo_passed": 26,
+        "http_root_passed": 87,
+        "http_mount_passed": 90,
+        "apache_passed": 34,
+        "learn_engine_model_passed": 45,
+        "learn_persistence_passed": 28,
+        "learn_http_passed": 36,
+        "learn_http_mount_passed": 36,
+        "total_automated": 477,
+        "failures_recorded": 0,
+        "browser_date": "2026-12-04",
+        "browser_result": "197 checks passed; 0 failed. Actual headless browser, 56 page/viewport cases, complete Learn and Quick review, keyboard input, resume and partial results.",
+        "browser_viewports": [
+            375,
+            768,
+            1024,
+            1440
+        ],
+        "html_render_result": "117 render-only HTML checks passed; 0 failed",
+        "limits": "Recorded local results. The verified public GitHub snapshot and its targeted checks are separate; classroom acceptance on 8 December remains planned.",
+        "note": "Gate recorded earlier on 4 December 2026 for the Learn increment; re-run successfully before the interface refinement pass."
+    }
+}

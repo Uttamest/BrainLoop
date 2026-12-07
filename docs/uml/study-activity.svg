@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1682" width="1200" height="1682" role="img" aria-labelledby="t d" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <title id="t">UML activity diagram – traditional flashcard session</title>
+  <desc id="d">Activity diagram of a BrainLoop review session: the learner starts a due review or practice session, the server loads an owned queue of at most 200 cards, and each card is shown, revealed and rated, with due ratings rescheduled by Scheduler and practice ratings only logged, until the queue ends or the learner exits early.</desc>
+  <defs>
+    <marker id="arrowOpen" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#1B1F4B" stroke-width="1.8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="1682" fill="#FFFFFF"/>
+
+  <!-- Heading -->
+  <text x="40" y="52" font-size="28" font-weight="700" fill="#1B1F4B">UML activity diagram – traditional flashcard session</text>
+  <text x="40" y="80" font-size="16" fill="#4B5563">Review due cards or practice a deck: one card per loop, and every rating is saved before the next card appears</text>
+
+  <!-- Swimlanes (activity partitions) -->
+  <rect x="40" y="100" width="340" height="38" fill="#F3F1FF"/>
+  <rect x="380" y="100" width="780" height="38" fill="#E7F6F4"/>
+  <rect x="40" y="100" width="1120" height="1480" fill="none" stroke="#9AA3B5" stroke-width="1.6"/>
+  <line x1="40" y1="138" x2="1160" y2="138" stroke="#9AA3B5" stroke-width="1.6"/>
+  <line x1="380" y1="100" x2="380" y2="1580" stroke="#9AA3B5" stroke-width="1.6"/>
+  <text x="210" y="125" font-size="17" font-weight="700" fill="#4C3DC4" text-anchor="middle">Learner (browser)</text>
+  <text x="770" y="125" font-size="17" font-weight="700" fill="#0B6E63" text-anchor="middle">BrainLoop server (PHP controllers, Store, Scheduler, MySQL)</text>
+
+  <!-- Interruptible region -->
+  <rect x="52" y="438" width="1098" height="858" rx="14" fill="none" stroke="#6C5CE7" stroke-width="1.6" stroke-dasharray="7 5"/>
+  <text x="66" y="462" font-size="15" fill="#4B5563">interruptible region: one card per loop</text>
+
+  <!-- Control flows -->
+  <g fill="none" stroke="#1B1F4B" stroke-width="1.8" marker-end="url(#arrowOpen)">
+    <path d="M210,169 V192"/>
+    <path d="M360,234 H520"/>
+    <path d="M780,286 V314"/>
+    <path d="M762,332 H360"/>
+    <path d="M210,368 V392"/>
+    <path d="M780,350 V374"/>
+    <path d="M780,426 V452"/>
+    <path d="M780,488 V508"/>
+    <path d="M520,548 H360"/>
+    <path d="M210,583 V650 H520"/>
+    <path d="M520,706 H360"/>
+    <path d="M210,741 V786 H520"/>
+    <path d="M780,814 V836"/>
+    <path d="M762,854 H578 V894"/>
+    <path d="M798,854 H950 V894"/>
+    <path d="M578,1088 V1124 H762"/>
+    <path d="M950,1088 V1124 H798"/>
+    <path d="M780,1142 V1162"/>
+    <path d="M780,1218 V1240"/>
+    <path d="M798,1258 H1128 V470 H798"/>
+    <path d="M780,1276 V1334"/>
+    <path d="M780,1414 V1456 H360"/>
+    <path d="M210,1494 V1519"/>
+    <!-- interrupting edge (lightning) -->
+    <path d="M210,1020 V1130 L234,1152 L186,1172 L210,1194 V1374 H520"/>
+  </g>
+
+  <!-- Initial and final nodes -->
+  <circle cx="210" cy="158" r="11" fill="#1B1F4B"/>
+  <circle cx="210" cy="405" r="13" fill="#FFFFFF" stroke="#1B1F4B" stroke-width="1.8"/>
+  <circle cx="210" cy="405" r="8" fill="#1B1F4B"/>
+  <circle cx="210" cy="1532" r="13" fill="#FFFFFF" stroke="#1B1F4B" stroke-width="1.8"/>
+  <circle cx="210" cy="1532" r="8" fill="#1B1F4B"/>
+
+  <!-- Decision / merge nodes -->
+  <g fill="#FFFFFF" stroke="#1B1F4B" stroke-width="1.8">
+    <polygon points="780,314 798,332 780,350 762,332"/>
+    <polygon points="780,452 798,470 780,488 762,470"/>
+    <polygon points="780,836 798,854 780,872 762,854"/>
+    <polygon points="780,1106 798,1124 780,1142 762,1124"/>
+    <polygon points="780,1240 798,1258 780,1276 762,1258"/>
+  </g>
+
+  <!-- Learner actions -->
+  <g fill="#F3F1FF" stroke="#6C5CE7" stroke-width="1.8">
+    <rect x="60" y="192" width="300" height="84" rx="10"/>
+    <rect x="60" y="296" width="300" height="72" rx="10"/>
+    <rect x="60" y="513" width="300" height="70" rx="10"/>
+    <rect x="60" y="671" width="300" height="70" rx="10"/>
+    <polygon points="70,960 350,960 350,1020 70,1020 94,990"/>
+    <rect x="60" y="1418" width="300" height="76" rx="10"/>
+  </g>
+  <g font-size="15" fill="#1B1F4B" text-anchor="middle">
+    <text x="210" y="217">Choose Review due cards</text>
+    <text x="210" y="239">(one deck or all decks)</text>
+    <text x="210" y="261">or Practice for one deck</text>
+
+    <text x="210" y="316">See a message on the deck or /study:</text>
+    <text x="210" y="337">Due: “You’re all caught up…”</text>
+    <text x="210" y="358">Practice: “Add a few flashcards…”</text>
+
+    <text x="210" y="542">Try to recall the answer,</text>
+    <text x="210" y="564">then click Show answer</text>
+
+    <text x="210" y="700">Compare with your answer; rate</text>
+    <text x="210" y="722">Again, Hard, Good or Easy</text>
+
+    <text x="222" y="985">Click Finish session</text>
+    <text x="222" y="1006">(POST /study/exit)</text>
+
+    <text x="210" y="1440">See results: cards reviewed,</text>
+    <text x="210" y="1461">cards in session, rating counts;</text>
+    <text x="210" y="1482">earlier ratings stay saved</text>
+  </g>
+
+  <!-- Server actions -->
+  <g fill="#E7F6F4" stroke="#0F9D8E" stroke-width="1.8">
+    <rect x="520" y="182" width="520" height="104" rx="10"/>
+    <rect x="520" y="374" width="520" height="52" rx="10"/>
+    <rect x="520" y="508" width="520" height="102" rx="10"/>
+    <rect x="520" y="628" width="520" height="100" rx="10"/>
+    <rect x="520" y="758" width="520" height="56" rx="10"/>
+    <rect x="396" y="894" width="364" height="194" rx="10"/>
+    <rect x="796" y="894" width="308" height="194" rx="10"/>
+    <rect x="520" y="1162" width="520" height="56" rx="10"/>
+    <rect x="520" y="1334" width="520" height="80" rx="10"/>
+  </g>
+  <g font-size="16" font-weight="700" fill="#0B6E63" text-anchor="middle">
+    <text x="780" y="206">StudyController::start() → Store::studyCards()</text>
+    <text x="780" y="531">GET /study/session → StudyController::show()</text>
+    <text x="780" y="661">StudyController::reveal()</text>
+    <text x="780" y="780">StudyController::rate()</text>
+    <text x="578" y="919">Due review: Store::review()</text>
+    <text x="950" y="919">Practice: Store::review()</text>
+    <text x="780" y="1357">StudyController::finish(abandoned)</text>
+  </g>
+  <g font-size="15" fill="#1B1F4B" text-anchor="middle">
+    <text x="780" y="228">owned card IDs only (one deck, or all decks if no deck_id)</text>
+    <text x="780" y="250">due mode adds  due_at &lt;= now (UTC)</text>
+    <text x="780" y="272">ORDER BY due_at, id  LIMIT 200  (both modes)</text>
+
+    <text x="780" y="394">Save $_SESSION['study']: card-ID queue, mode, total,</text>
+    <text x="780" y="415">completed = 0, zero rating counts, fresh nonce</text>
+
+    <text x="780" y="553">skips deleted cards (and, in due mode, cards no longer due);</text>
+    <text x="780" y="575">if none are left → finish(false) ends the session,</text>
+    <text x="780" y="597">else renders the question without answer + explanation</text>
+
+    <text x="780" y="683">checks the nonce and sets revealed = true;</text>
+    <text x="780" y="705">show() now renders the answer + explanation</text>
+
+    <text x="780" y="801">checks the nonce, revealed = true and a valid rating</text>
+
+    <text x="578" y="941">BEGIN; lock the card_progress row</text>
+    <text x="578" y="963">reject if due_at &gt; now (not due yet)</text>
+    <text x="578" y="985">Scheduler::schedule() → next review_state,</text>
+    <text x="578" y="1007">due_at, interval_days, ease_factor, …</text>
+    <text x="578" y="1029">UPDATE card_progress</text>
+    <text x="578" y="1051">INSERT review_history (is_practice = 0)</text>
+    <text x="578" y="1073">COMMIT: both rows saved together</text>
+
+    <text x="950" y="941">BEGIN; lock the card_progress row</text>
+    <text x="950" y="963">no due check: future cards allowed</text>
+    <text x="950" y="985">card_progress is NOT updated:</text>
+    <text x="950" y="1007">due date and schedule are kept</text>
+    <text x="950" y="1029">INSERT review_history (is_practice = 1,</text>
+    <text x="950" y="1051">interval_before = interval_after)</text>
+    <text x="950" y="1073">COMMIT</text>
+
+    <text x="780" y="1184">If saved: completed + 1 and ratings[rating] + 1;</text>
+    <text x="780" y="1205">drop the card from the queue; issue a fresh nonce</text>
+
+    <text x="780" y="1379">abandoned = true on exit, false when no card is left;</text>
+    <text x="780" y="1401">saves $_SESSION['study_result'], unsets $_SESSION['study']</text>
+  </g>
+
+  <!-- Note -->
+  <path d="M820,1434 H1136 L1150,1448 V1562 H820 Z" fill="#F6F7FB" stroke="#9AA3B5" stroke-width="1.6"/>
+  <path d="M1136,1434 V1448 H1150" fill="none" stroke="#9AA3B5" stroke-width="1.6"/>
+  <line x1="1000" y1="1414" x2="1000" y2="1434" stroke="#9AA3B5" stroke-width="1.6" stroke-dasharray="7 5"/>
+  <g font-size="15" fill="#1B1F4B">
+    <text x="836" y="1458">Exit early loses nothing: every rating</text>
+    <text x="836" y="1480">is committed before the next card.</text>
+    <text x="836" y="1502">A repeated POST gets no double credit:</text>
+    <text x="836" y="1524">the nonce is the UNIQUE submission_key.</text>
+    <text x="836" y="1546">LIMIT 200 applies to due and practice.</text>
+  </g>
+
+  <!-- Flow labels and guards (white halo) -->
+  <g font-size="15" fill="#1B1F4B" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">
+    <text x="440" y="226">POST /study/start</text>
+    <text x="560" y="324">[no cards]</text>
+    <text x="440" y="540">question page</text>
+    <text x="295" y="642">POST /study/reveal</text>
+    <text x="440" y="698">answer page</text>
+    <text x="295" y="778">POST /study/rate</text>
+    <text x="670" y="846">[due mode]</text>
+    <text x="874" y="846">[practice mode]</text>
+    <text x="963" y="1250">[more cards]</text>
+    <text x="295" y="1366">exitSession()</text>
+    <text x="570" y="1448">GET /study/results → results()</text>
+  </g>
+  <g font-size="15" fill="#1B1F4B" paint-order="stroke" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">
+    <text x="792" y="367">[cards found]</text>
+    <text x="792" y="1320">[queue empty]</text>
+  </g>
+
+  <!-- Legend -->
+  <g font-size="15" fill="#1B1F4B">
+    <text x="40" y="1612" font-weight="700">Legend:</text>
+    <circle cx="122" cy="1607" r="7" fill="#1B1F4B"/>
+    <text x="136" y="1612">start</text>
+    <circle cx="190" cy="1607" r="9" fill="#FFFFFF" stroke="#1B1F4B" stroke-width="1.6"/>
+    <circle cx="190" cy="1607" r="5" fill="#1B1F4B"/>
+    <text x="205" y="1612">end</text>
+    <polygon points="256,1598 265,1607 256,1616 247,1607" fill="#FFFFFF" stroke="#1B1F4B" stroke-width="1.6"/>
+    <text x="272" y="1612">decision / merge</text>
+    <text x="405" y="1612">[ ] guard</text>
+    <polygon points="490,1599 522,1599 522,1615 490,1615 497,1607" fill="#F3F1FF" stroke="#6C5CE7" stroke-width="1.6"/>
+    <text x="530" y="1612">accept event</text>
+    <path d="M630,1607 H646 L656,1600 L652,1614 L662,1607 H682" fill="none" stroke="#1B1F4B" stroke-width="1.6" marker-end="url(#arrowOpen)"/>
+    <text x="692" y="1612">interrupting edge</text>
+    <rect x="830" y="1599" width="26" height="16" rx="4" fill="none" stroke="#6C5CE7" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <text x="864" y="1612">interruptible region</text>
+
+    <rect x="40" y="1626" width="22" height="16" rx="4" fill="#F3F1FF" stroke="#6C5CE7" stroke-width="1.6"/>
+    <text x="70" y="1639">learner action</text>
+    <rect x="185" y="1626" width="22" height="16" rx="4" fill="#E7F6F4" stroke="#0F9D8E" stroke-width="1.6"/>
+    <text x="215" y="1639">server action</text>
+    <path d="M325,1634 H363" fill="none" stroke="#1B1F4B" stroke-width="1.6" marker-end="url(#arrowOpen)"/>
+    <text x="373" y="1639">control flow</text>
+    <path d="M478,1626 H492 L498,1632 V1642 H478 Z" fill="#F6F7FB" stroke="#9AA3B5" stroke-width="1.6"/>
+    <text x="506" y="1639">note</text>
+    <text x="565" y="1639" fill="#4B5563">Cards and session data are plain PHP arrays (PDO rows, $_SESSION), not objects.</text>
+  </g>
+</svg>

@@ -1,0 +1,1540 @@
+[
+  {
+    "id": "L01",
+    "file": "C:\\Users\\acer\\OneDrive\\Desktop\\Mid Term\\Software Engineering\\SE_L01.pdf",
+    "filename": "SE_L01.pdf",
+    "title": "Introduction",
+    "chapter": 1,
+    "pages": 20,
+    "sha256": "bec5e513022b679193548c9b96ffebae4db63adcb55e67eff0d334c4ddec776c",
+    "page_reference_policy": "Physical PDF pages, one-based; not printed slide/footer numbers.",
+    "text_extracted_pages": 20,
+    "representative_rendered_pages": [],
+    "topics": [
+      {
+        "concept": "Software engineering includes more than programs",
+        "pages": [
+          4,
+          5,
+          6
+        ],
+        "summary": "Software products include documentation; engineering spans specification, development, validation, and later change.",
+        "brainloop_application": "We explain BrainLoop as application, setup, tests, operating instructions, and maintenance information. A polished interface alone does not demonstrate the whole engineering process.",
+        "application_status": "partial",
+        "code_evidence": [
+          "README.md",
+          "scripts/setup.php",
+          "tests/run.php",
+          "tests/http.php"
+        ]
+      },
+      {
+        "concept": "Essential quality attributes",
+        "pages": [
+          5,
+          20
+        ],
+        "summary": "Maintainability, dependability/security, efficiency, and acceptability are complementary product qualities.",
+        "brainloop_application": "We relate shared templates/Scheduler to maintainability, ownership/CSRF/transactions to dependability, indexes to efficiency, and semantic responsive forms to acceptability. User acceptance and load targets need separate evidence.",
+        "application_status": "partial",
+        "code_evidence": [
+          "app/services/Scheduler.php",
+          "app/core/Database.php",
+          "app/bootstrap.php",
+          "public/assets/css/responsive.css"
+        ]
+      },
+      {
+        "concept": "Lifecycle activities",
+        "pages": [
+          6,
+          20
+        ],
+        "summary": "Specification, development, validation, and evolution recur across software processes.",
+        "brainloop_application": "We trace requested learning features into routes, data, executable checks, and future changes.",
+        "application_status": "partial",
+        "code_evidence": [
+          "public/index.php",
+          "app/controllers",
+          "tests"
+        ]
+      },
+      {
+        "concept": "Application classification and appropriate methods",
+        "pages": [
+          7,
+          8,
+          9
+        ],
+        "summary": "Interactive transaction-based applications are one system type; methods should fit the application context.",
+        "brainloop_application": "We classify BrainLoop as an interactive web information system. Server-rendered forms and transactions fit its local scope; embedded control and large distributed services are not its architecture.",
+        "application_status": "implemented",
+        "code_evidence": [
+          "public/index.php",
+          "app/models/Store.php",
+          "app/views"
+        ]
+      },
+      {
+        "concept": "Professional responsibility and confidentiality",
+        "pages": [
+          10,
+          11,
+          12
+        ],
+        "summary": "Professional duties include confidentiality, competence, intellectual property awareness, avoiding misuse, and honest judgment.",
+        "brainloop_application": "Protect learner decks, exclude credentials/runtime data from Git, credit the four named contributors, and separate actual tests from planned checks. Lecture branding does not establish BrainLoop's institutional affiliation.",
+        "application_status": "partial",
+        "code_evidence": [
+          ".gitignore",
+          "SECURITY.md",
+          "app/models/Store.php",
+          "app/views/pages/about.php"
+        ]
+      },
+      {
+        "concept": "Appropriate reuse in web engineering",
+        "pages": [
+          8,
+          9
+        ],
+        "summary": "Reuse and incremental development can reduce effort without replacing basic engineering responsibilities.",
+        "brainloop_application": "We identify native sessions, password functions, PDO, database services, and shared views as reuse while honoring the no-JavaScript/no-frontend-framework constraints.",
+        "application_status": "implemented",
+        "code_evidence": [
+          "app/bootstrap.php",
+          "app/controllers/AuthController.php",
+          "app/core/Database.php",
+          "app/views/partials"
+        ]
+      },
+      {
+        "concept": "Digital learning environment example",
+        "pages": [
+          18,
+          19
+        ],
+        "summary": "iLearn combines utility, application, and configuration services, with integrated or independent service access.",
+        "brainloop_application": "We use the example to motivate learner-centered organization. BrainLoop remains a standalone flashcard application, without the lecture's multi-service learning environment or third-party integration.",
+        "application_status": "not-used",
+        "code_evidence": [
+          "app/views/pages/about.php",
+          "app/config.php",
+          "public/index.php"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "L02",
+    "file": "C:\\Users\\acer\\OneDrive\\Desktop\\Mid Term\\Software Engineering\\SE_L2.pdf",
+    "filename": "SE_L2.pdf",
+    "title": "Software Processes",
+    "chapter": 2,
+    "pages": 20,
+    "sha256": "9e8e7d308c4b33e70b1b625e45ae9c9959d326a1fdccd7ec29436673e88c0fdf",
+    "page_reference_policy": "Physical PDF pages, one-based; not printed slide/footer numbers.",
+    "text_extracted_pages": 20,
+    "representative_rendered_pages": [],
+    "topics": [
+      {
+        "concept": "Process descriptions and mixed approaches",
+        "pages": [
+          2,
+          3
+        ],
+        "summary": "Process descriptions include activities, products, roles, and pre/postconditions; practical approaches can mix planning and agility.",
+        "brainloop_application": "Our plan combines stable security and data requirements with small, validated increments. The project schedule records planned deliverable dates.",
+        "application_status": "proposed-process",
+        "code_evidence": [
+          "README.md",
+          "CONTRIBUTING.md",
+          "tests"
+        ]
+      },
+      {
+        "concept": "Waterfall and incremental development",
+        "pages": [
+          3,
+          4,
+          5
+        ],
+        "summary": "Waterfall separates phases; incremental development interleaves activities but can allow structure to degrade.",
+        "brainloop_application": "Design ownership and data integrity early, then evolve deck, review, analytics, and deployment features through coherent increments with regression checks.",
+        "application_status": "partial",
+        "code_evidence": [
+          "app/controllers",
+          "app/models/Store.php",
+          "app/services/Scheduler.php"
+        ]
+      },
+      {
+        "concept": "Integration, configuration, and reuse",
+        "pages": [
+          5,
+          6,
+          7
+        ],
+        "summary": "Reuse-oriented development evaluates components, refines requirements, configures systems, and accepts integration tradeoffs.",
+        "brainloop_application": "We treat XAMPP, Apache, PHP, PDO, and MySQL as reused infrastructure and the application as original code. We record compatibility assumptions rather than claiming a reused frontend framework.",
+        "application_status": "implemented",
+        "code_evidence": [
+          "app/core/Database.php",
+          "app/config.php",
+          "scripts/setup.php",
+          "docs/DEPLOYMENT.md"
+        ]
+      },
+      {
+        "concept": "Specification and design activities",
+        "pages": [
+          8,
+          9
+        ],
+        "summary": "Requirements define needed services; design addresses architecture, data, component interfaces, and implementation.",
+        "brainloop_application": "We separate learner needs from the PHP controller/Store/Scheduler/schema design. We document form payloads, data ownership, and scheduling inputs/outputs as contracts.",
+        "application_status": "partial",
+        "code_evidence": [
+          "app/controllers/DeckController.php",
+          "app/controllers/StudyController.php",
+          "app/core/Database.php",
+          "app/services/Scheduler.php"
+        ]
+      },
+      {
+        "concept": "Validation and testing stages",
+        "pages": [
+          10,
+          11
+        ],
+        "summary": "V&V checks conformance and user needs through component, system, and customer testing; V-model stages relate tests to earlier definitions.",
+        "brainloop_application": "We distinguish Scheduler/model checks, HTTP workflows, browser inspection, and real learner acceptance. Automated success is not customer validation or proof of all quality requirements.",
+        "application_status": "partial",
+        "code_evidence": [
+          "tests/run.php",
+          "tests/http.php",
+          "docs/TESTING.md"
+        ]
+      },
+      {
+        "concept": "Prototyping and production quality",
+        "pages": [
+          12,
+          13,
+          14
+        ],
+        "summary": "Prototypes explore uncertain requirements/designs and may omit security, recovery, or maintainability.",
+        "brainloop_application": "The illustrative landing-page preview is not a functional study session. The actual application needs authorization, validation, scheduling, and persistence independently of the preview.",
+        "application_status": "implemented",
+        "code_evidence": [
+          "app/views/pages/home.php",
+          "app/controllers/StudyController.php",
+          "app/models/Store.php"
+        ]
+      },
+      {
+        "concept": "Change anticipation and tolerance",
+        "pages": [
+          12,
+          13,
+          15
+        ],
+        "summary": "Anticipating change and isolating increments can reduce rework.",
+        "brainloop_application": "Database, scheduling, URL, and template boundaries localize MySQL and /BrainLoop mount changes. We document the affected requirements, tests, and deployment assumptions.",
+        "application_status": "implemented",
+        "code_evidence": [
+          "app/core/Database.php",
+          "app/core/helpers.php",
+          "app/services/Scheduler.php",
+          "app/views/layouts/main.php"
+        ]
+      },
+      {
+        "concept": "Incremental development versus delivery",
+        "pages": [
+          15,
+          16
+        ],
+        "summary": "An internally evaluated increment differs from one deployed for end-user use; valuable features should be prioritized.",
+        "brainloop_application": "We plan auth, decks/cards, study, then analytics increments. We identify XAMPP as local delivery for the local class demonstration.",
+        "application_status": "proposed-process",
+        "code_evidence": [
+          "README.md",
+          "docs/DEPLOYMENT.md",
+          "public/index.php"
+        ]
+      },
+      {
+        "concept": "Process improvement and measurement",
+        "pages": [
+          17,
+          18,
+          19
+        ],
+        "summary": "Improvement measures a baseline, analyzes bottlenecks, changes the process, and measures again.",
+        "brainloop_application": "We plan escaped-defect, acceptance-failure, and change-lead-time measures. Test count or source structure cannot establish an institutional maturity level.",
+        "application_status": "proposed-process",
+        "code_evidence": [
+          "tests/run.php",
+          "tests/http.php",
+          ".github/workflows/ci.yml",
+          "CONTRIBUTING.md"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "L03",
+    "file": "C:\\Users\\acer\\OneDrive\\Desktop\\Mid Term\\Software Engineering\\SEL03.pdf",
+    "filename": "SEL03.pdf",
+    "title": "Agile software development",
+    "chapter": 3,
+    "pages": 23,
+    "sha256": "2072f3565d080eaa1a5a6162d0a334b78206522014a097cf64c71952df349d18",
+    "page_reference_policy": "Physical PDF pages, one-based; not printed slide/footer numbers.",
+    "text_extracted_pages": 23,
+    "representative_rendered_pages": [
+      6
+    ],
+    "topics": [
+      {
+        "concept": "Agile values and context",
+        "pages": [
+          3,
+          4,
+          18,
+          19
+        ],
+        "summary": "Agile interleaves activities and favors working increments, collaboration, and change; planning needs vary by context.",
+        "brainloop_application": "We plan short validated increments with explicit data/security requirements and handover notes. Iterative work alone does not prove formal Scrum adoption.",
+        "application_status": "proposed-process",
+        "code_evidence": [
+          "README.md",
+          "CONTRIBUTING.md",
+          "docs/TESTING.md"
+        ]
+      },
+      {
+        "concept": "User stories and task decomposition",
+        "pages": [
+          6,
+          7,
+          8
+        ],
+        "summary": "User stories are decomposed into implementation tasks and selected using priorities and estimates.",
+        "brainloop_application": "We derive stories for deck creation, answer reveal, recall rating, and progress inspection, with acceptance criteria. Mark backlog and estimates as proposed as planned backlog items.",
+        "application_status": "proposed-process",
+        "code_evidence": [
+          "app/controllers/DeckController.php",
+          "app/controllers/StudyController.php",
+          "app/views/pages/results.php"
+        ]
+      },
+      {
+        "concept": "Simple design and refactoring",
+        "pages": [
+          6,
+          8,
+          9
+        ],
+        "summary": "XP favors simple current designs and continuous structural improvement to make change easier.",
+        "brainloop_application": "Shared security/URL helpers, reusable views, and Scheduler separation reduce repetition. We review Store's broad responsibilities and dense controllers before adding features; avoid speculative abstractions.",
+        "application_status": "partial",
+        "code_evidence": [
+          "app/core/helpers.php",
+          "app/models/Store.php",
+          "app/controllers",
+          "app/services/Scheduler.php"
+        ]
+      },
+      {
+        "concept": "Test-first practice and regression",
+        "pages": [
+          5,
+          6,
+          9,
+          10,
+          11
+        ],
+        "summary": "XP/TDD creates executable checks before behavior and reruns prior tests; automation does not guarantee complete coverage.",
+        "brainloop_application": "We use executable PHP and HTTP checks for regression testing. For new work, our plan is to define the expected behavior before refining the implementation.",
+        "application_status": "partial",
+        "code_evidence": [
+          "tests/run.php",
+          "tests/http.php",
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
+        "concept": "Pair programming and shared ownership",
+        "pages": [
+          6,
+          11
+        ],
+        "summary": "Pair work and shared ownership spread knowledge and add informal review.",
+        "brainloop_application": "We plan peer walkthroughs for authentication, review transactions, and schema changes so that knowledge is shared across the team.",
+        "application_status": "proposed-process",
+        "code_evidence": [
+          "CONTRIBUTING.md",
+          "app/controllers/AuthController.php",
+          "app/models/Store.php"
+        ]
+      },
+      {
+        "concept": "Scrum framework and sprint cycle",
+        "pages": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "summary": "The framework includes initial planning, backlog selection, fixed sprints, coordination, reviews, and closure documentation.",
+        "brainloop_application": "We use backlog and review ideas to organize increments. Uttam remains Team Leader, and the other members lead CSS, frontend development, and testing respectively.",
+        "application_status": "proposed-process",
+        "code_evidence": [
+          "app/views/pages/about.php",
+          "README.md",
+          "CONTRIBUTING.md"
+        ]
+      },
+      {
+        "concept": "Scaling and coordination limits",
+        "pages": [
+          16,
+          20,
+          21,
+          22,
+          23
+        ],
+        "summary": "Large distributed teams need additional architecture coordination, aligned releases, and documentation.",
+        "brainloop_application": "BrainLoop's small scope calls for simple interfaces and integration checks, not invented enterprise Scrum, product lines, or distributed infrastructure.",
+        "application_status": "not-used",
+        "code_evidence": [
+          "app/controllers",
+          "app/models/Store.php",
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
+        "concept": "Agile maintenance and handover",
+        "pages": [
+          17,
+          18,
+          19
+        ],
+        "summary": "Missing documentation and loss of original developers complicate long-lived agile systems.",
+        "brainloop_application": "We document the schema, scheduling rules, HTTP/session behavior, configuration, deployment, and repeatable tests so another student can maintain the application.",
+        "application_status": "partial",
+        "code_evidence": [
+          "docs/SCHEDULING.md",
+          "docs/DEPLOYMENT.md",
+          "docs/TESTING.md",
+          "README.md"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "L04",
+    "file": "C:\\Users\\acer\\OneDrive\\Desktop\\Mid Term\\Software Engineering\\SEL04.pdf",
+    "filename": "SEL04.pdf",
+    "title": "Requirements Engineering",
+    "chapter": 4,
+    "pages": 30,
+    "sha256": "ba05e8887853ed71c43d3b12e9a6738072142d190b8f60de54818b2057db7b70",
+    "page_reference_policy": "Physical PDF pages, one-based; not printed slide/footer numbers.",
+    "text_extracted_pages": 30,
+    "representative_rendered_pages": [
+      9
+    ],
+    "topics": [
+      {
+        "concept": "User and system requirements",
+        "pages": [
+          3,
+          18,
+          22
+        ],
+        "summary": "User requirements communicate needs; system requirements specify detailed functions and constraints.",
+        "brainloop_application": "We connect learner statements with precise behavior: due review uses due_at <= current UTC, and ratings persist history plus scheduling changes.",
+        "application_status": "partial",
+        "code_evidence": [
+          "app/views/pages/how.php",
+          "app/controllers/StudyController.php",
+          "app/models/Store.php"
+        ]
+      },
+      {
+        "concept": "Stakeholders and viewpoints",
+        "pages": [
+          4,
+          11,
+          12,
+          13
+        ],
+        "summary": "Users, owners, operators, and external stakeholders can have different needs.",
+        "brainloop_application": "We identify guests, registered learners, the four-person team, and local deployment operator.",
+        "application_status": "proposed-process",
+        "code_evidence": [
+          "app/views/pages/about.php",
+          "README.md",
+          "app/controllers/AuthController.php"
+        ]
+      },
+      {
+        "concept": "Functional, non-functional, and domain requirements",
+        "pages": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "summary": "Functional services differ from quality/process constraints; broad constraints can generate specific functional rules.",
+        "brainloop_application": "We classify CRUD/review/search as services; privacy, no JavaScript, PHP/PDO, responsiveness, and portability as constraints; deterministic scheduling/UTC as domain behavior.",
+        "application_status": "implemented",
+        "code_evidence": [
+          "public/index.php",
+          "app/bootstrap.php",
+          "app/services/Scheduler.php",
+          "docs/SCHEDULING.md"
+        ]
+      },
+      {
+        "concept": "Ambiguity, completeness, and consistency",
+        "pages": [
+          6,
+          7,
+          19
+        ],
+        "summary": "Unclear terms and combined requirements cause conflicting interpretations.",
+        "brainloop_application": "We define due review, practice, mastery, streak, and reviewed-today separately. Practice can count in activity while preserving scheduled progress; specify that difference explicitly.",
+        "application_status": "partial",
+        "code_evidence": [
+          "app/models/Store.php",
+          "app/controllers/StudyController.php",
+          "app/views/pages/analytics.php",
+          "app/views/pages/study.php"
+        ]
+      },
+      {
+        "concept": "Measurable quality requirements",
+        "pages": [
+          8,
+          9
+        ],
+        "summary": "A general quality goal becomes verifiable through objective measures and stated conditions.",
+        "brainloop_application": "Convert premium/responsive/easy-to-use goals into viewport, keyboard, error, and workflow criteria. Response-time, learner error-rate, availability, and load limits remain proposed unless measured.",
+        "application_status": "partial",
+        "code_evidence": [
+          "public/assets/css/responsive.css",
+          "app/views/layouts/main.php",
+          "docs/TESTING.md",
+          "docs/VERIFICATION.md"
+        ]
+      },
+      {
+        "concept": "Requirements elicitation",
+        "pages": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "summary": "Interviews, observation, prototypes, and scenarios reveal requirements iteratively.",
+        "brainloop_application": "Our requirements baseline comes from the project brief and the working application. Interviews and observation are possible next steps for validating the learning workflow.",
+        "application_status": "proposed-process",
+        "code_evidence": [
+          "README.md",
+          "app/views/pages/home.php",
+          "app/views/pages/how.php"
+        ]
+      },
+      {
+        "concept": "Stories, scenarios, and use cases",
+        "pages": [
+          15,
+          22
+        ],
+        "summary": "Practical scenarios and use cases identify tasks, actors, interactions, and detailed event processing.",
+        "brainloop_application": "Specify successful review plus invalid CSRF, unauthorized card, stale nonce, empty queue, practice, early exit, and deleted-card alternatives. The database is internal, not the learner actor.",
+        "application_status": "partial",
+        "code_evidence": [
+          "app/controllers/StudyController.php",
+          "app/models/Store.php",
+          "tests/http.php"
+        ]
+      },
+      {
+        "concept": "Standard requirement wording",
+        "pages": [
+          18,
+          19
+        ],
+        "summary": "Numbered statements, consistent shall/should wording, and rationale reduce confusion.",
+        "brainloop_application": "We use stable FR/NFR IDs and one obligation per statement; explain answer secrecy, ownership, CSRF, UTC, and CSV limits without mixing design detail into every user need.",
+        "application_status": "proposed-process",
+        "code_evidence": [
+          "app/controllers/DeckController.php",
+          "app/controllers/StudyController.php",
+          "app/bootstrap.php"
+        ]
+      },
+      {
+        "concept": "Structured and tabular specifications",
+        "pages": [
+          20,
+          21
+        ],
+        "summary": "Structured specifications record inputs, outputs, processing, pre/postconditions, and side effects; tables clarify alternatives.",
+        "brainloop_application": "We use a decision table for Again/Hard/Good/Easy and explicit Scheduler contracts. State review preconditions and atomic schedule/history postconditions, with practice as a separate case.",
+        "application_status": "implemented",
+        "code_evidence": [
+          "app/services/Scheduler.php",
+          "app/models/Store.php",
+          "docs/SCHEDULING.md",
+          "tests/run.php"
+        ]
+      },
+      {
+        "concept": "Requirements document organization",
+        "pages": [
+          22,
+          23,
+          24
+        ],
+        "summary": "An SRS communicates requirements using scope, glossary, models, constraints, evolution assumptions, and detailed appendices as appropriate.",
+        "brainloop_application": "Organize scope, users, glossary, constraints, FR/NFR, interfaces, schema, acceptance, and future changes. We distinguish requirements, as-built design, and recommended improvements.",
+        "application_status": "proposed-process",
+        "code_evidence": [
+          "README.md",
+          "docs/DEPLOYMENT.md",
+          "docs/SCHEDULING.md"
+        ]
+      },
+      {
+        "concept": "Validation and traceability",
+        "pages": [
+          24,
+          25,
+          26
+        ],
+        "summary": "Reviews, prototypes, and generated tests check validity, consistency, completeness, realism, verifiability, comprehension, and traceability.",
+        "brainloop_application": "Link each requirement to routes, controllers, schema/services, views, and assertions. Human acceptance stays pending until users actually execute and approve it.",
+        "application_status": "partial",
+        "code_evidence": [
+          "public/index.php",
+          "tests/run.php",
+          "tests/http.php",
+          "docs/TESTING.md"
+        ]
+      },
+      {
+        "concept": "Requirements change management",
+        "pages": [
+          26,
+          27,
+          28
+        ],
+        "summary": "Stable identifiers, dependency links, impact/cost analysis, and controlled implementation manage changing requirements.",
+        "brainloop_application": "We describe MySQL and mounted-path support as visible current changes. We plan future change requests with affected requirements/components/tests and compatibility plans; we leave unmeasured measured costs.",
+        "application_status": "partial",
+        "code_evidence": [
+          "app/core/Database.php",
+          "app/core/helpers.php",
+          "app/config.php",
+          "tests/DatabaseSandbox.php"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "L05",
+    "file": "C:\\Users\\acer\\OneDrive\\Desktop\\Mid Term\\Software Engineering\\SE_L05.pdf",
+    "filename": "SE_L05.pdf",
+    "title": "System Modeling",
+    "chapter": 5,
+    "pages": 21,
+    "sha256": "3e514b83571e9682978d6e3899a5ee3f413eafd7c9b48f01ac2f590f366a7e2e",
+    "page_reference_policy": "Physical PDF pages, one-based; not printed slide/footer numbers.",
+    "text_extracted_pages": 21,
+    "representative_rendered_pages": [
+      8
+    ],
+    "topics": [
+      {
+        "concept": "Complementary model perspectives",
+        "pages": [
+          1,
+          2,
+          3
+        ],
+        "summary": "Context, interaction, structure, and behavior models answer different questions and should faithfully document the system.",
+        "brainloop_application": "We provide an as-built context, use case, study sequence, structure/ER, and review state model. We separate conceptual domain models from actual PHP classes.",
+        "application_status": "proposed-process",
+        "code_evidence": [
+          "public/index.php",
+          "app/controllers",
+          "app/core/Database.php",
+          "app/services/Scheduler.php"
+        ]
+      },
+      {
+        "concept": "System boundary and context",
+        "pages": [
+          3,
+          4,
+          5
+        ],
+        "summary": "Context models show external systems and responsibilities; process models explain their broader use.",
+        "brainloop_application": "We identify browser, Apache/PHP, MySQL, and CSV boundary crossings. Email delivery, external authentication, and external learning APIs are absent and must not be added as existing services.",
+        "application_status": "partial",
+        "code_evidence": [
+          "app/bootstrap.php",
+          "app/controllers/DeckController.php",
+          "app/core/Database.php",
+          "docs/DEPLOYMENT.md"
+        ]
+      },
+      {
+        "concept": "Use case modeling",
+        "pages": [
+          6,
+          7
+        ],
+        "summary": "Each use case is a discrete externally initiated task with actors, stimulus, data, response, and conditions.",
+        "brainloop_application": "We model login/registration, decks/cards, import/export, review/practice, analytics, and account updates with ownership/session preconditions and alternate outcomes.",
+        "application_status": "partial",
+        "code_evidence": [
+          "app/controllers/AuthController.php",
+          "app/controllers/DeckController.php",
+          "app/controllers/StudyController.php",
+          "tests/http.php"
+        ]
+      },
+      {
+        "concept": "Sequence modeling and guarded alternatives",
+        "pages": [
+          8
+        ],
+        "summary": "Sequence diagrams order actor/object messages; the illustrated authorization branch separates allowed and denied access.",
+        "brainloop_application": "We model POST start -> GET question -> POST reveal -> GET answer -> POST rate -> transaction -> redirect, including CSRF, nonce replay, and ownership rejection.",
+        "application_status": "partial",
+        "code_evidence": [
+          "public/index.php",
+          "app/controllers/StudyController.php",
+          "app/models/Store.php",
+          "tests/http.php"
+        ]
+      },
+      {
+        "concept": "Class models and associations",
+        "pages": [
+          10,
+          11,
+          12
+        ],
+        "summary": "Classes and associations describe structure; generalization captures genuine shared behavior.",
+        "brainloop_application": "We show actual Controller/Store/Database/Scheduler classes separately from conceptual User/Deck/Flashcard/Progress/Review tables, which are represented as PDO arrays rather than PHP entity classes.",
+        "application_status": "partial",
+        "code_evidence": [
+          "app/controllers",
+          "app/models/Store.php",
+          "app/core/Database.php",
+          "app/services/Scheduler.php"
+        ]
+      },
+      {
+        "concept": "Part-whole lifecycle relationships",
+        "pages": [
+          13
+        ],
+        "summary": "Aggregation models describe part-of relationships among collections and components.",
+        "brainloop_application": "We explain deck-card lifecycle ownership, cardinalities, and cascade deletion of cards/progress/history. We distinguish conceptual part-whole notation from the relational ER representation.",
+        "application_status": "implemented",
+        "code_evidence": [
+          "app/core/Database.php",
+          "app/controllers/DeckController.php",
+          "tests/run.php"
+        ]
+      },
+      {
+        "concept": "Data-driven activity models",
+        "pages": [
+          14
+        ],
+        "summary": "Activity models explain processing from input data through actions to outputs.",
+        "brainloop_application": "We model CSV upload/header/UTF-8/row validation, transaction, inserts, success redirect, and rollback/rejection branches. We keep this separate from the human study workflow.",
+        "application_status": "implemented",
+        "code_evidence": [
+          "app/controllers/DeckController.php",
+          "app/models/Store.php",
+          "tests/http.php"
+        ]
+      },
+      {
+        "concept": "Behavioral/state-machine models",
+        "pages": [
+          14,
+          15,
+          16,
+          17
+        ],
+        "summary": "State machines show finite states and stimulus-driven transitions, supplemented by precise state/stimulus descriptions.",
+        "brainloop_application": "We separate persisted new/relearning/review states from question-hidden/revealed/rated/completed/exited UI states. We describe rating guards, nonce renewal, Again resets, and due-time eligibility without inventing another stored state.",
+        "application_status": "implemented",
+        "code_evidence": [
+          "app/services/Scheduler.php",
+          "app/controllers/StudyController.php",
+          "app/core/Database.php",
+          "tests/run.php"
+        ]
+      },
+      {
+        "concept": "MDE/MDA limits",
+        "pages": [
+          17,
+          18,
+          19,
+          20
+        ],
+        "summary": "Model-driven engineering generates implementation from models, with tooling and abstraction costs.",
+        "brainloop_application": "BrainLoop is manually written PHP with a MySQL backend. Documentation diagrams do not generate the app, and configurable deployment does not demonstrate an MDA toolchain.",
+        "application_status": "not-used",
+        "code_evidence": [
+          "app/controllers",
+          "app/models/Store.php",
+          "app/core/Database.php"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "L06",
+    "file": "C:\\Users\\acer\\OneDrive\\Desktop\\Mid Term\\Software Engineering\\SE_L06_ARCHITECTURAL+DESIGN.pdf",
+    "filename": "SE_L06_ARCHITECTURAL+DESIGN.pdf",
+    "title": "Architectural Design",
+    "chapter": 6,
+    "pages": 20,
+    "sha256": "574ee26524e94a27643d7983a467e893feb7d8bd8662221e610c560c5d859691",
+    "page_reference_policy": "Physical PDF pages, one-based; not printed slide/footer numbers.",
+    "text_extracted_pages": 20,
+    "representative_rendered_pages": [
+      9
+    ],
+    "topics": [
+      {
+        "concept": "Explicit architectural decisions",
+        "pages": [
+          2,
+          3,
+          4
+        ],
+        "summary": "Architecture relates requirements to major components and supports stakeholder communication and quality analysis.",
+        "brainloop_application": "We explain the single PHP application, relational data, server forms, and native dependencies as scope-driven decisions, with consequences. A directory tree alone is not an architecture explanation.",
+        "application_status": "partial",
+        "code_evidence": [
+          "index.php",
+          "public/index.php",
+          "app/bootstrap.php",
+          "app/core/Database.php"
+        ]
+      },
+      {
+        "concept": "Quality-driven tradeoffs",
+        "pages": [
+          5
+        ],
+        "summary": "Performance, security, availability, and maintainability can favor different structures.",
+        "brainloop_application": "Ownership helpers and transactions support privacy/consistency; local deployment simplifies operation. Apache/MySQL on one host remains a failure domain without an availability or capacity guarantee.",
+        "application_status": "partial",
+        "code_evidence": [
+          "app/bootstrap.php",
+          "app/core/helpers.php",
+          "app/models/Store.php",
+          "docs/DEPLOYMENT.md"
+        ]
+      },
+      {
+        "concept": "Architectural views and 4+1",
+        "pages": [
+          6,
+          7
+        ],
+        "summary": "Logical, process, development, and physical views are related through scenarios.",
+        "brainloop_application": "We relate logical learning/auth/data responsibilities, HTTP/PHP/PDO runtime, source folders, and browser/XAMPP deployment; use the review scenario as the +1 view.",
+        "application_status": "proposed-process",
+        "code_evidence": [
+          "app/controllers",
+          "app/services/Scheduler.php",
+          "app/models/Store.php",
+          "docs/DEPLOYMENT.md"
+        ]
+      },
+      {
+        "concept": "Model-View-Controller",
+        "pages": [
+          8,
+          9
+        ],
+        "summary": "MVC separates data/operations, presentation, and interaction, trading flexibility against complexity.",
+        "brainloop_application": "We describe MVC-style server rendering: controllers handle HTTP actions, Store/Database/Scheduler handle data/business behavior, and views present data. There is no client-side observer refresh or framework MVC runtime.",
+        "application_status": "implemented",
+        "code_evidence": [
+          "app/controllers",
+          "app/models/Store.php",
+          "app/services/Scheduler.php",
+          "app/views"
+        ]
+      },
+      {
+        "concept": "Layered architecture",
+        "pages": [
+          9,
+          10,
+          16
+        ],
+        "summary": "Related services form replaceable layers, although strict boundaries can be difficult or expensive.",
+        "brainloop_application": "We show presentation, controller, application/data service, and PDO/database responsibilities. Qualify the layers: helpers access services and Store combines persistence, review orchestration, and analytics.",
+        "application_status": "partial",
+        "code_evidence": [
+          "app/core/helpers.php",
+          "app/controllers",
+          "app/models/Store.php",
+          "app/core/Database.php"
+        ]
+      },
+      {
+        "concept": "Repository architecture",
+        "pages": [
+          10,
+          11
+        ],
+        "summary": "Central shared data enables consistent management but creates bottleneck/failure risks.",
+        "brainloop_application": "Dashboard, search, review, and analytics share the database. Store is a shared data-access class, not proof that the entire app is a pure repository architecture with no component calls.",
+        "application_status": "partial",
+        "code_evidence": [
+          "app/models/Store.php",
+          "app/core/Database.php",
+          "app/controllers/PageController.php"
+        ]
+      },
+      {
+        "concept": "Client-server deployment",
+        "pages": [
+          11,
+          12,
+          17
+        ],
+        "summary": "Web, application, and database responsibilities may be distributed or run on one computer.",
+        "brainloop_application": "We document browser, Apache/PHP handler, and MySQL. They may run locally; we leave unmeasured production hosts, containers, replicas, or third-party services.",
+        "application_status": "implemented",
+        "code_evidence": [
+          "app/core/Database.php",
+          "app/config.php",
+          "docs/DEPLOYMENT.md"
+        ]
+      },
+      {
+        "concept": "Pipe-and-filter suitability",
+        "pages": [
+          12,
+          13
+        ],
+        "summary": "Independent transformations suit staged data processing more than whole interactive systems.",
+        "brainloop_application": "CSV processing has conceptual stages but is not a set of independent pipe/filter components. We keep the overall architectural description centered on server-rendered information processing.",
+        "application_status": "not-used",
+        "code_evidence": [
+          "app/controllers/DeckController.php",
+          "app/models/Store.php"
+        ]
+      },
+      {
+        "concept": "Transactional information processing",
+        "pages": [
+          14,
+          15,
+          16,
+          17
+        ],
+        "summary": "Information systems accept requests, retrieve/update data, and commonly use layered transaction-oriented structures.",
+        "brainloop_application": "A rating validates session/owner, calculates scheduling, updates progress/history atomically, and redirects. Practice appends history while preserving scheduling.",
+        "application_status": "implemented",
+        "code_evidence": [
+          "app/controllers/StudyController.php",
+          "app/models/Store.php",
+          "app/services/Scheduler.php",
+          "tests/run.php"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "L07",
+    "file": "C:\\Users\\acer\\Downloads\\SE_07_Design+and+Implementation.pdf",
+    "filename": "SE_07_Design+and+Implementation.pdf",
+    "title": "Design and Implementation",
+    "chapter": 7,
+    "pages": 21,
+    "sha256": "189ae112c0df87c8fdf6f45b082b65640c3205bf6e6506a52c35c329dad62bbc",
+    "page_reference_policy": "Physical PDF pages, one-based; not printed slide/footer numbers.",
+    "text_extracted_pages": 21,
+    "representative_rendered_pages": [],
+    "topics": [
+      {
+        "concept": "OO design stages",
+        "pages": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "summary": "Design develops context, architecture, objects, models, and interfaces iteratively.",
+        "brainloop_application": "We derive learner/deck/card/review concepts from tasks, then map them to actual PHP classes and rows.",
+        "application_status": "partial",
+        "code_evidence": [
+          "app/controllers",
+          "app/models/Store.php",
+          "app/core/Database.php"
+        ]
+      },
+      {
+        "concept": "Subsystem, sequence, and state models",
+        "pages": [
+          7,
+          8,
+          9
+        ],
+        "summary": "Static groupings and dynamic interaction/state models complement each other; simple objects may not need state diagrams.",
+        "brainloop_application": "Group auth, content, review, analytics, and configuration logically. Put behavioral detail into study/rating flows instead of unnecessary state diagrams for informational pages.",
+        "application_status": "proposed-process",
+        "code_evidence": [
+          "app/controllers",
+          "app/services/Scheduler.php",
+          "app/views/pages/study.php"
+        ]
+      },
+      {
+        "concept": "Precise component interfaces",
+        "pages": [
+          9,
+          10,
+          21
+        ],
+        "summary": "Interfaces support independent implementation while hiding internal representation.",
+        "brainloop_application": "We document Scheduler::schedule arguments/return fields, Store::review ownership/practice/idempotency, and POST payloads.",
+        "application_status": "implemented",
+        "code_evidence": [
+          "app/services/Scheduler.php",
+          "app/models/Store.php",
+          "app/controllers/StudyController.php",
+          "tests/run.php"
+        ]
+      },
+      {
+        "concept": "Pattern descriptions and consequences",
+        "pages": [
+          10,
+          11,
+          13
+        ],
+        "summary": "Pattern documentation records name, problem, solution, and consequences.",
+        "brainloop_application": "Apply this format to front controller, MVC-style rendering, PDO access, and shared templates.",
+        "application_status": "partial",
+        "code_evidence": [
+          "public/index.php",
+          "app/controllers",
+          "app/models/Store.php",
+          "app/views/layouts/main.php"
+        ]
+      },
+      {
+        "concept": "Observer pattern boundary",
+        "pages": [
+          11,
+          12,
+          13
+        ],
+        "summary": "Observer propagates state changes through registered abstract observers.",
+        "brainloop_application": "BrainLoop rereads state on server requests. Dashboard and analytics displaying shared data do not implement Subject/Observer registration or push updates.",
+        "application_status": "not-used",
+        "code_evidence": [
+          "app/controllers/PageController.php",
+          "app/models/Store.php",
+          "app/views/pages/dashboard.php",
+          "app/views/pages/analytics.php"
+        ]
+      },
+      {
+        "concept": "Reuse levels and costs",
+        "pages": [
+          14,
+          15
+        ],
+        "summary": "Reuse ranges from abstractions to complete systems, with discovery, adaptation, and integration costs.",
+        "brainloop_application": "We identify native PHP/PDO and XAMPP reuse. There is no Composer/frontend package stack to describe, and no measured reuse savings or procurement exercise should be invented.",
+        "application_status": "implemented",
+        "code_evidence": [
+          "app/bootstrap.php",
+          "app/core/Database.php",
+          "app/controllers/AuthController.php",
+          "README.md"
+        ]
+      },
+      {
+        "concept": "Configuration management",
+        "pages": [
+          15,
+          16
+        ],
+        "summary": "Version management, integration, and problem tracking coordinate changing components.",
+        "brainloop_application": "Git-ready files, CI workflow, contribution notes, and private-config exclusions support a controlled workflow.",
+        "application_status": "partial",
+        "code_evidence": [
+          ".github/workflows/ci.yml",
+          ".gitignore",
+          ".env.example",
+          "CONTRIBUTING.md"
+        ]
+      },
+      {
+        "concept": "Development and execution platforms",
+        "pages": [
+          16,
+          17,
+          18
+        ],
+        "summary": "Host-target development distinguishes development tools from the runtime platform and deployment dependencies.",
+        "brainloop_application": "We document source versus htdocs copy, rewrite/root-entry routing, PHP/extensions, MySQL, and private storage. We distinguish GitHub source hosting from PHP application execution.",
+        "application_status": "implemented",
+        "code_evidence": [
+          "index.php",
+          ".htaccess",
+          "app/config.php",
+          "docs/DEPLOYMENT.md",
+          "README.md"
+        ]
+      },
+      {
+        "concept": "Open-source and license records",
+        "pages": [
+          18,
+          19,
+          20
+        ],
+        "summary": "Open-source participation remains subject to license terms and reused-component records.",
+        "brainloop_application": "Credit the team/MIT source license, exclude learner data/credentials, and identify infrastructure separately.",
+        "application_status": "partial",
+        "code_evidence": [
+          "LICENSE",
+          ".gitignore",
+          "CONTRIBUTING.md",
+          "app/views/partials/footer.php"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "L08",
+    "file": "C:\\Users\\acer\\Downloads\\SE_ch_8_Software+Testing.pdf",
+    "filename": "SE_ch_8_Software+Testing.pdf",
+    "title": "Software Testing",
+    "chapter": 8,
+    "pages": 22,
+    "sha256": "f01971b188d3d17fd3c334886afa93d418c3b7428c6678a0497d054fe28b26a1",
+    "page_reference_policy": "Physical PDF pages, one-based; not printed slide/footer numbers.",
+    "text_extracted_pages": 22,
+    "representative_rendered_pages": [
+      12
+    ],
+    "topics": [
+      {
+        "concept": "Verification versus validation",
+        "pages": [
+          2,
+          3
+        ],
+        "summary": "Specification conformance differs from showing that the system meets actual user needs.",
+        "brainloop_application": "We use syntax checks and assertions to check conformance. Our classroom acceptance tasks will also check whether the workflow supports the learner's needs.",
+        "application_status": "partial",
+        "code_evidence": [
+          "tests/run.php",
+          "tests/http.php",
+          "docs/TESTING.md"
+        ]
+      },
+      {
+        "concept": "Inspection and dynamic testing",
+        "pages": [
+          4,
+          5
+        ],
+        "summary": "Inspection analyzes artifacts without execution; dynamic testing observes executed behavior.",
+        "brainloop_application": "We separate PHP lint/security/source review from scheduler, database, HTTP, and browser execution. Source checks alone do not establish rendering, performance, or usability.",
+        "application_status": "implemented",
+        "code_evidence": [
+          "app/bootstrap.php",
+          "tests/run.php",
+          "tests/http.php",
+          "docs/TESTING.md"
+        ]
+      },
+      {
+        "concept": "Development testing levels",
+        "pages": [
+          6,
+          7,
+          11,
+          13
+        ],
+        "summary": "Unit tests target operations, component tests interfaces, and system tests integrated interactions.",
+        "brainloop_application": "We classify Scheduler checks as units, Store/database as component/integration, and HTTP workflows as systems. The whole database-backed runner is not pure unit testing.",
+        "application_status": "implemented",
+        "code_evidence": [
+          "tests/run.php",
+          "tests/http.php",
+          "app/services/Scheduler.php",
+          "app/models/Store.php"
+        ]
+      },
+      {
+        "concept": "Automated setup-call-assert tests",
+        "pages": [
+          7,
+          8
+        ],
+        "summary": "Executable tests initialize inputs, invoke behavior, and assert expected outputs.",
+        "brainloop_application": "Scheduler's injected time enables exact due-date assertions; temporary databases isolate model/HTTP state. We describe the lightweight PHP harness, not nonexistent PHPUnit/JUnit dependencies.",
+        "application_status": "implemented",
+        "code_evidence": [
+          "app/services/Scheduler.php",
+          "tests/run.php",
+          "tests/DatabaseSandbox.php",
+          "tests/http.php"
+        ]
+      },
+      {
+        "concept": "Partitions and boundaries",
+        "pages": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "summary": "Choose equivalence classes, extremes, empty sequences, repeated inputs, and expected failures.",
+        "brainloop_application": "We cover valid/invalid ratings, owned/other/missing IDs, empty/single/multi-card queues, past/now/future dates, limits, malformed CSV/UTF-8, SQL/XSS-like text, tokens, and replays where actual checks exist.",
+        "application_status": "partial",
+        "code_evidence": [
+          "tests/run.php",
+          "tests/http.php",
+          "app/controllers/DeckController.php",
+          "app/core/helpers.php"
+        ]
+      },
+      {
+        "concept": "State-transition testing",
+        "pages": [
+          7,
+          8
+        ],
+        "summary": "State models suggest event sequences needed to exercise transitions.",
+        "brainloop_application": "Test hidden -> revealed -> rated -> next/completed plus exit/stale submissions. Test new/relearning/review scheduling separately from UI state.",
+        "application_status": "implemented",
+        "code_evidence": [
+          "app/controllers/StudyController.php",
+          "app/services/Scheduler.php",
+          "tests/run.php",
+          "tests/http.php"
+        ]
+      },
+      {
+        "concept": "Interface and timing errors",
+        "pages": [
+          11,
+          12
+        ],
+        "summary": "Wrong parameters, misunderstood contracts, and stale information cause component failures.",
+        "brainloop_application": "Check POST/session/nonce/ownership/practice contracts and MySQL progress-row locking. Code-level concurrency protection does not prove multi-process stress tests were run.",
+        "application_status": "partial",
+        "code_evidence": [
+          "app/controllers/StudyController.php",
+          "app/models/Store.php",
+          "tests/http.php"
+        ]
+      },
+      {
+        "concept": "Integrated use-case testing",
+        "pages": [
+          13,
+          14,
+          18,
+          19
+        ],
+        "summary": "Use cases and sequences drive cross-component black-box scenario tests.",
+        "brainloop_application": "We exercise registration -> deck -> card -> study -> results -> analytics -> settings -> logout, plus cross-account denial, checking HTML and database rows including hidden answers and atomic review updates.",
+        "application_status": "implemented",
+        "code_evidence": [
+          "tests/http.php",
+          "app/controllers",
+          "app/models/Store.php"
+        ]
+      },
+      {
+        "concept": "TDD versus regression evidence",
+        "pages": [
+          15,
+          16
+        ],
+        "summary": "TDD creates a failing test before implementation; regression reruns prior checks after change.",
+        "brainloop_application": "We rerun existing checks after changes and use test-first development as a guide for new functionality.",
+        "application_status": "partial",
+        "code_evidence": [
+          "tests/run.php",
+          "tests/http.php",
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
+        "concept": "Requirements-based test traceability",
+        "pages": [
+          2,
+          18
+        ],
+        "summary": "Each requirement should have tests, including feature combinations and negative cases.",
+        "brainloop_application": "We connect FR/NFR criteria to named assertions or explicit manual checks; unexecuted checks remain unverified rather than automatically passed.",
+        "application_status": "partial",
+        "code_evidence": [
+          "tests/run.php",
+          "tests/http.php",
+          "docs/TESTING.md",
+          "docs/VERIFICATION.md"
+        ]
+      },
+      {
+        "concept": "Release, performance, and stress testing",
+        "pages": [
+          17,
+          19
+        ],
+        "summary": "Release checks assess readiness; realistic increasing load measures performance; overload reveals failure behavior.",
+        "brainloop_application": "Local functional checks are not independent release or capacity tests. We plan environment, workload, percentile response, failure, and recovery criteria without inventing throughput/users/results.",
+        "application_status": "proposed-process",
+        "code_evidence": [
+          "docs/TESTING.md",
+          "docs/DEPLOYMENT.md",
+          "tests/http.php"
+        ]
+      },
+      {
+        "concept": "User and acceptance testing",
+        "pages": [
+          20,
+          21,
+          22
+        ],
+        "summary": "Alpha, beta, and acceptance testing involve real context and explicit accept/reject criteria.",
+        "brainloop_application": "Our acceptance plan covers no-JavaScript study, keyboard use, mobile layouts, CSV exchange, privacy, and local MySQL/Apache operation. Classroom acceptance is planned for 8 December 2026.",
+        "application_status": "proposed-process",
+        "code_evidence": [
+          "docs/TESTING.md",
+          "app/views/pages/study.php",
+          "app/views/pages/import.php",
+          "README.md"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "L09",
+    "file": "C:\\Users\\acer\\Downloads\\SEL09.pdf",
+    "filename": "SEL09.pdf",
+    "title": "Software Evolution",
+    "chapter": 9,
+    "pages": 31,
+    "sha256": "22aac6bcc2866b7273904b72d9e076c9f776082cbeb1ee5cd6cef3f56c6d1d2a",
+    "page_reference_policy": "Physical PDF pages, one-based; not printed slide/footer numbers.",
+    "text_extracted_pages": 31,
+    "representative_rendered_pages": [
+      6
+    ],
+    "topics": [
+      {
+        "concept": "Evolution, servicing, and phase-out",
+        "pages": [
+          2,
+          3,
+          4
+        ],
+        "summary": "Evolution adds requested capabilities, servicing preserves operation, and phase-out stops further change.",
+        "brainloop_application": "BrainLoop is actively evolving; database/hosting changes illustrate that. There is no basis to label it obsolete or phased out.",
+        "application_status": "partial",
+        "code_evidence": [
+          "app/config.php",
+          "app/core/Database.php",
+          "app/core/helpers.php",
+          "README.md"
+        ]
+      },
+      {
+        "concept": "Change impact and release planning",
+        "pages": [
+          5,
+          6,
+          7
+        ],
+        "summary": "Changes should be linked to components, analyzed, planned, implemented, tested, and released.",
+        "brainloop_application": "We trace MySQL/mount changes through configuration, SQL, routes/views, tests, and deployment instructions, preserving data and planning rollback.",
+        "application_status": "partial",
+        "code_evidence": [
+          "app/core/Database.php",
+          "app/models/Store.php",
+          "app/core/helpers.php",
+          "tests/DatabaseSandbox.php",
+          "docs/DEPLOYMENT.md"
+        ]
+      },
+      {
+        "concept": "Program understanding before change",
+        "pages": [
+          7,
+          9
+        ],
+        "summary": "Maintainers need structural and behavioral understanding, especially if they are not original developers.",
+        "brainloop_application": "We document controllers, schema, session state, Scheduler, and deployment, including ownership, due filtering, and atomic history/schedule invariants.",
+        "application_status": "partial",
+        "code_evidence": [
+          "app/controllers/StudyController.php",
+          "app/models/Store.php",
+          "app/core/Database.php",
+          "docs/SCHEDULING.md"
+        ]
+      },
+      {
+        "concept": "Urgent fixes and regression discipline",
+        "pages": [
+          7,
+          8
+        ],
+        "summary": "Emergency repairs may bypass ordinary stages; automated regression remains valuable during evolution.",
+        "brainloop_application": "We plan backup, targeted checks, controlled release, and follow-up review for urgent fixes. A written procedure does not prove an emergency occurred.",
+        "application_status": "proposed-process",
+        "code_evidence": [
+          "SECURITY.md",
+          "tests/run.php",
+          "tests/http.php",
+          "docs/DEPLOYMENT.md"
+        ]
+      },
+      {
+        "concept": "Development-to-maintenance handover",
+        "pages": [
+          8,
+          9
+        ],
+        "summary": "Support teams can struggle with absent documentation or tests when development approaches differ.",
+        "brainloop_application": "Our handover package contains runnable instructions, scheduling formulas, schema and configuration details, and the test inventory.",
+        "application_status": "partial",
+        "code_evidence": [
+          "README.md",
+          "docs/SCHEDULING.md",
+          "docs/TESTING.md",
+          "CONTRIBUTING.md"
+        ]
+      },
+      {
+        "concept": "Conditional legacy assessment",
+        "pages": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "summary": "Maintain/reengineer/replace decisions consider value, application quality, infrastructure, data, processes, and people.",
+        "brainloop_application": "We use these dimensions as a future health checklist, for later maintenance decisions. Assess platform support, data integrity, tests, and maintainer knowledge before replacement.",
+        "application_status": "proposed-process",
+        "code_evidence": [
+          "app/config.php",
+          "app/core/Database.php",
+          "docs/DEPLOYMENT.md",
+          "tests"
+        ]
+      },
+      {
+        "concept": "Maintenance categories",
+        "pages": [
+          20,
+          30
+        ],
+        "summary": "Maintenance includes fault repair, environmental adaptation, and functionality changes.",
+        "brainloop_application": "We classify bug/security corrections as corrective work, XAMPP/MySQL/mount support as adaptation, and new learning features as functional change; do not fabricate effort totals.",
+        "application_status": "partial",
+        "code_evidence": [
+          "app/core/Database.php",
+          "app/core/helpers.php",
+          "app/controllers",
+          "docs/DEPLOYMENT.md"
+        ]
+      },
+      {
+        "concept": "Maintenance prediction and metrics",
+        "pages": [
+          21,
+          22,
+          23,
+          24
+        ],
+        "summary": "Coupling, control/data complexity, size, change demand, and repair/analysis time can signal maintenance risk.",
+        "brainloop_application": "We review Store and route/controller concentration as potential hotspots. We plan issue counts, impact-analysis/change lead time, and failure recurrence as future measures, for future review.",
+        "application_status": "proposed-process",
+        "code_evidence": [
+          "app/models/Store.php",
+          "public/index.php",
+          "app/controllers/DeckController.php",
+          "CONTRIBUTING.md"
+        ]
+      },
+      {
+        "concept": "Reengineering and continuous refactoring",
+        "pages": [
+          25,
+          26,
+          27,
+          28,
+          31
+        ],
+        "summary": "Reengineering restructures/re-documents for maintainability; refactoring continuously improves structure while preserving behavior.",
+        "brainloop_application": "The as-built report is reverse-engineering documentation. Splitting Store can be refactoring; MySQL/new features exceed pure refactoring and need migration/compatibility checks.",
+        "application_status": "partial",
+        "code_evidence": [
+          "app/models/Store.php",
+          "app/core/Database.php",
+          "tests/run.php",
+          "tests/http.php"
+        ]
+      },
+      {
+        "concept": "Code smells and speculative generality",
+        "pages": [
+          28,
+          29
+        ],
+        "summary": "Duplication, long methods, scattered switches, data clumps, and speculative abstractions increase change costs.",
+        "brainloop_application": "We review repeated deck aggregate SQL, validation arrays, and dense route/controller methods before extension. Prefer justified extractions with regression checks instead of adding patterns only to name them.",
+        "application_status": "partial",
+        "code_evidence": [
+          "app/models/Store.php",
+          "app/controllers/DeckController.php",
+          "public/index.php",
+          "app/core/helpers.php"
+        ]
+      }
+    ]
+  }
+]

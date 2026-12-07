@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 806" width="1200" height="806" role="img" aria-labelledby="t d" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+<title id="t">BrainLoop planned schedule, 15 September to 8 December 2026</title>
+<desc id="d">Planned weekly Gantt chart with thirteen phases from initiation in the week of 15 September to presentation and submission on 8 December 2026. All bars are planned targets, not a record of completed work.</desc>
+<rect width="1200" height="806" fill="#FFFFFF"/>
+<text x="40" y="52" font-size="28" font-weight="700" fill="#1B1F4B">Planned schedule: 15 September – 8 December 2026</text>
+<text x="40" y="80" font-size="16" fill="#4B5563">Planned baseline from docs/PROJECT_PLAN.md · one target week per phase · not a log of completed work</text>
+<text x="419.6" y="120" font-size="15" font-weight="700" fill="#1B1F4B" text-anchor="middle">W1</text><text x="419.6" y="140" font-size="14" fill="#4B5563" text-anchor="middle">15 Sep</text>
+<text x="478.8" y="120" font-size="15" font-weight="700" fill="#1B1F4B" text-anchor="middle">W2</text><text x="478.8" y="140" font-size="14" fill="#4B5563" text-anchor="middle">22 Sep</text>
+<text x="538.1" y="120" font-size="15" font-weight="700" fill="#1B1F4B" text-anchor="middle">W3</text><text x="538.1" y="140" font-size="14" fill="#4B5563" text-anchor="middle">29 Sep</text>
+<text x="597.3" y="120" font-size="15" font-weight="700" fill="#1B1F4B" text-anchor="middle">W4</text><text x="597.3" y="140" font-size="14" fill="#4B5563" text-anchor="middle">6 Oct</text>
+<text x="656.5" y="120" font-size="15" font-weight="700" fill="#1B1F4B" text-anchor="middle">W5</text><text x="656.5" y="140" font-size="14" fill="#4B5563" text-anchor="middle">13 Oct</text>
+<text x="715.8" y="120" font-size="15" font-weight="700" fill="#1B1F4B" text-anchor="middle">W6</text><text x="715.8" y="140" font-size="14" fill="#4B5563" text-anchor="middle">20 Oct</text>
+<text x="775.0" y="120" font-size="15" font-weight="700" fill="#1B1F4B" text-anchor="middle">W7</text><text x="775.0" y="140" font-size="14" fill="#4B5563" text-anchor="middle">27 Oct</text>
+<text x="834.2" y="120" font-size="15" font-weight="700" fill="#1B1F4B" text-anchor="middle">W8</text><text x="834.2" y="140" font-size="14" fill="#4B5563" text-anchor="middle">3 Nov</text>
+<text x="893.5" y="120" font-size="15" font-weight="700" fill="#1B1F4B" text-anchor="middle">W9</text><text x="893.5" y="140" font-size="14" fill="#4B5563" text-anchor="middle">10 Nov</text>
+<text x="952.7" y="120" font-size="15" font-weight="700" fill="#1B1F4B" text-anchor="middle">W10</text><text x="952.7" y="140" font-size="14" fill="#4B5563" text-anchor="middle">17 Nov</text>
+<text x="1011.9" y="120" font-size="15" font-weight="700" fill="#1B1F4B" text-anchor="middle">W11</text><text x="1011.9" y="140" font-size="14" fill="#4B5563" text-anchor="middle">24 Nov</text>
+<text x="1071.2" y="120" font-size="15" font-weight="700" fill="#1B1F4B" text-anchor="middle">W12</text><text x="1071.2" y="140" font-size="14" fill="#4B5563" text-anchor="middle">1 Dec</text>
+<text x="1130.4" y="120" font-size="15" font-weight="700" fill="#1B1F4B" text-anchor="middle">W13</text><text x="1130.4" y="140" font-size="14" fill="#4B5563" text-anchor="middle">8 Dec</text>
+<rect x="40" y="150" width="1120" height="42" fill="#F6F7FB"/><text x="52" y="176.5" font-size="16" fill="#1B1F4B">Initiation and feasibility</text><rect x="395.0" y="159" width="49.2" height="24" rx="6" fill="#6C5CE7"/>
+<text x="52" y="218.5" font-size="16" fill="#1B1F4B">Requirements</text><rect x="454.2" y="201" width="49.2" height="24" rx="6" fill="#6C5CE7"/>
+<rect x="40" y="234" width="1120" height="42" fill="#F6F7FB"/><text x="52" y="260.5" font-size="16" fill="#1B1F4B">Analysis and modeling</text><rect x="513.5" y="243" width="49.2" height="24" rx="6" fill="#6C5CE7"/>
+<text x="52" y="302.5" font-size="16" fill="#1B1F4B">Architecture and design</text><rect x="572.7" y="285" width="49.2" height="24" rx="6" fill="#6C5CE7"/>
+<rect x="40" y="318" width="1120" height="42" fill="#F6F7FB"/><text x="52" y="344.5" font-size="16" fill="#1B1F4B">Foundation increment</text><rect x="631.9" y="327" width="49.2" height="24" rx="6" fill="#6C5CE7"/>
+<text x="52" y="386.5" font-size="16" fill="#1B1F4B">Content increment</text><rect x="691.2" y="369" width="49.2" height="24" rx="6" fill="#6C5CE7"/>
+<rect x="40" y="402" width="1120" height="42" fill="#F6F7FB"/><text x="52" y="428.5" font-size="16" fill="#1B1F4B">Study increment</text><rect x="750.4" y="411" width="49.2" height="24" rx="6" fill="#6C5CE7"/>
+<text x="52" y="470.5" font-size="16" fill="#1B1F4B">Progress and exchange</text><rect x="809.6" y="453" width="49.2" height="24" rx="6" fill="#6C5CE7"/>
+<rect x="40" y="486" width="1120" height="42" fill="#F6F7FB"/><text x="52" y="512.5" font-size="16" fill="#1B1F4B">System integration</text><rect x="868.8" y="495" width="49.2" height="24" rx="6" fill="#6C5CE7"/>
+<text x="52" y="554.5" font-size="16" fill="#1B1F4B">Quality refinement</text><rect x="928.1" y="537" width="49.2" height="24" rx="6" fill="#6C5CE7"/>
+<rect x="40" y="570" width="1120" height="42" fill="#F6F7FB"/><text x="52" y="596.5" font-size="16" fill="#1B1F4B">Documentation and acceptance preparation</text><rect x="987.3" y="579" width="49.2" height="24" rx="6" fill="#6C5CE7"/>
+<text x="52" y="638.5" font-size="16" fill="#1B1F4B">Release and rehearsal</text><rect x="1046.5" y="621" width="49.2" height="24" rx="6" fill="#6C5CE7"/>
+<rect x="40" y="654" width="1120" height="42" fill="#F6F7FB"/><text x="52" y="680.5" font-size="16" fill="#1B1F4B">Presentation and submission</text><rect x="1105.8" y="663" width="49.2" height="24" rx="6" fill="#0F9D8E"/>
+<line x1="390.0" y1="150" x2="390.0" y2="696" stroke="#E4E7F0" stroke-width="1"/><line x1="449.2" y1="150" x2="449.2" y2="696" stroke="#E4E7F0" stroke-width="1"/><line x1="508.5" y1="150" x2="508.5" y2="696" stroke="#E4E7F0" stroke-width="1"/><line x1="567.7" y1="150" x2="567.7" y2="696" stroke="#E4E7F0" stroke-width="1"/><line x1="626.9" y1="150" x2="626.9" y2="696" stroke="#E4E7F0" stroke-width="1"/><line x1="686.2" y1="150" x2="686.2" y2="696" stroke="#E4E7F0" stroke-width="1"/><line x1="745.4" y1="150" x2="745.4" y2="696" stroke="#E4E7F0" stroke-width="1"/><line x1="804.6" y1="150" x2="804.6" y2="696" stroke="#E4E7F0" stroke-width="1"/><line x1="863.8" y1="150" x2="863.8" y2="696" stroke="#E4E7F0" stroke-width="1"/><line x1="923.1" y1="150" x2="923.1" y2="696" stroke="#E4E7F0" stroke-width="1"/><line x1="982.3" y1="150" x2="982.3" y2="696" stroke="#E4E7F0" stroke-width="1"/><line x1="1041.5" y1="150" x2="1041.5" y2="696" stroke="#E4E7F0" stroke-width="1"/><line x1="1100.8" y1="150" x2="1100.8" y2="696" stroke="#E4E7F0" stroke-width="1"/><line x1="1160.0" y1="150" x2="1160.0" y2="696" stroke="#E4E7F0" stroke-width="1"/><line x1="40" y1="150" x2="1160" y2="150" stroke="#9AA3B5" stroke-width="1.2"/><line x1="40" y1="696" x2="1160" y2="696" stroke="#9AA3B5" stroke-width="1.2"/>
+<text x="40" y="742" font-size="15" font-weight="700" fill="#1B1F4B">Legend:</text>
+<rect x="110" y="728" width="34" height="18" rx="5" fill="#6C5CE7"/><text x="152" y="742" font-size="15" fill="#1B1F4B">planned work week</text>
+<rect x="320" y="728" width="34" height="18" rx="5" fill="#0F9D8E"/><text x="362" y="742" font-size="15" fill="#1B1F4B">planned milestone: presentation and submission on 8 December 2026</text>
+<text x="40" y="772" font-size="15" fill="#4B5563">Integration, review and testing also continue across phases; the bars show each phase's target week.</text>
+</svg>

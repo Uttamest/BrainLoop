@@ -1,0 +1,94 @@
+{
+  "project": "BrainLoop",
+  "report_date": "2026-12-04",
+  "plan_start": "2026-09-15",
+  "presentation_date": "2026-12-08",
+  "schedule_type": "Planned baseline",
+  "role_assignment": "Final handoff allocation effective 3 December 2026",
+  "role_allocation": {
+    "effective_date": "2026-12-03",
+    "purpose": "Final project handoff and presentation allocation using the professor's four exact role labels.",
+    "evidence_scope": "The contribution fields retain the team's confirmed work areas. The industry responsibility fields reproduce the professor's template and define the assigned remit; they do not establish past Scrum ceremonies, test-first chronology or a deployed CI/CD pipeline."
+  },
+  "professor_role_order": [
+    "Product Owner / Analyst",
+    "ScrumMaster / Developer",
+    "Lead Architect / Developer",
+    "QA Lead / Developer"
+  ],
+  "professor_sections": [
+    {
+      "heading": "1. Executive Summary & Business Vision (Chapter 1)",
+      "prompts": ["System Vision", "Product Type"]
+    },
+    {
+      "heading": "2. Software Process & Agile Methodology (Chapters 2 & 3)",
+      "prompts": ["Process Model", "Agile Practices", "Team Organization"]
+    },
+    {
+      "heading": "3. Requirements Engineering (Chapter 4)",
+      "prompts": ["User Requirements", "System Requirements"]
+    },
+    {
+      "heading": "4. System Modeling (Chapter 5)",
+      "prompts": ["Context & Interaction", "Structural Model"]
+    },
+    {
+      "heading": "5. Architectural Design (Chapter 6)",
+      "prompts": ["Architectural Views", "Architectural Patterns"]
+    },
+    {
+      "heading": "6. Design, Implementation & Reuse (Chapter 7)",
+      "prompts": ["Object-Oriented Design", "Software Reuse & Open Source", "License Management", "Configuration Management"]
+    },
+    {
+      "heading": "7. Software Testing & Validation (Chapter 8)",
+      "prompts": ["Development Testing", "Quality Management"]
+    },
+    {
+      "heading": "8. Software Evolution & Maintenance (Chapter 9)",
+      "prompts": ["Refactoring Strategy", "Future Handoff Plan"]
+    }
+  ],
+  "team": [
+    {
+      "name": "SHRESTHA UTTAM",
+      "student_id": "20244110",
+      "role": "Lead Architect / Developer",
+      "team_position": "Team Leader",
+      "industry_responsibility": "Architectural views, pattern selection, database design",
+      "contribution": "Overall coordination and cross-module work, with primary responsibility for backend development, MySQL integration, GitHub workflow, and documentation.",
+      "handoff_responsibility": "Own the PHP/MySQL architecture, schema and integration decisions; maintain the architectural views, shared module contracts and technical handoff."
+    },
+    {
+      "name": "THAPA MANISHA",
+      "student_id": "20244114",
+      "role": "Product Owner / Analyst",
+      "team_position": "Team Member",
+      "industry_responsibility": "Requirements elicitation, user stories, stakeholder communication",
+      "contribution": "CSS and visual design, including the design system, layout, responsive styling, and interface consistency.",
+      "handoff_responsibility": "Maintain the learner-facing backlog and acceptance criteria, clarify requirements with the team and assessor, and connect interface decisions to user stories."
+    },
+    {
+      "name": "B K SURAJ",
+      "student_id": "20244108",
+      "role": "ScrumMaster / Developer",
+      "team_position": "Team Member",
+      "industry_responsibility": "Agile process management, unblocking team, backend coding",
+      "contribution": "Frontend development, including semantic HTML, page templates, forms, navigation, and frontend integration.",
+      "handoff_responsibility": "Coordinate the remaining task and blocker updates, organize integration reviews, and work with Uttam on the PHP request and form integration needed by frontend changes."
+    },
+    {
+      "name": "KHAND THAKURI SHRADDHA",
+      "student_id": "20244122",
+      "role": "QA Lead / Developer",
+      "team_position": "Team Member",
+      "industry_responsibility": "Test-first development, configuration management, CI/CD pipeline",
+      "contribution": "Testing and quality assurance, including functional scenarios, validation, regression checks, and defect reporting.",
+      "handoff_responsibility": "Own the acceptance and regression checklist, record failing checks before future defect fixes, verify the release configuration and CI evidence, and retain dated results."
+    }
+  ],
+  "course": "Software Engineering – 502098-002/3",
+  "department": "Intelligence Computing",
+  "submitted_to": "Hamdi Ahmed"
+}

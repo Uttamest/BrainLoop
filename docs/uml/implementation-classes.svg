@@ -1,0 +1,348 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1546" width="1200" height="1546" role="img" aria-labelledby="t d" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="15" fill="#1B1F4B">
+<title id="t">UML class diagram: BrainLoop implementation classes</title>
+<desc id="d">Five of the six final controller classes call Store, which uses the LearnStore trait and calls Scheduler (StudyController also calls it to preview intervals); LearnController also uses LearnSession, InstallController uses LocalInstaller, and helpers.php builds Store from the PDO that Database provides.</desc>
+<defs>
+<marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L11 6L1 11" fill="none" stroke="#1B1F4B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="openTeal" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L11 6L1 11" fill="none" stroke="#0F9D8E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="1200" height="1546" fill="#FFFFFF"/>
+<text x="40" y="52" font-size="28" font-weight="700">UML class diagram: implementation classes</text>
+<text x="40" y="80" font-size="16" fill="#4B5563">Actual PHP 8.2 classes under app/. Domain records (users, decks, cards, progress) are PDO arrays, not PHP classes.</text>
+<rect x="30" y="120" width="1140" height="338" fill="none" stroke="#9AA3B5" stroke-width="1.6"/>
+<rect x="30" y="96" width="125" height="24" fill="#F6F7FB" stroke="#9AA3B5" stroke-width="1.6"/>
+<text x="38" y="113" font-weight="700">app/controllers</text>
+<text x="168" y="114" fill="#4B5563">Routed by public/index.php · listed operations are public static (underlined) and return void unless shown</text>
+<text x="46" y="142" fill="#4B5563">Auth, Deck, Page, Study and Learn reach Store through the store() helper · Study, Learn and Page also call DeckController::ownedDeck() / query()</text>
+<g id="DeckController">
+<rect x="46" y="156" width="186" height="286" fill="#FFFFFF"/>
+<rect x="46" y="156" width="186" height="44" fill="#F3F1FF"/>
+<text x="139" y="174" fill="#4C3DC4" text-anchor="middle">«final»</text>
+<text x="139" y="194" font-size="17" font-weight="700" text-anchor="middle">DeckController</text>
+<path d="M46 200H232M46 210H232" stroke="#1B1F4B" stroke-width="1.6" fill="none"/>
+<text x="56" y="230">+ listing()</text>
+<path d="M56 234.5h63.1" stroke="#1B1F4B" stroke-width="1"/>
+<text x="56" y="250">+ detail(id)</text>
+<path d="M56 254.5h72.5" stroke="#1B1F4B" stroke-width="1"/>
+<text x="56" y="270">+ deckForm(id = null)</text>
+<path d="M56 274.5h143.9" stroke="#1B1F4B" stroke-width="1"/>
+<text x="56" y="290">+ deleteDeck(id)</text>
+<path d="M56 294.5h109.7" stroke="#1B1F4B" stroke-width="1"/>
+<text x="56" y="310">+ cardForm(id, editing)</text>
+<path d="M56 314.5h152.5" stroke="#1B1F4B" stroke-width="1"/>
+<text x="56" y="330">+ deleteCard(id)</text>
+<path d="M56 334.5h107.9" stroke="#1B1F4B" stroke-width="1"/>
+<text x="56" y="350">+ import(id)</text>
+<path d="M56 354.5h80.3" stroke="#1B1F4B" stroke-width="1"/>
+<text x="56" y="370">+ export(id): never</text>
+<path d="M56 374.5h122.5" stroke="#1B1F4B" stroke-width="1"/>
+<text x="56" y="390">+ ownedDeck(id): array</text>
+<path d="M56 394.5h153.7" stroke="#1B1F4B" stroke-width="1"/>
+<text x="56" y="410">+ ownedCard(id): array</text>
+<path d="M56 414.5h152" stroke="#1B1F4B" stroke-width="1"/>
+<text x="56" y="430">+ query(): string</text>
+<path d="M56 434.5h106" stroke="#1B1F4B" stroke-width="1"/>
+<rect x="46" y="156" width="186" height="286" fill="none" stroke="#1B1F4B" stroke-width="1.6"/>
+</g>
+<g id="AuthController">
+<rect x="250" y="156" width="166" height="146" fill="#FFFFFF"/>
+<rect x="250" y="156" width="166" height="44" fill="#F3F1FF"/>
+<text x="333" y="174" fill="#4C3DC4" text-anchor="middle">«final»</text>
+<text x="333" y="194" font-size="17" font-weight="700" text-anchor="middle">AuthController</text>
+<path d="M250 200H416M250 210H416" stroke="#1B1F4B" stroke-width="1.6" fill="none"/>
+<text x="260" y="230">+ register()</text>
+<path d="M260 234.5h73.5" stroke="#1B1F4B" stroke-width="1"/>
+<text x="260" y="250">+ login()</text>
+<path d="M260 254.5h56.8" stroke="#1B1F4B" stroke-width="1"/>
+<text x="260" y="270">+ logout(): never</text>
+<path d="M260 274.5h111" stroke="#1B1F4B" stroke-width="1"/>
+<text x="260" y="290">+ settings()</text>
+<path d="M260 294.5h75.1" stroke="#1B1F4B" stroke-width="1"/>
+<rect x="250" y="156" width="166" height="146" fill="none" stroke="#1B1F4B" stroke-width="1.6"/>
+</g>
+<g id="PageController">
+<rect x="434" y="156" width="166" height="106" fill="#FFFFFF"/>
+<rect x="434" y="156" width="166" height="44" fill="#F3F1FF"/>
+<text x="517" y="174" fill="#4C3DC4" text-anchor="middle">«final»</text>
+<text x="517" y="194" font-size="17" font-weight="700" text-anchor="middle">PageController</text>
+<path d="M434 200H600M434 210H600" stroke="#1B1F4B" stroke-width="1.6" fill="none"/>
+<text x="444" y="230">+ overview(analytics)</text>
+<path d="M444 234.5h138.6" stroke="#1B1F4B" stroke-width="1"/>
+<text x="444" y="250">+ search()</text>
+<path d="M444 254.5h65.9" stroke="#1B1F4B" stroke-width="1"/>
+<rect x="434" y="156" width="166" height="106" fill="none" stroke="#1B1F4B" stroke-width="1.6"/>
+</g>
+<g id="StudyController">
+<rect x="618" y="156" width="166" height="206" fill="#FFFFFF"/>
+<rect x="618" y="156" width="166" height="44" fill="#F3F1FF"/>
+<text x="701" y="174" fill="#4C3DC4" text-anchor="middle">«final»</text>
+<text x="701" y="194" font-size="17" font-weight="700" text-anchor="middle">StudyController</text>
+<path d="M618 200H784M618 210H784" stroke="#1B1F4B" stroke-width="1.6" fill="none"/>
+<text x="628" y="230">+ chooser()</text>
+<path d="M628 234.5h75.8" stroke="#1B1F4B" stroke-width="1"/>
+<text x="628" y="250">+ start()</text>
+<path d="M628 254.5h52.8" stroke="#1B1F4B" stroke-width="1"/>
+<text x="628" y="270">+ show()</text>
+<path d="M628 274.5h57.9" stroke="#1B1F4B" stroke-width="1"/>
+<text x="628" y="290">+ reveal()</text>
+<path d="M628 294.5h62.8" stroke="#1B1F4B" stroke-width="1"/>
+<text x="628" y="310">+ rate()</text>
+<path d="M628 314.5h49.2" stroke="#1B1F4B" stroke-width="1"/>
+<text x="628" y="330">+ exitSession()</text>
+<path d="M628 334.5h96.3" stroke="#1B1F4B" stroke-width="1"/>
+<text x="628" y="350">+ results()</text>
+<path d="M628 354.5h66.4" stroke="#1B1F4B" stroke-width="1"/>
+<rect x="618" y="156" width="166" height="206" fill="none" stroke="#1B1F4B" stroke-width="1.6"/>
+</g>
+<g id="LearnController">
+<rect x="802" y="156" width="166" height="206" fill="#FFFFFF"/>
+<rect x="802" y="156" width="166" height="44" fill="#F3F1FF"/>
+<text x="885" y="174" fill="#4C3DC4" text-anchor="middle">«final»</text>
+<text x="885" y="194" font-size="17" font-weight="700" text-anchor="middle">LearnController</text>
+<path d="M802 200H968M802 210H968" stroke="#1B1F4B" stroke-width="1.6" fill="none"/>
+<text x="812" y="230">+ chooser()</text>
+<path d="M812 234.5h75.8" stroke="#1B1F4B" stroke-width="1"/>
+<text x="812" y="250">+ start()</text>
+<path d="M812 254.5h52.8" stroke="#1B1F4B" stroke-width="1"/>
+<text x="812" y="270">+ show()</text>
+<path d="M812 274.5h57.9" stroke="#1B1F4B" stroke-width="1"/>
+<text x="812" y="290">+ answer()</text>
+<path d="M812 294.5h69.8" stroke="#1B1F4B" stroke-width="1"/>
+<text x="812" y="310">+ continueSession()</text>
+<path d="M812 314.5h130.6" stroke="#1B1F4B" stroke-width="1"/>
+<text x="812" y="330">+ exitSession()</text>
+<path d="M812 334.5h96.3" stroke="#1B1F4B" stroke-width="1"/>
+<text x="812" y="350">+ results()</text>
+<path d="M812 354.5h66.4" stroke="#1B1F4B" stroke-width="1"/>
+<rect x="802" y="156" width="166" height="206" fill="none" stroke="#1B1F4B" stroke-width="1.6"/>
+</g>
+<g id="InstallController">
+<rect x="986" y="156" width="168" height="86" fill="#FFFFFF"/>
+<rect x="986" y="156" width="168" height="44" fill="#F3F1FF"/>
+<text x="1070" y="174" fill="#4C3DC4" text-anchor="middle">«final»</text>
+<text x="1070" y="194" font-size="17" font-weight="700" text-anchor="middle">InstallController</text>
+<path d="M986 200H1154M986 210H1154" stroke="#1B1F4B" stroke-width="1.6" fill="none"/>
+<text x="996" y="230">+ show()</text>
+<path d="M996 234.5h57.9" stroke="#1B1F4B" stroke-width="1"/>
+<rect x="986" y="156" width="168" height="86" fill="none" stroke="#1B1F4B" stroke-width="1.6"/>
+</g>
+<g id="Store">
+<rect x="46" y="530" width="452" height="308" fill="#FFFFFF"/>
+<rect x="46" y="530" width="452" height="44" fill="#F3F1FF"/>
+<text x="272" y="548" fill="#4C3DC4" text-anchor="middle">«final»</text>
+<text x="272" y="568" font-size="17" font-weight="700" text-anchor="middle">Store</text>
+<path d="M46 574H498M46 606H498" stroke="#1B1F4B" stroke-width="1.6" fill="none"/>
+<text x="56" y="594">- pdo: PDO</text>
+<text x="56" y="626">+ __construct(pdo: PDO)</text>
+<text x="56" y="646">+ decks(userId, query, subject): array</text>
+<text x="56" y="666">+ cards(deckId, userId, query): array</text>
+<text x="56" y="686">+ createCard(deckId, userId, data): int</text>
+<text x="56" y="706">+ importCards(deckId, userId, rows): int</text>
+<text x="56" y="726">+ studyCards(userId, deckId, mode): array</text>
+<text x="56" y="746">+ review(userId, cardId, rating, practice, submissionKey): bool</text>
+<text x="56" y="766">+ stats(userId): array</text>
+<text x="56" y="786">+ searchCards(userId, query): array</text>
+<text x="56" y="806" fill="#4B5563">+ 19 more: user(), createUser(), throttled(), deck(), daily() …</text>
+<text x="56" y="826">- all() · one() · execute() · loginKeys()</text>
+<rect x="46" y="530" width="452" height="308" fill="none" stroke="#1B1F4B" stroke-width="1.6"/>
+</g>
+<g id="LearnStore">
+<rect x="164" y="886" width="334" height="246" fill="#FFFFFF"/>
+<rect x="164" y="886" width="334" height="44" fill="#E7F6F4"/>
+<text x="331" y="904" fill="#0B6E63" text-anchor="middle">«trait»</text>
+<text x="331" y="924" font-size="17" font-weight="700" text-anchor="middle">LearnStore</text>
+<path d="M164 930H498M164 940H498" stroke="#1B1F4B" stroke-width="1.6" fill="none"/>
+<text x="174" y="960">+ learnCardIds(userId, deckId = null): array</text>
+<text x="174" y="980">+ learnAnswerPool(userId, deckId = null): array</text>
+<text x="174" y="1000">+ createLearnSession(userId, deckId, mode,</text>
+<text x="196" y="1020">cardIds, startedAt): int</text>
+<text x="174" y="1040">+ saveLearnSession(userId, sessionId,</text>
+<text x="196" y="1060">expectedRevision, summary, items): bool</text>
+<text x="174" y="1080">+ learnSession(userId, sessionId): ?array</text>
+<text x="174" y="1100">+ recentLearnSessions(userId, limit = 5): array</text>
+<text x="174" y="1120">- learnCounter() · learnTimestamp(): bool</text>
+<path d="M174 1124.5h269" stroke="#1B1F4B" stroke-width="1"/>
+<rect x="164" y="886" width="334" height="246" fill="none" stroke="#1B1F4B" stroke-width="1.6"/>
+</g>
+<rect x="30" y="514" width="484" height="634" fill="none" stroke="#9AA3B5" stroke-width="1.6"/>
+<rect x="30" y="490" width="100" height="24" fill="#F6F7FB" stroke="#9AA3B5" stroke-width="1.6"/>
+<text x="38" y="507" font-weight="700">app/models</text>
+<rect x="46" y="1208" width="124" height="100" rx="10" fill="#F6F7FB" stroke="#9AA3B5" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="108" y="1232" font-size="17" font-weight="700" text-anchor="middle">helpers.php</text>
+<text x="108" y="1252" fill="#4B5563" text-anchor="middle">global functions</text>
+<path d="M46 1262H170" stroke="#9AA3B5" stroke-width="1.2"/>
+<text x="58" y="1282">store(): Store</text>
+<text x="58" y="1301">db(): PDO</text>
+<g id="Database">
+<rect x="188" y="1208" width="310" height="228" fill="#FFFFFF"/>
+<rect x="188" y="1208" width="310" height="44" fill="#F3F1FF"/>
+<text x="343" y="1226" fill="#4C3DC4" text-anchor="middle">«final»</text>
+<text x="343" y="1246" font-size="17" font-weight="700" text-anchor="middle">Database</text>
+<path d="M188 1252H498M188 1284H498" stroke="#1B1F4B" stroke-width="1.6" fill="none"/>
+<text x="198" y="1272">- pdo: ?PDO</text>
+<path d="M198 1276.5h80.9" stroke="#1B1F4B" stroke-width="1"/>
+<text x="198" y="1304">+ connection(): PDO</text>
+<path d="M198 1308.5h134.5" stroke="#1B1F4B" stroke-width="1"/>
+<text x="198" y="1324">+ migrate(connection = null): void</text>
+<path d="M198 1328.5h226.6" stroke="#1B1F4B" stroke-width="1"/>
+<text x="198" y="1344">+ mysqlConnection(withDatabase, …): PDO</text>
+<path d="M198 1348.5h283.8" stroke="#1B1F4B" stroke-width="1"/>
+<text x="198" y="1364">+ driver(): string</text>
+<path d="M198 1368.5h106.3" stroke="#1B1F4B" stroke-width="1"/>
+<text x="198" y="1384">+ databaseName(name): string</text>
+<path d="M198 1388.5h204.7" stroke="#1B1F4B" stroke-width="1"/>
+<text x="198" y="1404">+ assertMySQLServer(pdo): void</text>
+<path d="M198 1408.5h212.5" stroke="#1B1F4B" stroke-width="1"/>
+<text x="198" y="1424">- options(): array</text>
+<path d="M198 1428.5h109.4" stroke="#1B1F4B" stroke-width="1"/>
+<rect x="188" y="1208" width="310" height="228" fill="none" stroke="#1B1F4B" stroke-width="1.6"/>
+</g>
+<g id="Scheduler">
+<rect x="622" y="530" width="304" height="128" fill="#FFFFFF"/>
+<rect x="622" y="530" width="304" height="44" fill="#F3F1FF"/>
+<text x="774" y="548" fill="#4C3DC4" text-anchor="middle">«final»</text>
+<text x="774" y="568" font-size="17" font-weight="700" text-anchor="middle">Scheduler</text>
+<path d="M622 574H926M622 626H926" stroke="#1B1F4B" stroke-width="1.6" fill="none"/>
+<text x="632" y="594">+ RATINGS = ['again', 'hard', 'good', 'easy']</text>
+<path d="M632 598.5h281.2" stroke="#1B1F4B" stroke-width="1"/>
+<text x="632" y="614">+ MAX_INTERVAL_DAYS = 36500</text>
+<path d="M632 618.5h217.6" stroke="#1B1F4B" stroke-width="1"/>
+<text x="632" y="646">+ schedule(progress, rating, now): array</text>
+<rect x="622" y="530" width="304" height="128" fill="none" stroke="#1B1F4B" stroke-width="1.6"/>
+</g>
+<g id="LearnSession">
+<rect x="622" y="688" width="470" height="328" fill="#FFFFFF"/>
+<rect x="622" y="688" width="470" height="44" fill="#F3F1FF"/>
+<text x="857" y="706" fill="#4C3DC4" text-anchor="middle">«final»</text>
+<text x="857" y="726" font-size="17" font-weight="700" text-anchor="middle">LearnSession</text>
+<path d="M622 732H1092M622 764H1092" stroke="#1B1F4B" stroke-width="1.6" fill="none"/>
+<text x="632" y="752">+ MODES = ['learn', 'quick'] · MAX_RESPONSE_CHARACTERS = 5000</text>
+<path d="M632 756.5h449.5" stroke="#1B1F4B" stroke-width="1"/>
+<text x="632" y="784">+ create(cardIds, mode, ownerId, deckId, recordId, startedAt): array</text>
+<path d="M632 788.5h441.6" stroke="#1B1F4B" stroke-width="1"/>
+<text x="632" y="804">+ prepare(state, card, answerPool): array</text>
+<path d="M632 808.5h265.9" stroke="#1B1F4B" stroke-width="1"/>
+<text x="632" y="824">+ answer(state, nonce, response, choice): array</text>
+<path d="M632 828.5h307.1" stroke="#1B1F4B" stroke-width="1"/>
+<text x="632" y="844">+ advance(state, nonce): array</text>
+<path d="M632 848.5h198.2" stroke="#1B1F4B" stroke-width="1"/>
+<text x="632" y="864">+ unavailable(state, id): array</text>
+<path d="M632 868.5h190.2" stroke="#1B1F4B" stroke-width="1"/>
+<text x="632" y="884">+ finish(state, finishedAt): array</text>
+<path d="M632 888.5h205.1" stroke="#1B1F4B" stroke-width="1"/>
+<text x="632" y="904">+ summary(state): array</text>
+<path d="M632 908.5h156.5" stroke="#1B1F4B" stroke-width="1"/>
+<text x="632" y="924">+ progress(state): array</text>
+<path d="M632 928.5h153.2" stroke="#1B1F4B" stroke-width="1"/>
+<text x="632" y="944">+ normalize(text): string</text>
+<path d="M632 948.5h158.2" stroke="#1B1F4B" stroke-width="1"/>
+<text x="632" y="964">+ equivalent(left, right): bool</text>
+<path d="M632 968.5h189.3" stroke="#1B1F4B" stroke-width="1"/>
+<text x="632" y="984">+ currentId · currentMatches · validNonce · validResponse · choices</text>
+<path d="M632 988.5h440.5" stroke="#1B1F4B" stroke-width="1"/>
+<text x="632" y="1004">- fingerprint(card) · nonce(): string</text>
+<path d="M632 1008.5h223.8" stroke="#1B1F4B" stroke-width="1"/>
+<rect x="622" y="688" width="470" height="328" fill="none" stroke="#1B1F4B" stroke-width="1.6"/>
+</g>
+<g id="LocalInstaller">
+<rect x="874" y="1046" width="280" height="228" fill="#FFFFFF"/>
+<rect x="874" y="1046" width="280" height="44" fill="#F3F1FF"/>
+<text x="1014" y="1064" fill="#4C3DC4" text-anchor="middle">«final»</text>
+<text x="1014" y="1084" font-size="17" font-weight="700" text-anchor="middle">LocalInstaller</text>
+<path d="M874 1090H1154M874 1122H1154" stroke="#1B1F4B" stroke-width="1.6" fill="none"/>
+<text x="884" y="1110">- CORE_TABLES · TABLE_COLUMNS · …</text>
+<path d="M884 1114.5h250.6" stroke="#1B1F4B" stroke-width="1"/>
+<text x="884" y="1142">+ needsSetup(): bool</text>
+<path d="M884 1146.5h138.4" stroke="#1B1F4B" stroke-width="1"/>
+<text x="884" y="1162">+ databaseIsReady(pdo = null): bool</text>
+<path d="M884 1166.5h240.3" stroke="#1B1F4B" stroke-width="1"/>
+<text x="884" y="1182">+ isLocalRequest(): bool</text>
+<path d="M884 1186.5h157.8" stroke="#1B1F4B" stroke-width="1"/>
+<text x="884" y="1202">+ isAvailable(): bool</text>
+<path d="M884 1206.5h130.2" stroke="#1B1F4B" stroke-width="1"/>
+<text x="884" y="1222">+ install(input): void</text>
+<path d="M884 1226.5h132.2" stroke="#1B1F4B" stroke-width="1"/>
+<text x="884" y="1242">+ installFromCli(input): void</text>
+<path d="M884 1246.5h183" stroke="#1B1F4B" stroke-width="1"/>
+<text x="884" y="1262">- provision(input) · validate(input) …</text>
+<path d="M884 1266.5h236.2" stroke="#1B1F4B" stroke-width="1"/>
+<rect x="874" y="1046" width="280" height="228" fill="none" stroke="#1B1F4B" stroke-width="1.6"/>
+</g>
+<g id="DemoSeeder">
+<rect x="874" y="1316" width="280" height="128" fill="#FFFFFF"/>
+<rect x="874" y="1316" width="280" height="44" fill="#F3F1FF"/>
+<text x="1014" y="1334" fill="#4C3DC4" text-anchor="middle">«final»</text>
+<text x="1014" y="1354" font-size="17" font-weight="700" text-anchor="middle">DemoSeeder</text>
+<path d="M874 1360H1154M874 1392H1154" stroke="#1B1F4B" stroke-width="1.6" fill="none"/>
+<text x="884" y="1380">+ EMAIL · NAME · PASSWORD_HASH</text>
+<path d="M884 1384.5h244" stroke="#1B1F4B" stroke-width="1"/>
+<text x="884" y="1412">+ seed(pdo, email = null): array</text>
+<path d="M884 1416.5h206.8" stroke="#1B1F4B" stroke-width="1"/>
+<text x="884" y="1432">+ importSql(schema): string</text>
+<path d="M884 1436.5h183.5" stroke="#1B1F4B" stroke-width="1"/>
+<rect x="874" y="1316" width="280" height="128" fill="none" stroke="#1B1F4B" stroke-width="1.6"/>
+</g>
+<g id="SampleContent">
+<rect x="640" y="1337" width="160" height="86" fill="#FFFFFF"/>
+<rect x="640" y="1337" width="160" height="44" fill="#F3F1FF"/>
+<text x="720" y="1355" fill="#4C3DC4" text-anchor="middle">«final»</text>
+<text x="720" y="1375" font-size="17" font-weight="700" text-anchor="middle">SampleContent</text>
+<path d="M640 1381H800M640 1391H800" stroke="#1B1F4B" stroke-width="1.6" fill="none"/>
+<text x="650" y="1411">+ decks(): array</text>
+<path d="M650 1415.5h101.2" stroke="#1B1F4B" stroke-width="1"/>
+<rect x="640" y="1337" width="160" height="86" fill="none" stroke="#1B1F4B" stroke-width="1.6"/>
+</g>
+<rect x="606" y="514" width="564" height="950" fill="none" stroke="#9AA3B5" stroke-width="1.6"/>
+<rect x="606" y="490" width="106" height="24" fill="#F6F7FB" stroke="#9AA3B5" stroke-width="1.6"/>
+<text x="614" y="507" font-weight="700">app/services</text>
+<rect x="30" y="1192" width="484" height="272" fill="none" stroke="#9AA3B5" stroke-width="1.6"/>
+<rect x="30" y="1168" width="80" height="24" fill="#F6F7FB" stroke="#9AA3B5" stroke-width="1.6"/>
+<text x="38" y="1185" font-weight="700">app/core</text>
+<rect x="622" y="1046" width="230" height="158" rx="10" fill="#E7F6F4" stroke="#0F9D8E" stroke-width="1.6"/>
+<text x="634" y="1070">Store::review() calls schedule()</text>
+<text x="634" y="1090">and saves the result.</text>
+<text x="634" y="1110">StudyController::show() calls it</text>
+<text x="634" y="1130">only to preview next intervals.</text>
+<text x="634" y="1150">LearnSession keeps no state:</text>
+<text x="634" y="1170">LearnController stores the</text>
+<text x="634" y="1190">array in $_SESSION['learn'].</text>
+<path d="M160 442 L160 530" fill="none" stroke="#1B1F4B" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<path d="M280 302 L280 530" fill="none" stroke="#1B1F4B" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<path d="M470 262 L330 530" fill="none" stroke="#1B1F4B" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<path d="M640 362 L378 530" fill="none" stroke="#1B1F4B" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<path d="M830 362 L425 530" fill="none" stroke="#1B1F4B" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<path d="M730 362 L730 530" fill="none" stroke="#1B1F4B" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<text x="738" y="482" fill="#4C3DC4" paint-order="stroke" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">RATINGS · schedule() preview</text>
+<path d="M955 362 L955 688" fill="none" stroke="#1B1F4B" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<text x="963" y="600" fill="#4C3DC4" paint-order="stroke" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">create() · answer() · …</text>
+<path d="M1132 242 L1132 1046" fill="none" stroke="#1B1F4B" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<text x="1124" y="272" fill="#4C3DC4" text-anchor="end" paint-order="stroke" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">isLocalRequest()</text>
+<text x="1124" y="292" fill="#4C3DC4" text-anchor="end" paint-order="stroke" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">install(input)</text>
+<path d="M498 592 L622 592" fill="none" stroke="#1B1F4B" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<text x="560" y="584" fill="#4C3DC4" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">schedule()</text>
+<path d="M330 838 L330 886" fill="none" stroke="#0F9D8E" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#openTeal)"/>
+<text x="338" y="868" fill="#0B6E63" paint-order="stroke" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">«use»</text>
+<path d="M130 1208 L130 838" fill="none" stroke="#1B1F4B" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<text x="138" y="868" fill="#4C3DC4" paint-order="stroke" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">new Store(db())</text>
+<path d="M70 1308 L70 1352 L188 1352" fill="none" stroke="#1B1F4B" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<text x="126" y="1344" fill="#4C3DC4" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">connection()</text>
+<path d="M874 1241 L498 1241" fill="none" stroke="#1B1F4B" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<text x="746" y="1233" fill="#4C3DC4" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">mysqlConnection() · migrate()</text>
+<path d="M1020 1274 L1020 1316" fill="none" stroke="#1B1F4B" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<text x="1028" y="1300" fill="#4C3DC4" paint-order="stroke" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">seed(pdo)</text>
+<path d="M874 1380 L800 1380" fill="none" stroke="#1B1F4B" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<text x="837" y="1372" fill="#4C3DC4" text-anchor="middle" paint-order="stroke" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">decks()</text>
+<g id="legend">
+<text x="40" y="1502" font-weight="700">Legend:</text>
+<text x="118" y="1502">+ public</text>
+<text x="195" y="1502">- private</text>
+<text x="273" y="1502">underlined</text>
+<path d="M273 1506.5h71.3" stroke="#1B1F4B" stroke-width="1"/>
+<text x="348" y="1502">= static (class scope)</text>
+<text x="506" y="1502">«final» = PHP final class</text>
+<text x="684" y="1502">«trait» = PHP trait</text>
+<path d="M825 1497H865" fill="none" stroke="#1B1F4B" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<text x="873" y="1502">dependency</text>
+<path d="M973 1497H1013" fill="none" stroke="#0F9D8E" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#openTeal)"/>
+<text x="1021" y="1502">«use» = trait use</text>
+</g>
+</svg>
