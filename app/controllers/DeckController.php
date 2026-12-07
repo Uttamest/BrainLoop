@@ -9,8 +9,13 @@ final class DeckController
     {
         $user = require_user();
         $query = self::query();
-        // Optional subject filter from the URL. Anything that is not a plain string is ignored.
-        $subject = is_string($_GET['subject'] ?? null) ? substr($_GET['subject'], 0, 100) : '';
+        // Keep complete UTF-8 characters so valid subjects still match their stored value.
+        $rawSubject = $_GET['subject'] ?? null;
+        $subject = '';
+        if (is_string($rawSubject) && valid_text($rawSubject, 0, PHP_INT_MAX)) {
+            preg_match('/\A.{0,100}/us', $rawSubject, $match);
+            $subject = $match[0] ?? '';
+        }
         render('decks', [
             'title' => 'My decks',
             'decks' => store()->decks((int) $user['id'], $query, $subject),
