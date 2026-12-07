@@ -1,0 +1,11 @@
+question,answer,explanation
+What scam uses deceptive messages to obtain information or prompt unsafe actions?,Phishing,Messages may imitate a familiar organisation and request a link click or attachment download.
+What kind of unexpected message files should you avoid opening until verified?,Attachments,Unexpected files can contain harmful software; verify the message independently.
+What kind of contact channel should you use to verify a suspicious company message?,Trusted channel,"Use a website or phone number you already know, rather than details in the message."
+What abbreviation means multifactor authentication?,MFA,MFA uses more than one type of authentication factor to protect an account.
+A password is an example of which authentication factor category?,Something you know,Other categories include something you have and something you are.
+What tool can generate and store strong account passwords?,Password manager,Protect the manager itself with a strong password and available account protections.
+What name describes a password made from a series of words?,Passphrase,Choose unrelated words rather than a familiar quotation or predictable phrase.
+Should the same password be reused across unrelated accounts?,No,A stolen reused password can expose more than one account.
+What software changes often fix known security weaknesses?,Security updates,Keeping software current helps close vulnerabilities attackers could exploit.
+What copy of important data can help restore it after loss?,Backup,Keep a recoverable copy separate from the only working copy of the data.
