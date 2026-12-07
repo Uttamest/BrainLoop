@@ -1,0 +1,80 @@
+name: Subject filter checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  subject-filter:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.2', '8.3', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: none
+      - name: Check subject filter dependency syntax
+        run: |
+          for file in app/controllers/DeckController.php app/core/helpers.php tests/subject-filter.php; do
+            php -l "$file" || exit 1
+          done
+      - name: Check exact Unicode subject filtering without mbstring
+        run: php -n tests/subject-filter.php --without-mbstring
+      - name: Check the existing database-free suites
+        run: |
+          php tests/run.php --unit-only
+          php tests/demo.php --unit-only
+          php tests/learn.php --unit-only
+
+  integration:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: disposable-ci-only
+          MYSQL_ROOT_HOST: '%'
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pdisposable-ci-only --silent"
+          --health-interval=10s --health-timeout=5s --health-retries=15
+    env:
+      BRAINLOOP_TEST_DB_HOST: 127.0.0.1
+      BRAINLOOP_TEST_DB_PORT: 3306
+      BRAINLOOP_TEST_DB_USER: root
+      BRAINLOOP_TEST_DB_PASSWORD: disposable-ci-only
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql, dom
+          coverage: none
+          tools: none
+      - name: Require an isolated source checkout
+        run: test ! -e app/config.local.php
+      - name: Check public-source PHP syntax
+        run: |
+          php -l index.php
+          find app public scripts tests -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Check MySQL persistence, sample imports and Learn
+        run: |
+          php tests/run.php
+          php tests/demo.php
+          php tests/learn.php
+          php tests/learn-store.php
+      - name: Check root and mounted HTTP flows
+        run: |
+          php tests/learn-http.php
+          php tests/learn-http.php --subdirectory
+          php tests/http.php
+          php tests/http.php --subdirectory
