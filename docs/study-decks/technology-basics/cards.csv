@@ -1,0 +1,11 @@
+question,answer,explanation
+Which markup language gives a web page its structure?,HTML,"HTML marks up headings, paragraphs, links and other page content."
+Which language controls the visual styling of a web page?,CSS,"CSS defines presentation such as spacing, colours and layout."
+Which programming language commonly adds browser-side interactions to web pages?,JavaScript,JavaScript can respond to user actions; not every website needs it.
+What application retrieves and displays web pages for a user?,Web browser,A browser requests resources and renders the resulting page.
+What computer or program responds to web resource requests?,Web server,The server sends requested resources or an appropriate error response.
+Which protocol carries web requests and responses?,HTTP,A client sends an HTTP request and a server returns an HTTP response.
+Which system helps translate domain names into IP addresses?,DNS,DNS lets a browser find a server from a readable domain name.
+What address helps Internet traffic reach the correct network destination?,IP address,An IP address helps network traffic reach its destination.
+What abbreviation names a web resource address such as https://example.com/page?,URL,A URL identifies a resource and includes components such as a scheme and host.
+Which HTTP status code means the requested resource was not found?,404,A 404 response means that the requested resource could not be found.
