@@ -1,6 +1,6 @@
 # Contributing to BrainLoop
 
-Thank you for helping improve a focused, accessible study tool.
+Thank you for helping improve a focused, accessible study tool.!!
 
 1. Read `README.md`, initialize your own local database, and register your own development account.
 2. Create a branch for one clear change. Keep unrelated formatting and private data out of the diff.
