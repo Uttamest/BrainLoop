@@ -42,11 +42,12 @@ The fixtures use randomly named schemas/accounts. The Apache test uses a randoml
 
 For checks that do not connect to MySQL:
 
+    & "C:\xampp\php\php.exe" -n tests/subject-filter.php --without-mbstring
     & "C:\xampp\php\php.exe" tests/run.php --unit-only
     & "C:\xampp\php\php.exe" tests/demo.php --unit-only
     & "C:\xampp\php\php.exe" tests/learn.php --unit-only
 
-A unit-only pass covers the scheduler, helpers, sample content and the Learn engine; it does not mean database integration has been checked.
+A unit-only pass covers the scheduler, helpers, sample content and the Learn engine; it does not mean database integration has been checked. The separate subject-filter command uses `-n` to check exact Unicode filtering without loading `mbstring` from php.ini.
 
 ## Manual navigation and responsive checks
 
@@ -78,6 +79,13 @@ Parse PowerShell launch/setup files before trying them on a fresh computer. Afte
 
 ## Continuous integration
 
-The local workflow in .github/workflows/ci.yml uses a MySQL 8.4 service with PHP 8.2, 8.3 and 8.4. It runs syntax, model, sample-import, Learn and HTTP checks; it does not run the Apache copy test, which needs XAMPP. We have no recorded hosted run of this workflow. The verified 2 December public snapshot has its own narrower passing workflows; it does not include the local Learn increment or the 4 December interface refinement, and the GitHub repository was not updated during the 4 December pass. Keep local results, configured checks and actual remote runs separate. See [GITHUB_EVIDENCE.md](GITHUB_EVIDENCE.md).
+The current repository workflow is [Subject filter checks](../.github/workflows/subject-filter-checks.yml), triggered by pushes and pull requests. The historical class-release references to `.github/workflows/ci.yml` do not identify a file in this checkout.
 
-The class demonstration and final acceptance remain planned for 8 December 2026. We do not claim a formal accessibility audit, a usability study with learners, a penetration test or measured load-test capacity.
+| Job | Environment | Checks |
+| --- | --- | --- |
+| `subject-filter` (three matrix jobs) | PHP 8.2, 8.3 and 8.4 | Three dependency syntax checks, the Unicode subject-filter suite with `mbstring` disabled, and `run.php`, `demo.php` and `learn.php` with `--unit-only`. |
+| `integration` (one job) | PHP 8.4 with PDO MySQL and DOM; disposable MySQL 8.4 service | Refuse a checkout containing private local configuration; lint public PHP source; run all eight non-Apache database and HTTP commands listed above, including root and `/BrainLoop/` flows. |
+
+Rechecked on **9 December 2026**: the [main push run](https://github.com/Uttamest/BrainLoop/actions/runs/47981694101) for [`e3a9fdb`](https://github.com/Uttamest/BrainLoop/tree/e3a9fdb8a6be4cb324ca3d7d6c98b36e839b502a), executed on **8 December**, completed with all four jobs successful. Its integration log records **71 PHP syntax checks** and **459 assertions passed, 0 failed**. MySQL/HTTP integration is verified on PHP 8.4 only; the other PHP versions run the database-free jobs. Per-suite counts and the separate Windows unit-check limitation are in the [9 December verification record](VERIFICATION.md#ci-documentation-refresh---9-december-2026).
+
+The historical **493** local assertions include **34 Apache-copy checks** that this workflow does not run. Hosted CI also does not establish browser layout, keyboard usability, accessibility conformance, classroom acceptance or production deployment. The [2 December GitHub evidence](GITHUB_EVIDENCE.md) retains its older revision and scope; it is not the current run record. The project plan names 8 December for the class demonstration; completion requires its own evidence.

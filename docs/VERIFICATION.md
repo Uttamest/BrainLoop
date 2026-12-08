@@ -1,5 +1,37 @@
 # Local verification record
 
+## CI documentation refresh - 9 December 2026
+
+This documentation-only increment starts from main `e3a9fdb8a6be4cb324ca3d7d6c98b36e839b502a`. It corrects the current workflow path and separates the hosted matrix from the historical local class-release gate in [TESTING](TESTING.md#continuous-integration). The earlier class-release handoff retains its historical date and scope. No application, test, workflow, configuration or runtime file changes are included.
+
+### Hosted evidence inspected on 9 December
+
+The [main push run 47981694101](https://github.com/Uttamest/BrainLoop/actions/runs/47981694101) executed on **8 December 2026**, at the exact base revision above. GitHub run/job metadata confirmed that all four jobs completed successfully. The checked-in [workflow](../.github/workflows/subject-filter-checks.yml) runs three PHP 8.2/8.3/8.4 unit/filter jobs and one PHP 8.4 integration job using a disposable MySQL 8.4 service.
+
+Each unit/filter job passed three scoped lints, nine subject-filter cases without `mbstring`, 41 scheduler/helper unit cases, nine demo unit cases and 32 Learn unit cases. The integration job passed 71 public-source PHP syntax checks and these eight suite runs:
+
+| Suite | Passed | Failed |
+| --- | ---: | ---: |
+| `tests/run.php` | 95 | 0 |
+| `tests/demo.php` | 26 | 0 |
+| `tests/learn.php` | 45 | 0 |
+| `tests/learn-store.php` | 28 | 0 |
+| `tests/learn-http.php` | 39 | 0 |
+| `tests/learn-http.php --subdirectory` | 39 | 0 |
+| `tests/http.php` | 92 | 0 |
+| `tests/http.php --subdirectory` | 95 | 0 |
+| **Integration total** | **459** | **0** |
+
+These counts exclude the 34 real-Apache checks in the historical 493-assertion local gate. This run does not verify database integration on PHP 8.2/8.3, XAMPP/Apache setup, browser layout or keyboard use, a formal accessibility audit, classroom acceptance or production deployment. The December 4 local results below retain their own date and scope.
+
+### Local documentation checks on 9 December
+
+The workflow path and documented commands were checked against this checkout, local Markdown links/anchors were checked, and `git diff --check` passed. No GitHub run for this new documentation commit is claimed here; the linked run covers its base revision.
+
+Existing database-free checks were rerun with XAMPP PHP 8.2.12: subject-filter **9 passed**, scheduler/helpers **41 passed**, Learn **32 passed**. Demo unit checks returned **8 passed, 1 failed** at `The SQL import matches the shared PHP source`. Read-only regeneration confirmed exact byte equality is false but equality after only CRLF-to-LF normalization is true. The generated SQL and checked-in file were not changed, and the failing local check is not reported as passing. The hosted Linux demo suite above passed all 26 cases independently.
+
+No local database, HTTP, Apache or browser checks were rerun for this documentation-only change. Existing preview processes, learner records and private settings were not accessed or changed. No presentation, interview, human review, backup/restore or deployment activity is inferred from this evidence.
+
 ## Concise documentation - 7 December 2026
 
 We added [BrainLoop_Project_Documentation_Concise.pdf](BrainLoop_Project_Documentation_Concise.pdf), a short version of the report built from [PROJECT_DOCUMENTATION_CONCISE.md](PROJECT_DOCUMENTATION_CONCISE.md). A structure script confirmed the eight exact section headings, all nineteen exact prompt labels in order, the exact team table, three diagrams and no leftover guidance lines. Every factual claim was then checked against the code and the dated records. Eighteen statements were corrected before release: overstated process claims became plans or dated facts, and imprecise technical wording was made exact. No code, test or website file changed in this step, so the results below still apply.
