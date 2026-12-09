@@ -1,5 +1,13 @@
 # Local verification record
 
+## Account and data-location guide - 10 December 2026
+
+This documentation-only increment starts from main `29f0d796d275228fcd7c3bd17f5a11f70190b4e8`. The README troubleshooting table now links to [Find your cards on the right installation](FINDING_YOUR_CARDS.md): a guide to checking the website/account, clearing filters, understanding one-question and due-review views, and distinguishing CSV content transfers from a database backup.
+
+Claims were checked against the current public source: database selection in `app/config.php` and `app/core/Database.php`; owner/filter and CSV behavior in `DeckController`, `Store` and the deck templates; one-question study rendering in `StudyController` and the study view; and readiness handling in `LocalInstaller`. The existing study-pack guidance also states that copying CSVs does not synchronize separate databases. No diagnosis of a particular learner's installation or account is claimed.
+
+Local Markdown destinations/anchors and the changed-file scope were checked, and `git diff --check` passed. The existing database-free subject-filter suite passed all nine cases with XAMPP PHP 8.2.12 and `mbstring` disabled. Application, schema, workflow and runtime files are unchanged. No private settings, credentials, live records or running services were read or changed; no database, HTTP, Apache or browser checks were run for this documentation increment. Earlier verification results retain their dates and scope.
+
 ## CI documentation refresh - 9 December 2026
 
 This documentation-only increment starts from main `e3a9fdb8a6be4cb324ca3d7d6c98b36e839b502a`. It corrects the current workflow path and separates the hosted matrix from the historical local class-release gate in [TESTING](TESTING.md#continuous-integration). The earlier class-release handoff retains its historical date and scope. No application, test, workflow, configuration or runtime file changes are included.

@@ -320,6 +320,7 @@ Importing a backup into a server that already has a brainloop database can repla
 | Pages appear without styles | Copy the complete folder, including the root .htaccess and public\assets, then refresh with Ctrl+F5. Use the localhost address, not a file path. |
 | A private path returns 403 | Expected protection. Apache blocks app, database, docs, scripts, storage, tests and README over HTTP. Open documents from the folder instead. |
 | Sample login does not work | Somebody may have changed its password. Importing again does not reset it. Register a separate account if needed. |
+| Only one card appears, or expected decks are missing | Check the website address and signed-in account, clear deck/card filters, and distinguish a single study question or due queue from the saved collection. Follow [Find your cards on the right installation](docs/FINDING_YOUR_CARDS.md) before importing or changing setup. |
 | Setup reports an unrelated database | Choose a new database name or review the existing database. BrainLoop does not change other applications' tables. |
 
 For a read-only connection check, run this from the BrainLoop folder. It prints the PHP and server versions and checks that all eight tables exist:
