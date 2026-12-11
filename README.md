@@ -233,6 +233,10 @@ When app\config.local.php exists, the browser setup page is skipped. Create the 
 
 The file is private. Git ignores it and Apache blocks the app folder. Environment variables that start with BRAINLOOP_DB_ override both config files.
 
+Before staging local work, inspect the [.gitignore](.gitignore) rules with `git check-ignore -v --no-index -- app/config.local.php storage/install.lock tests/artifacts/report.txt`. This checks path rules without opening or creating private files. Review `git diff --cached --name-only` before committing.
+
+Ignore rules do not remove already tracked files or scan their contents for credentials. Keep personal exports and database backups outside the repository, and report suspected disclosures privately under [SECURITY.md](SECURITY.md#reporting-a-problem).
+
 ### 6. Sign in
 
 Open <http://localhost/BrainLoop/index.php> and sign in with **demo@brainloop.local** / **BrainLoop123!**. This is the website login, not the database login. You can also select **Get started** to register your own account.

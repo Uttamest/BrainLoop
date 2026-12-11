@@ -1,5 +1,13 @@
 # Local verification record
 
+## Private-file staging guard - 12 December 2026
+
+At main `8549e9285641a370a06f99a99ccd848b33e6224a`, no `.gitignore` was tracked even though the contribution and setup instructions relied on it. A baseline `git check-ignore --no-index` check left the synthetic local-configuration, installation-lock and test-artifact paths unignored. This increment adds the repository ignore file and [staging guidance](../README.md#5-check-the-database-connection-settings); it changes no application, database, workflow or runtime behavior.
+
+Git ignore checks used NUL-delimited path strings only, without creating or opening private files. All 17 private/runtime paths were ignored; all 14 public/source paths remained visible, including configuration examples, the database schema/starter SQL, study-pack CSVs, tests and documentation assets. A tracked-path check found no existing tracked file matched by the new rules; this is a filename check, not a credential or history audit. Markdown destinations/anchors, the changed-file scope and `git diff --check` passed.
+
+No private configuration, credentials, learner records or running services were accessed or changed. No existing tracked files were removed or untracked. Local application, database, HTTP and browser suites were not rerun for this repository-staging change; their earlier recorded results retain their dates and scope.
+
 ## Account and data-location guide - 10 December 2026
 
 This documentation-only increment starts from main `29f0d796d275228fcd7c3bd17f5a11f70190b4e8`. The README troubleshooting table now links to [Find your cards on the right installation](FINDING_YOUR_CARDS.md): a guide to checking the website/account, clearing filters, understanding one-question and due-review views, and distinguishing CSV content transfers from a database backup.
