@@ -1,0 +1,21 @@
+# Private per-installation settings. Keep a distributable example visible.
+/app/config.local.php
+/.env
+/.env.*
+!/.env.example
+
+# Private server state; permit protection/placeholder files when present.
+/storage/*
+!/storage/.htaccess
+!/storage/.gitkeep
+*.log
+*.pid
+
+# Local tools, generated test output and backup copies.
+/.tools/
+/tests/artifacts/
+/backups/
+*.sql.gz
+*.tmp
+*.temp
+*.bak
