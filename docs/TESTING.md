@@ -49,6 +49,17 @@ For checks that do not connect to MySQL:
 
 A unit-only pass covers the scheduler, helpers, sample content and the Learn engine; it does not mean database integration has been checked. The separate subject-filter command uses `-n` to check exact Unicode filtering without loading `mbstring` from php.ini.
 
+## SQL fixture line endings
+
+`tests/demo.php` compares the checked-in sample import with PHP-generated SQL byte for byte. The [.gitattributes](../.gitattributes) rules keep `database/schema.mysql.sql` and `database/brainloop.sql` checked out with LF endings, including on Windows with `core.autocrlf=true`. The exact-byte assertion remains unchanged.
+
+Inspect the checkout and run its database-free comparison with:
+
+    git ls-files --eol -- database/schema.mysql.sql database/brainloop.sql
+    & "C:\xampp\php\php.exe" tests/demo.php --unit-only
+
+Both paths should report `i/lf`, `w/lf` and `text eol=lf`. Existing files may retain CRLF until refreshed; adding attributes alone does not necessarily rewrite them. Preserve any local SQL edits and verify in a clean worktree before refreshing an existing checkout.
+
 ## Manual navigation and responsive checks
 
 1. Open the homepage, guide, login and About page. Confirm the current page is underlined in the public header.
@@ -86,6 +97,6 @@ The current repository workflow is [Subject filter checks](../.github/workflows/
 | `subject-filter` (three matrix jobs) | PHP 8.2, 8.3 and 8.4 | Three dependency syntax checks, the Unicode subject-filter suite with `mbstring` disabled, and `run.php`, `demo.php` and `learn.php` with `--unit-only`. |
 | `integration` (one job) | PHP 8.4 with PDO MySQL and DOM; disposable MySQL 8.4 service | Refuse a checkout containing private local configuration; lint public PHP source; run all eight non-Apache database and HTTP commands listed above, including root and `/BrainLoop/` flows. |
 
-Rechecked on **9 December 2026**: the [main push run](https://github.com/Uttamest/BrainLoop/actions/runs/47981694101) for [`e3a9fdb`](https://github.com/Uttamest/BrainLoop/tree/e3a9fdb8a6be4cb324ca3d7d6c98b36e839b502a), executed on **8 December**, completed with all four jobs successful. Its integration log records **71 PHP syntax checks** and **459 assertions passed, 0 failed**. MySQL/HTTP integration is verified on PHP 8.4 only; the other PHP versions run the database-free jobs. Per-suite counts and the separate Windows unit-check limitation are in the [9 December verification record](VERIFICATION.md#ci-documentation-refresh---9-december-2026).
+Rechecked on **9 December 2026**: the [main push run](https://github.com/Uttamest/BrainLoop/actions/runs/47981694101) for [`e3a9fdb`](https://github.com/Uttamest/BrainLoop/tree/e3a9fdb8a6be4cb324ca3d7d6c98b36e839b502a), executed on **8 December**, completed with all four jobs successful. Its integration log records **71 PHP syntax checks** and **459 assertions passed, 0 failed**. MySQL/HTTP integration is verified on PHP 8.4 only; the other PHP versions run the database-free jobs. Per-suite counts and the historical Windows unit-check failure are in the [9 December verification record](VERIFICATION.md#ci-documentation-refresh---9-december-2026); the [13 December record](VERIFICATION.md#sql-checkout-portability---13-december-2026) documents the targeted checkout fix.
 
 The historical **493** local assertions include **34 Apache-copy checks** that this workflow does not run. Hosted CI also does not establish browser layout, keyboard usability, accessibility conformance, classroom acceptance or production deployment. The [2 December GitHub evidence](GITHUB_EVIDENCE.md) retains its older revision and scope; it is not the current run record. The project plan names 8 December for the class demonstration; completion requires its own evidence.
