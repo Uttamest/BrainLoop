@@ -1,0 +1,4 @@
+# The demo import is compared byte-for-byte with PHP-generated LF output.
+# Keep the input schema and generated import consistent on every checkout.
+/database/schema.mysql.sql text eol=lf
+/database/brainloop.sql text eol=lf

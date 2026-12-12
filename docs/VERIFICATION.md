@@ -1,5 +1,15 @@
 # Local verification record
 
+## SQL checkout portability - 13 December 2026
+
+This increment starts from main `a578bc3dbabc635a4fb84ccb25c2575dc057888f` and resolves the Windows failure recorded on 9 December. With `core.autocrlf=true` and no tracked attributes file, Git stored both public SQL files as LF but checked them out as CRLF. The unchanged demo unit suite reproduced **8 passed, 1 failed** at `The SQL import matches the shared PHP source` before the correction.
+
+The new [.gitattributes](../.gitattributes) pins only `database/schema.mysql.sql` and `database/brainloop.sql` to `text eol=lf`. In this clean task worktree, both SQL files were verified free of edits and recreated from the index with those attributes active. Their working bytes then exactly matched the unchanged index and HEAD blobs, with no CR bytes; staged and unstaged SQL diffs were empty. `git ls-files --eol` reported `i/lf w/lf` and `text eol=lf` for both. The launcher, PowerShell and PHP control paths retained unspecified attributes; no global Git setting was changed.
+
+XAMPP PHP 8.2.12 then passed all four existing database-free suites: demo **9/9**, scheduler/helpers **41/41**, Learn **32/32**, and subject-filter **9/9** with `mbstring` disabled. The exact-byte assertion, PHP code, SQL statements, sample content, tests and workflows are unchanged. [Checkout guidance](TESTING.md#sql-fixture-line-endings), local Markdown paths/anchors, changed-file scope and `git diff --check` were checked successfully.
+
+No private configuration, credentials, learner records or running services were accessed or changed. No database, HTTP, Apache or browser checks were run for this checkout-policy increment, and no new hosted run is claimed here. Earlier test results and limitations retain their original dates and scope.
+
 ## Private-file staging guard - 12 December 2026
 
 At main `8549e9285641a370a06f99a99ccd848b33e6224a`, no `.gitignore` was tracked even though the contribution and setup instructions relied on it. A baseline `git check-ignore --no-index` check left the synthetic local-configuration, installation-lock and test-artifact paths unignored. This increment adds the repository ignore file and [staging guidance](../README.md#5-check-the-database-connection-settings); it changes no application, database, workflow or runtime behavior.
